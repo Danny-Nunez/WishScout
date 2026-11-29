@@ -59,9 +59,36 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$public$2f$load
 ;
 ;
 const dynamic = "force-dynamic";
+const shareImage = {
+    url: "/images/nice-list-share.webp",
+    width: 700,
+    height: 525,
+    alt: "Santa’s Nice List — Adrien and Juliet"
+};
 const metadata = {
     title: "Santa’s Nice List | WishScouts",
-    description: "See who’s on Santa’s Nice List and open their Christmas wishlists."
+    description: "See who’s on Santa’s Nice List and open their Christmas wishlists.",
+    alternates: {
+        canonical: "/"
+    },
+    openGraph: {
+        type: "website",
+        url: "/",
+        siteName: "WishScouts",
+        title: "Santa’s Nice List | WishScouts",
+        description: "See who’s on Santa’s Nice List and open their Christmas wishlists.",
+        images: [
+            shareImage
+        ]
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Santa’s Nice List | WishScouts",
+        description: "See who’s on Santa’s Nice List and open their Christmas wishlists.",
+        images: [
+            shareImage.url
+        ]
+    }
 };
 async function HomePage() {
     const lists = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$public$2f$load$2d$wishlist$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["loadWishlistIndex"])();
@@ -69,7 +96,7 @@ async function HomePage() {
         lists: lists
     }, void 0, false, {
         fileName: "[project]/src/app/page.tsx",
-        lineNumber: 15,
+        lineNumber: 37,
         columnNumber: 10
     }, this);
 }
