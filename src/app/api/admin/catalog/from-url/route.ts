@@ -3,6 +3,7 @@ import { z } from "zod";
 import { isSessionResponse, requireAdminSession } from "@/lib/auth/request";
 import { BudgetExceededError } from "@/lib/ai/client";
 import { previewCatalogProductFromUrl } from "@/lib/services/catalog-from-url";
+import { JULIET_SHOPPING_PROFILE } from "@/lib/shopping/juliet-profile";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,9 +23,15 @@ export async function POST(request: Request) {
             /^https?:\/\//i.test(value) ? value : `https://${value}`,
           )
           .pipe(z.string().url()),
+        sizeHint: z.string().trim().max(40).nullable().optional(),
       })
       .parse(await request.json());
-    const draft = await previewCatalogProductFromUrl(body.url);
+    const draft = await previewCatalogProductFromUrl(body.url, {
+      sizeHint:
+        body.sizeHint ??
+        JULIET_SHOPPING_PROFILE.shoeSize ??
+        JULIET_SHOPPING_PROFILE.clothingSize,
+    });
     return NextResponse.json({ ok: true, draft });
   } catch (error) {
     const status = error instanceof BudgetExceededError ? 402 : 400;

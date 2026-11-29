@@ -37,13 +37,16 @@ export async function GET(request: Request) {
     (item) => item.wishlistId === wishlist.id,
   );
   const preferredSizes: Record<string, string | null> = {};
+  const preferredColors: Record<string, string | null> = {};
   for (const item of wishlistItems) {
     preferredSizes[item.productId] = item.preferredSize ?? null;
+    preferredColors[item.productId] = item.preferredColor ?? null;
   }
   return NextResponse.json({
     products,
     offers,
     preferredSizes,
+    preferredColors,
     wishlistId: wishlist.id,
     wishlistTitle: wishlist.title,
   });
@@ -68,6 +71,10 @@ export async function POST(request: Request) {
           .transform((value) => (value ? value : null)),
         preferredSize: z
           .union([z.string().trim().max(40), z.literal(""), z.null()])
+          .optional()
+          .transform((value) => (value ? value : null)),
+        preferredColor: z
+          .union([z.string().trim().max(80), z.literal(""), z.null()])
           .optional()
           .transform((value) => (value ? value : null)),
         addToWishlist: z.boolean().optional().default(true),
@@ -138,6 +145,7 @@ export async function POST(request: Request) {
         product,
         offers,
         preferredSize: body.preferredSize,
+        preferredColor: body.preferredColor,
       });
       saved = view.product;
       addedToWishlist = true;
@@ -175,6 +183,10 @@ export async function PATCH(request: Request) {
           .union([z.string().trim().max(40), z.literal(""), z.null()])
           .optional()
           .transform((value) => (value === undefined ? undefined : value ? value : null)),
+        preferredColor: z
+          .union([z.string().trim().max(80), z.literal(""), z.null()])
+          .optional()
+          .transform((value) => (value === undefined ? undefined : value ? value : null)),
       })
       .parse(await request.json());
     const repos = getRepositories();
@@ -201,12 +213,20 @@ export async function PATCH(request: Request) {
     });
     await repos.products.upsert(product);
 
-    if (body.preferredSize !== undefined) {
+    if (body.preferredSize !== undefined || body.preferredColor !== undefined) {
       const items = await repos.wishlistItems.list();
-      for (const item of items.filter((row) => row.productId === product.id)) {
+      const active = await resolveActiveWishlist(
+        new URL(request.url).searchParams.get("wishlistId"),
+      );
+      for (const item of items.filter(
+        (row) => row.productId === product.id && row.wishlistId === active.id,
+      )) {
         await repos.wishlistItems.upsert({
           ...item,
-          preferredSize: body.preferredSize,
+          preferredSize:
+            body.preferredSize !== undefined ? body.preferredSize : item.preferredSize,
+          preferredColor:
+            body.preferredColor !== undefined ? body.preferredColor : item.preferredColor,
           updatedAt: nowIso(),
         });
       }
@@ -221,6 +241,7 @@ export async function PATCH(request: Request) {
       ok: true,
       product,
       preferredSize: body.preferredSize ?? null,
+      preferredColor: body.preferredColor ?? null,
     });
   } catch (error) {
     return NextResponse.json(

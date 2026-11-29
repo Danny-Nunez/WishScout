@@ -5,6 +5,7 @@ import { safeFetchBinary } from "@/lib/url/fetch-safe";
 import { sanitizeUrl } from "@/lib/security/sanitize";
 
 const PRODUCTS_DIR = path.join(process.cwd(), "public", "images", "products");
+const PROFILES_DIR = path.join(process.cwd(), "public", "images", "profiles");
 
 function extensionFromContentType(contentType: string | null, fallback = "jpg"): string {
   if (!contentType) return fallback;
@@ -45,4 +46,21 @@ export async function saveUploadedProductImage(params: {
   const filename = `${id}-${randomBytes(4).toString("hex")}.${ext}`;
   await writeFile(path.join(PRODUCTS_DIR, filename), params.buffer);
   return `/images/products/${filename}`;
+}
+
+export async function saveUploadedProfileImage(params: {
+  buffer: Buffer;
+  mimeType: string;
+  profileKey?: string;
+}): Promise<string> {
+  await mkdir(PROFILES_DIR, { recursive: true });
+  const ext = extensionFromContentType(params.mimeType, "jpg");
+  const id = (params.profileKey || "profile")
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40) || "profile";
+  const filename = `${id}-${randomBytes(4).toString("hex")}.${ext}`;
+  await writeFile(path.join(PROFILES_DIR, filename), params.buffer);
+  return `/images/profiles/${filename}`;
 }

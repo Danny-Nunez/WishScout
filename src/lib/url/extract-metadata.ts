@@ -1,9 +1,49 @@
 import * as cheerio from "cheerio";
+import {
+  guessPreferredColor,
+  guessPreferredSize,
+  isBlockedProductHtml,
+} from "@/lib/url/variant-hints";
+
+function collectImageUrls(image: unknown): string[] {
+  const out: string[] = [];
+  const push = (value: unknown) => {
+    if (typeof value === "string" && value.trim()) out.push(value.trim());
+    else if (asRecord(value)?.url && typeof asRecord(value)!.url === "string") {
+      out.push(String(asRecord(value)!.url));
+    }
+  };
+  if (Array.isArray(image)) image.forEach(push);
+  else push(image);
+  return [...new Set(out)];
+}
+
+function colorFromProductNode(product: Record<string, unknown>): string | null {
+  if (typeof product.color === "string" && product.color.trim()) {
+    return product.color.trim();
+  }
+  const props = Array.isArray(product.additionalProperty)
+    ? product.additionalProperty
+    : product.additionalProperty
+      ? [product.additionalProperty]
+      : [];
+  for (const prop of props) {
+    const row = asRecord(prop);
+    if (!row) continue;
+    const name = String(row.name ?? "").toLowerCase();
+    if ((name === "color" || name === "colour") && typeof row.value === "string") {
+      return row.value.trim();
+    }
+  }
+  return null;
+}
 
 export type ExtractedProductMeta = {
   name: string | null;
   description: string | null;
   imageUrl: string | null;
+  /** All candidate images (variant galleries) when present */
+  imageUrls: string[];
   /** Current / sale price when available */
   price: number | null;
   /** Pre-discount list / "was" price when available */
@@ -14,6 +54,8 @@ export type ExtractedProductMeta = {
   gtin: string | null;
   availability: string | null;
   retailer: string | null;
+  color: string | null;
+  size: string | null;
   source: "json-ld" | "open-graph" | "meta" | "none";
 };
 
@@ -117,18 +159,22 @@ function fromJsonLd(html: string, pageUrl: string): ExtractedProductMeta | null 
           availability = parsed.availability ?? availability;
         }
         const brandObj = asRecord(product.brand);
-        const image = product.image;
-        let imageUrl: string | null = null;
-        if (typeof image === "string") imageUrl = image;
-        else if (Array.isArray(image) && typeof image[0] === "string") imageUrl = image[0];
-        else if (asRecord(image)?.url && typeof asRecord(image)!.url === "string") {
-          imageUrl = String(asRecord(image)!.url);
-        }
+        const imageUrls = collectImageUrls(product.image);
+        const color =
+          colorFromProductNode(product) ||
+          guessPreferredColor(
+            `${product.name ?? ""} ${product.description ?? ""}`,
+            pageUrl,
+          );
+        const size = guessPreferredSize(
+          `${product.name ?? ""} ${product.description ?? ""} ${pageUrl}`,
+        );
 
         return {
           name: typeof product.name === "string" ? product.name : null,
           description: typeof product.description === "string" ? product.description : null,
-          imageUrl,
+          imageUrl: imageUrls[0] ?? null,
+          imageUrls,
           price,
           listPrice,
           currency,
@@ -149,6 +195,8 @@ function fromJsonLd(html: string, pageUrl: string): ExtractedProductMeta | null 
                   : null,
           availability,
           retailer: new URL(pageUrl).hostname.replace(/^www\./, ""),
+          color,
+          size,
           source: "json-ld",
         };
       }
@@ -250,11 +298,20 @@ function fromOpenGraph(html: string, pageUrl: string): ExtractedProductMeta {
     "og:price:standard_amount",
   );
   const dom = fromDomHints(html);
+  const name =
+    metaContent($, "og:title", "twitter:title") || $("title").first().text().trim() || null;
+  const description =
+    metaContent($, "og:description", "twitter:description", "description") || null;
+  const imageUrl = metaContent($, "og:image", "twitter:image") || null;
+  const color =
+    metaContent($, "product:color", "og:color") ||
+    guessPreferredColor(`${name ?? ""} ${description ?? ""}`, pageUrl);
+  const size = guessPreferredSize(`${name ?? ""} ${description ?? ""} ${pageUrl}`);
   return {
-    name: metaContent($, "og:title", "twitter:title") || $("title").first().text().trim() || null,
-    description:
-      metaContent($, "og:description", "twitter:description", "description") || null,
-    imageUrl: metaContent($, "og:image", "twitter:image") || null,
+    name,
+    description,
+    imageUrl,
+    imageUrls: imageUrl ? [imageUrl] : [],
     price: parsePrice(priceAmount) ?? dom.price,
     listPrice: parsePrice(listAmount) ?? dom.listPrice,
     currency: metaContent($, "product:price:currency", "og:price:currency"),
@@ -263,6 +320,8 @@ function fromOpenGraph(html: string, pageUrl: string): ExtractedProductMeta {
     gtin: metaContent($, "product:retailer_part_no", "product:gtin"),
     availability: metaContent($, "product:availability", "og:availability"),
     retailer: new URL(pageUrl).hostname.replace(/^www\./, ""),
+    color,
+    size,
     source: priceAmount || metaContent($, "og:title") ? "open-graph" : "meta",
   };
 }
@@ -272,6 +331,32 @@ function fromOpenGraph(html: string, pageUrl: string): ExtractedProductMeta {
  * Never execute scripts; treat all content as data only.
  */
 export function extractProductMetadata(html: string, pageUrl: string): ExtractedProductMeta {
+  if (isBlockedProductHtml(html)) {
+    return {
+      name: null,
+      description: null,
+      imageUrl: null,
+      imageUrls: [],
+      price: null,
+      listPrice: null,
+      currency: null,
+      brand: null,
+      sku: null,
+      gtin: null,
+      availability: null,
+      retailer: (() => {
+        try {
+          return new URL(pageUrl).hostname.replace(/^www\./, "");
+        } catch {
+          return null;
+        }
+      })(),
+      color: guessPreferredColor(pageUrl, pageUrl),
+      size: guessPreferredSize(pageUrl),
+      source: "none",
+    };
+  }
+
   const jsonLd = fromJsonLd(html, pageUrl);
   const og = fromOpenGraph(html, pageUrl);
   const dom = fromDomHints(html);
@@ -280,14 +365,20 @@ export function extractProductMetadata(html: string, pageUrl: string): Extracted
     const price = jsonLd.price ?? og.price ?? dom.price;
     let listPrice = jsonLd.listPrice ?? og.listPrice ?? dom.listPrice;
     if (listPrice != null && price != null && listPrice <= price) listPrice = null;
+    const imageUrls = [
+      ...new Set([...(jsonLd.imageUrls ?? []), ...(og.imageUrls ?? [])].filter(Boolean)),
+    ];
     return {
       ...jsonLd,
       price,
       listPrice,
       description: jsonLd.description ?? og.description,
       imageUrl: jsonLd.imageUrl ?? og.imageUrl,
+      imageUrls,
       brand: jsonLd.brand ?? og.brand,
       currency: jsonLd.currency ?? og.currency,
+      color: jsonLd.color ?? og.color,
+      size: jsonLd.size ?? og.size,
     };
   }
 
@@ -295,10 +386,14 @@ export function extractProductMetadata(html: string, pageUrl: string): Extracted
     const price = jsonLd.price ?? og.price ?? dom.price;
     let listPrice = jsonLd.listPrice ?? og.listPrice ?? dom.listPrice;
     if (listPrice != null && price != null && listPrice <= price) listPrice = null;
+    const imageUrls = [
+      ...new Set([...(jsonLd.imageUrls ?? []), ...(og.imageUrls ?? [])].filter(Boolean)),
+    ];
     return {
       name: jsonLd.name ?? og.name,
       description: jsonLd.description ?? og.description,
       imageUrl: jsonLd.imageUrl ?? og.imageUrl,
+      imageUrls,
       price,
       listPrice,
       currency: jsonLd.currency ?? og.currency,
@@ -307,6 +402,8 @@ export function extractProductMetadata(html: string, pageUrl: string): Extracted
       gtin: jsonLd.gtin ?? og.gtin,
       availability: jsonLd.availability ?? og.availability,
       retailer: jsonLd.retailer ?? og.retailer,
+      color: jsonLd.color ?? og.color,
+      size: jsonLd.size ?? og.size,
       source: "json-ld",
     };
   }

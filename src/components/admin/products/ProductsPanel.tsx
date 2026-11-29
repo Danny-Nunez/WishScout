@@ -17,6 +17,7 @@ type DraftForm = {
   originalPrice: string;
   imageUrl: string;
   preferredSize: string;
+  preferredColor: string;
 };
 
 type SearchHit = {
@@ -43,6 +44,7 @@ const emptyDraft = (): DraftForm => ({
   originalPrice: "",
   imageUrl: "",
   preferredSize: "",
+  preferredColor: "",
 });
 
 function needsSize(category: Category) {
@@ -56,6 +58,7 @@ function sortNewest(products: CatalogProduct[]) {
 function draftFromProduct(
   product: CatalogProduct,
   preferredSize?: string | null,
+  preferredColor?: string | null,
 ): DraftForm {
   return {
     sourceUrl: product.sourceUrl ?? "",
@@ -66,19 +69,25 @@ function draftFromProduct(
     originalPrice: product.originalPrice != null ? String(product.originalPrice) : "",
     imageUrl: product.imageUrl ?? "",
     preferredSize: preferredSize ?? "",
+    preferredColor: preferredColor ?? "",
   };
 }
 
 export function ProductsPanel({
   initialProducts,
   initialPreferredSizes = {},
+  initialPreferredColors = {},
 }: {
   initialProducts: CatalogProduct[];
   initialPreferredSizes?: Record<string, string | null>;
+  initialPreferredColors?: Record<string, string | null>;
 }) {
   const [products, setProducts] = useState(() => sortNewest(initialProducts));
   const [preferredSizes, setPreferredSizes] = useState<Record<string, string | null>>(
     initialPreferredSizes,
+  );
+  const [preferredColors, setPreferredColors] = useState<Record<string, string | null>>(
+    initialPreferredColors,
   );
   const [mode, setMode] = useState<PanelMode>("browse");
   const [draft, setDraft] = useState<DraftForm>(emptyDraft);
@@ -103,11 +112,13 @@ export function ProductsPanel({
     const json = (await res.json()) as {
       products?: CatalogProduct[];
       preferredSizes?: Record<string, string | null>;
+      preferredColors?: Record<string, string | null>;
       error?: string;
     };
     if (!res.ok) throw new Error(json.error || "Could not refresh catalog");
     setProducts(sortNewest(json.products ?? []));
     setPreferredSizes(json.preferredSizes ?? {});
+    setPreferredColors(json.preferredColors ?? {});
   }
 
   function normalizeProductUrl(raw: string): string | null {
@@ -162,7 +173,13 @@ export function ProductsPanel({
     setSearchResults([]);
     setSearchWarnings([]);
     setEditingId(product.id);
-    setDraft(draftFromProduct(product, preferredSizes[product.id]));
+    setDraft(
+      draftFromProduct(
+        product,
+        preferredSizes[product.id],
+        preferredColors[product.id],
+      ),
+    );
     setUrlInput(product.sourceUrl ?? "");
     setMode("add");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -178,6 +195,7 @@ export function ProductsPanel({
       originalPrice: hit.originalPrice != null ? String(hit.originalPrice) : "",
       imageUrl: hit.imageUrl || "",
       preferredSize: hit.preferredSize || "",
+      preferredColor: "",
     });
     setUrlInput(hit.sourceUrl ?? "");
     setWarnings([]);
@@ -215,6 +233,7 @@ export function ProductsPanel({
           imageUrl: string | null;
           sourceUrl: string;
           preferredSize?: string | null;
+          preferredColor?: string | null;
           warnings: string[];
         };
         error?: string;
@@ -231,8 +250,10 @@ export function ProductsPanel({
           json.draft!.originalPrice != null
             ? String(json.draft!.originalPrice)
             : prev.originalPrice,
+        // Prefer freshly extracted image so colorway updates replace a wrong photo.
         imageUrl: json.draft!.imageUrl || prev.imageUrl,
         preferredSize: json.draft!.preferredSize || prev.preferredSize,
+        preferredColor: json.draft!.preferredColor || prev.preferredColor,
       }));
       setWarnings(json.draft.warnings ?? []);
       setNotice(
@@ -322,6 +343,7 @@ export function ProductsPanel({
           body: JSON.stringify({
             id: editingId,
             preferredSize: draft.preferredSize.trim() || null,
+            preferredColor: draft.preferredColor.trim() || null,
             patch: {
               name: draft.name.trim(),
               description: draft.description.trim(),
@@ -336,6 +358,7 @@ export function ProductsPanel({
         const json = (await res.json()) as {
           product?: CatalogProduct;
           preferredSize?: string | null;
+          preferredColor?: string | null;
           error?: string;
         };
         if (!res.ok) throw new Error(json.error || "Update failed");
@@ -348,6 +371,11 @@ export function ProductsPanel({
             ...prev,
             [json.product!.id]:
               json.preferredSize ?? (draft.preferredSize.trim() || null),
+          }));
+          setPreferredColors((prev) => ({
+            ...prev,
+            [json.product!.id]:
+              json.preferredColor ?? (draft.preferredColor.trim() || null),
           }));
         } else {
           await refresh();
@@ -370,6 +398,7 @@ export function ProductsPanel({
           imageUrl: draft.imageUrl.trim() || null,
           sourceUrl: draft.sourceUrl.trim() || null,
           preferredSize: draft.preferredSize.trim() || null,
+          preferredColor: draft.preferredColor.trim() || null,
           addToWishlist: true,
         }),
       });
@@ -386,6 +415,10 @@ export function ProductsPanel({
         setPreferredSizes((prev) => ({
           ...prev,
           [json.product!.id]: draft.preferredSize.trim() || null,
+        }));
+        setPreferredColors((prev) => ({
+          ...prev,
+          [json.product!.id]: draft.preferredColor.trim() || null,
         }));
       } else {
         await refresh();
@@ -723,14 +756,24 @@ export function ProductsPanel({
             </label>
 
             <label className="text-sm font-semibold">
-              Size{needsSize(draft.category) ? " (clothing)" : ""}
+              Size{needsSize(draft.category) ? " (clothing/shoes)" : ""}
               <input
                 className="mt-1 w-full rounded-xl border border-border px-3 py-2 font-normal"
                 value={draft.preferredSize}
                 onChange={(e) => setDraft({ ...draft, preferredSize: e.target.value })}
                 placeholder={
-                  needsSize(draft.category) ? "e.g. 7/8, S, M, 10" : "Optional — e.g. shoe 2Y"
+                  needsSize(draft.category) ? "e.g. 1K, 7/8, S" : "Optional — e.g. shoe 1K"
                 }
+              />
+            </label>
+
+            <label className="text-sm font-semibold">
+              Color
+              <input
+                className="mt-1 w-full rounded-xl border border-border px-3 py-2 font-normal"
+                value={draft.preferredColor}
+                onChange={(e) => setDraft({ ...draft, preferredColor: e.target.value })}
+                placeholder="e.g. Chestnut"
               />
             </label>
 
@@ -826,6 +869,9 @@ export function ProductsPanel({
               <p className="font-display text-lg">{product.name}</p>
               <p className="text-sm text-muted">
                 {product.category} · {formatUsd(product.originalPrice)}
+                {preferredColors[product.id]
+                  ? ` · Color ${preferredColors[product.id]}`
+                  : ""}
                 {preferredSizes[product.id] ? ` · Size ${preferredSizes[product.id]}` : ""}
                 {product.isDemo ? " · Demo" : ""}
               </p>

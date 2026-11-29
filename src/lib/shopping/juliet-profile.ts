@@ -8,7 +8,7 @@ export const JULIET_SHOPPING_PROFILE = {
   genderPreference: "girl" as const,
   occasion: "Christmas",
   clothingSize: "7/8",
-  shoeSize: "1Y",
+  shoeSize: "1K",
   country: "US",
   minBudget: 5,
   maxBudget: 60,

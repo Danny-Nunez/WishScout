@@ -4,6 +4,12 @@ import { extractProductMetadata } from "@/lib/url/extract-metadata";
 import { safeFetchBinary, safeFetchText } from "@/lib/url/fetch-safe";
 import { rejectUnsafeUrl, sanitizeUrl } from "@/lib/security/sanitize";
 import { CategorySchema, type Category } from "@/lib/schemas/wishlist";
+import {
+  guessPreferredColor,
+  guessPreferredSize,
+  isBlockedProductHtml,
+  variantIdFromUrl,
+} from "@/lib/url/variant-hints";
 
 export type CatalogUrlDraft = {
   name: string;
@@ -14,22 +20,9 @@ export type CatalogUrlDraft = {
   imageUrl: string | null;
   sourceUrl: string;
   preferredSize: string | null;
+  preferredColor: string | null;
   warnings: string[];
 };
-
-function guessSize(text: string): string | null {
-  const patterns = [
-    /\bsize\s*[:#-]?\s*([0-9]{1,2}\s*\/\s*[0-9]{1,2})\b/i,
-    /\bsize\s*[:#-]?\s*((?:xxs|xs|s|m|l|xl|xxl|xxxl)(?:\s*\/\s*(?:xxs|xs|s|m|l|xl|xxl|xxxl))?)\b/i,
-    /\bsize\s*[:#-]?\s*([0-9]{1,2}(?:Y|C|T)?)\b/i,
-    /\b([0-9]{1,2}\s*\/\s*[0-9]{1,2})\s*(?:kids?|youth|girls?|boys?)?\b/i,
-  ];
-  for (const pattern of patterns) {
-    const match = text.match(pattern);
-    if (match?.[1]) return match[1].replace(/\s+/g, "");
-  }
-  return null;
-}
 
 function guessCategory(text: string): Category | null {
   const hay = text.toLowerCase();
@@ -38,7 +31,7 @@ function guessCategory(text: string): Category | null {
   if (/book|novel|reader/.test(hay)) return "Books";
   if (/craft|crayon|marker|paint|clay|art kit|bead/.test(hay)) return "Arts & Crafts";
   if (/tablet|headphones|speaker|electronic|camera/.test(hay)) return "Electronics";
-  if (/shirt|dress|legging|hoodie|jacket|clothing|apparel|clog|shoe|sneaker|boot|sandal/.test(hay)) {
+  if (/shirt|dress|legging|hoodie|jacket|clothing|apparel|clog|shoe|sneaker|boot|sandal|ugg/.test(hay)) {
     return "Clothing";
   }
   if (/sport|outdoor|bike|scooter/.test(hay)) return "Sports & Outdoors";
@@ -80,13 +73,38 @@ async function imageByName(name: string): Promise<string | null> {
   return null;
 }
 
+function pickVariantImage(
+  candidates: string[],
+  color: string | null,
+  variantId: string | null,
+): string | null {
+  if (candidates.length === 0) return null;
+  const colorKey = color?.toLowerCase().replace(/\s+/g, "") ?? "";
+  if (colorKey) {
+    const match = candidates.find((url) =>
+      url.toLowerCase().replace(/[^a-z0-9]/g, "").includes(colorKey),
+    );
+    if (match) return match;
+  }
+  if (variantId) {
+    const match = candidates.find((url) => url.includes(variantId));
+    if (match) return match;
+  }
+  return candidates[0] ?? null;
+}
+
 /**
  * Build a reviewable catalog draft from a product URL.
- * Prefills name/image/category/price when possible; blanks stay editable in admin UI.
+ * Prefills name/image/category/price/color/size when possible.
  */
-export async function previewCatalogProductFromUrl(rawUrl: string): Promise<CatalogUrlDraft> {
+export async function previewCatalogProductFromUrl(
+  rawUrl: string,
+  options?: { sizeHint?: string | null },
+): Promise<CatalogUrlDraft> {
   const url = rejectUnsafeUrl(rawUrl);
   const warnings: string[] = [];
+  const sizeHint = options?.sizeHint?.trim() || null;
+  const variantId = variantIdFromUrl(url);
 
   let name = "";
   let description = "";
@@ -95,25 +113,52 @@ export async function previewCatalogProductFromUrl(rawUrl: string): Promise<Cata
   let originalPrice: number | null = null;
   let imageUrl: string | null = null;
   let preferredSize: string | null = null;
+  let preferredColor: string | null = null;
   let sourceUrl = url;
+  let pageBlocked = false;
+  let imageCandidates: string[] = [];
 
   try {
     const fetched = await safeFetchText(url);
     sourceUrl = fetched.finalUrl;
+    pageBlocked = isBlockedProductHtml(fetched.body);
     const meta = extractProductMetadata(fetched.body, fetched.finalUrl);
     name = meta.name?.trim() || "";
     description = meta.description?.trim() || "";
     brand = meta.brand;
     originalPrice = meta.price;
-    imageUrl = await reachableImage(meta.imageUrl);
+    preferredColor =
+      meta.color || guessPreferredColor(`${name} ${description}`, fetched.finalUrl);
+    preferredSize =
+      meta.size ||
+      guessPreferredSize(`${name} ${description} ${fetched.finalUrl}`);
+    imageCandidates = meta.imageUrls?.length
+      ? meta.imageUrls
+      : meta.imageUrl
+        ? [meta.imageUrl]
+        : [];
+    const picked = pickVariantImage(imageCandidates, preferredColor, variantId);
+    imageUrl = await reachableImage(picked);
     category = guessCategory(`${name} ${description} ${brand ?? ""}`);
-    preferredSize = guessSize(`${name} ${description}`);
+    if (pageBlocked) {
+      warnings.push(
+        "Retailer page blocked automated fetch (captcha). Using AI + web search for the exact URL colorway.",
+      );
+    }
   } catch {
     warnings.push("Could not read the product page directly; falling back to AI research.");
+    pageBlocked = true;
   }
 
-  // Use AI when core fields are missing (common for Amazon/blocked pages).
-  if (!name || !imageUrl || !category || originalPrice == null) {
+  const needsAi =
+    pageBlocked ||
+    !name ||
+    !imageUrl ||
+    !category ||
+    originalPrice == null ||
+    !preferredColor;
+
+  if (needsAi) {
     try {
       const extracted = await extractFromUrl(url);
       const draft = extracted.draft;
@@ -122,12 +167,20 @@ export async function previewCatalogProductFromUrl(rawUrl: string): Promise<Cata
       brand = brand || draft.brand;
       originalPrice = originalPrice ?? draft.originalPrice;
       sourceUrl = sanitizeUrl(draft.sourceUrl) || sourceUrl;
-      preferredSize = preferredSize || draft.preferredSize || guessSize(`${draft.name} ${draft.description}`);
+      preferredColor =
+        preferredColor ||
+        draft.preferredColor ||
+        guessPreferredColor(`${draft.name} ${draft.description}`, sourceUrl);
+      preferredSize =
+        preferredSize ||
+        draft.preferredSize ||
+        guessPreferredSize(`${draft.name} ${draft.description} ${sourceUrl}`);
       if (!category && draft.category && CategorySchema.safeParse(draft.category).success) {
         category = draft.category;
       }
-      if (!imageUrl) {
-        imageUrl = await reachableImage(draft.imageUrl);
+      // Prefer AI image when page was blocked or we still lack a verified photo.
+      if (pageBlocked || !imageUrl) {
+        imageUrl = (await reachableImage(draft.imageUrl)) || imageUrl;
       }
       warnings.push(...(draft.warnings ?? []));
     } catch (error) {
@@ -140,7 +193,8 @@ export async function previewCatalogProductFromUrl(rawUrl: string): Promise<Cata
   }
 
   if (!imageUrl && name) {
-    imageUrl = await imageByName([brand, name].filter(Boolean).join(" "));
+    const query = [brand, name, preferredColor].filter(Boolean).join(" ");
+    imageUrl = await imageByName(query);
     if (imageUrl) warnings.push("Image found via product photo search.");
   }
 
@@ -149,14 +203,29 @@ export async function previewCatalogProductFromUrl(rawUrl: string): Promise<Cata
   }
 
   if (!preferredSize) {
-    preferredSize = guessSize(`${name} ${description}`);
+    preferredSize = guessPreferredSize(`${name} ${description} ${sourceUrl}`);
+  }
+  const footwear =
+    /boot|shoe|sneaker|sandal|clog|slipper|ugg|footwear/i.test(
+      `${name} ${description} ${sourceUrl}`,
+    );
+  if (!preferredSize && sizeHint && footwear) {
+    preferredSize = sizeHint;
+    warnings.push(`Shoe size defaulted to ${sizeHint} from the shopper profile — change if needed.`);
+  }
+
+  if (!preferredColor) {
+    preferredColor = guessPreferredColor(`${name} ${description}`, sourceUrl);
   }
 
   if (!name) warnings.push("Name was not detected — enter it manually.");
   if (!imageUrl) warnings.push("Image was not detected — paste an image URL or leave blank.");
   if (!category) warnings.push("Category was not detected — choose one before saving.");
   if (category === "Clothing" && !preferredSize) {
-    warnings.push("Size was not detected — enter the clothing size before saving.");
+    warnings.push("Size was not detected — enter the clothing/shoe size before saving.");
+  }
+  if (category === "Clothing" && !preferredColor) {
+    warnings.push("Color was not detected — enter the colorway (e.g. Chestnut) before saving.");
   }
 
   return {
@@ -168,6 +237,7 @@ export async function previewCatalogProductFromUrl(rawUrl: string): Promise<Cata
     imageUrl,
     sourceUrl,
     preferredSize,
+    preferredColor,
     warnings,
   };
 }

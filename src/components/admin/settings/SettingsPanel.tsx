@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { Upload } from "lucide-react";
 import type { ProfileRecord, WishlistRecord } from "@/lib/schemas/collections";
 import { ActiveWishlistSwitcher } from "@/components/admin/shell/ActiveWishlistSwitcher";
 import { slugifyPersonName } from "@/lib/url/slugify";
@@ -38,11 +40,43 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
   const [wishlist, setWishlist] = useState(initial.wishlist);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setWishlist(initial.wishlist);
     if (initial.profile) setProfile(initial.profile);
   }, [initial.wishlist, initial.profile]);
+
+  async function uploadProfileImage(file: File) {
+    setUploading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const form = new FormData();
+      form.set("file", file);
+      form.set("kind", "profile");
+      form.set(
+        "profileKey",
+        slugifyPersonName(profile.displayName || wishlist.slug || "profile"),
+      );
+      const res = await fetch("/api/images/upload", {
+        method: "POST",
+        body: form,
+      });
+      const json = (await res.json()) as { imageUrl?: string; error?: string };
+      if (!res.ok || !json.imageUrl) {
+        throw new Error(json.error || "Upload failed");
+      }
+      setProfile((prev) => ({ ...prev, profileImageUrl: json.imageUrl! }));
+      setNotice("Photo uploaded — click Save settings to publish it.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -128,16 +162,54 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
             onChange={(e) => setProfile({ ...profile, welcomeMessage: e.target.value })}
           />
         </label>
-        <label className="block text-sm font-semibold">
-          Profile image URL
-          <input
-            className="mt-1 w-full rounded-xl border border-border px-3 py-2"
-            value={profile.profileImageUrl ?? ""}
-            onChange={(e) =>
-              setProfile({ ...profile, profileImageUrl: e.target.value || null })
-            }
-          />
-        </label>
+        <div className="space-y-3">
+          <p className="text-sm font-semibold">Profile photo</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="relative h-20 w-20 overflow-hidden rounded-full border border-border bg-ivory">
+              <Image
+                src={profile.profileImageUrl || "/images/decorations/profile-placeholder.svg"}
+                alt=""
+                fill
+                className="object-cover"
+                sizes="80px"
+                unoptimized
+              />
+            </div>
+            <div className="space-y-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void uploadProfileImage(file);
+                }}
+              />
+              <button
+                type="button"
+                disabled={uploading}
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-ivory px-4 py-2 text-sm font-semibold text-pine-deep disabled:opacity-60"
+              >
+                <Upload className="h-4 w-4" aria-hidden />
+                {uploading ? "Uploading…" : "Upload from PC"}
+              </button>
+              <p className="text-xs font-normal text-muted">JPEG, PNG, or WebP · under 3 MB</p>
+            </div>
+          </div>
+          <label className="block text-sm font-semibold">
+            Or paste image URL
+            <input
+              className="mt-1 w-full rounded-xl border border-border px-3 py-2"
+              value={profile.profileImageUrl ?? ""}
+              onChange={(e) =>
+                setProfile({ ...profile, profileImageUrl: e.target.value || null })
+              }
+              placeholder="/images/profiles/… or https://…"
+            />
+          </label>
+        </div>
         <label className="block text-sm font-semibold">
           Wishlist title
           <input

@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { assertAdminAvailable } from "@/lib/security/admin-guard";
-import { saveUploadedProductImage } from "@/lib/ai/images";
+import {
+  saveUploadedProductImage,
+  saveUploadedProfileImage,
+} from "@/lib/ai/images";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,12 +28,19 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const productId = String(form.get("productId") ?? "upload");
-    const imageUrl = await saveUploadedProductImage({
-      buffer,
-      mimeType: file.type,
-      productId,
-    });
+    const kind = String(form.get("kind") ?? "product").toLowerCase();
+    const imageUrl =
+      kind === "profile"
+        ? await saveUploadedProfileImage({
+            buffer,
+            mimeType: file.type,
+            profileKey: String(form.get("profileKey") ?? form.get("productId") ?? "profile"),
+          })
+        : await saveUploadedProductImage({
+            buffer,
+            mimeType: file.type,
+            productId: String(form.get("productId") ?? "upload"),
+          });
 
     return NextResponse.json({ ok: true, imageUrl });
   } catch (error) {
