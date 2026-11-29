@@ -1,16 +1,21 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { BudgetExceededError } from "@/lib/ai/budget";
 import { getRepositories } from "@/lib/repositories";
 import { refreshCompareOffers } from "@/lib/services/refresh-compare-offers";
 import { publishAllPublicWishlists } from "@/lib/services/publish";
 import { isLocalDev } from "@/lib/security/admin-guard";
 import { atomicWriteFile } from "@/lib/storage/atomic-write";
+import {
+  isServerlessRuntime,
+  privateDataPath,
+} from "@/lib/storage/private-data-dir";
 
 export const DEFAULT_PRICE_CHECK_HOUR = 8;
 export const DEFAULT_PRICE_CHECK_TIMEZONE = "America/New_York";
 
-const STATE_PATH = path.join(process.cwd(), "data", "private", "daily-price-check.json");
+function statePath(): string {
+  return privateDataPath("daily-price-check.json");
+}
 const STALE_RUN_MS = 45 * 60 * 1000;
 
 type DailyPriceCheckState = {
@@ -83,7 +88,7 @@ export function shouldRunDailyPriceCheck(params: {
 
 async function readState(): Promise<DailyPriceCheckState | null> {
   try {
-    const raw = await readFile(STATE_PATH, "utf8");
+    const raw = await readFile(statePath(), "utf8");
     const parsed = JSON.parse(raw) as DailyPriceCheckState;
     if (!parsed?.dateKey || (parsed.status !== "running" && parsed.status !== "completed")) {
       return null;
@@ -95,7 +100,14 @@ async function readState(): Promise<DailyPriceCheckState | null> {
 }
 
 async function writeState(state: DailyPriceCheckState): Promise<void> {
-  await atomicWriteFile(STATE_PATH, `${JSON.stringify(state, null, 2)}\n`);
+  try {
+    await atomicWriteFile(statePath(), `${JSON.stringify(state, null, 2)}\n`);
+  } catch (error) {
+    console.warn(
+      "[daily-price-check] could not persist state:",
+      error instanceof Error ? error.message : error,
+    );
+  }
 }
 
 export async function readDailyPriceCheckState(): Promise<DailyPriceCheckState | null> {
@@ -165,6 +177,8 @@ const globalSchedule = globalThis as { __wishscoutDailyPriceCheck?: boolean };
 
 export function startDailyPriceCheckScheduler(): void {
   if (globalSchedule.__wishscoutDailyPriceCheck) return;
+  // Serverless (Vercel) has no durable process — skip interval scheduler.
+  if (isServerlessRuntime()) return;
   if (!isLocalDev()) return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;
   globalSchedule.__wishscoutDailyPriceCheck = true;

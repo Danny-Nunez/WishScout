@@ -7,7 +7,7 @@ import { isLocalDev } from "@/lib/security/admin-guard";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "WishScouts Admin (local only)",
+  title: "WishScouts Admin",
   robots: { index: false, follow: false },
 };
 

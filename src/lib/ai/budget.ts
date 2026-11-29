@@ -2,9 +2,12 @@ import { mkdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import { atomicWriteFile } from "@/lib/storage/atomic-write";
+import { privateDataPath } from "@/lib/storage/private-data-dir";
 import { calculateActualCost, estimateRequestCost } from "@/lib/ai/pricing";
 
-const USAGE_PATH = path.join(process.cwd(), "data", "private", "ai-usage.json");
+function usagePath(): string {
+  return privateDataPath("ai-usage.json");
+}
 
 const UsageRecordSchema = z.object({
   id: z.string(),
@@ -57,30 +60,55 @@ async function exists(filePath: string): Promise<boolean> {
 }
 
 async function readUsage(): Promise<UsageDocument> {
-  await mkdir(path.dirname(USAGE_PATH), { recursive: true });
-  if (!(await exists(USAGE_PATH))) {
+  const filePath = usagePath();
+  try {
+    await mkdir(path.dirname(filePath), { recursive: true });
+  } catch {
+    // Fall through — return in-memory defaults if FS is unavailable.
+    return defaultDoc();
+  }
+  if (!(await exists(filePath))) {
     const doc = defaultDoc();
-    await atomicWriteFile(USAGE_PATH, `${JSON.stringify(doc, null, 2)}\n`);
+    try {
+      await atomicWriteFile(filePath, `${JSON.stringify(doc, null, 2)}\n`);
+    } catch {
+      // ephemeral / read-only FS: keep defaults in memory for this request
+    }
     return doc;
   }
-  const raw = await readFile(USAGE_PATH, "utf8");
-  const parsed = UsageDocumentSchema.parse(JSON.parse(raw));
-  const month = currentMonthKey();
-  if (parsed.monthKey !== month) {
-    const rolled: UsageDocument = {
-      ...defaultDoc(),
-      monthKey: month,
-      monthlyBudgetUsd: parsed.monthlyBudgetUsd,
-    };
-    await atomicWriteFile(USAGE_PATH, `${JSON.stringify(rolled, null, 2)}\n`);
-    return rolled;
+  try {
+    const raw = await readFile(filePath, "utf8");
+    const parsed = UsageDocumentSchema.parse(JSON.parse(raw));
+    const month = currentMonthKey();
+    if (parsed.monthKey !== month) {
+      const rolled: UsageDocument = {
+        ...defaultDoc(),
+        monthKey: month,
+        monthlyBudgetUsd: parsed.monthlyBudgetUsd,
+      };
+      try {
+        await atomicWriteFile(filePath, `${JSON.stringify(rolled, null, 2)}\n`);
+      } catch {
+        // ignore write failures
+      }
+      return rolled;
+    }
+    return parsed;
+  } catch {
+    return defaultDoc();
   }
-  return parsed;
 }
 
 async function writeUsage(doc: UsageDocument): Promise<UsageDocument> {
   const validated = UsageDocumentSchema.parse(doc);
-  await atomicWriteFile(USAGE_PATH, `${JSON.stringify(validated, null, 2)}\n`);
+  try {
+    await atomicWriteFile(usagePath(), `${JSON.stringify(validated, null, 2)}\n`);
+  } catch (error) {
+    console.warn(
+      "[budget] could not persist AI usage:",
+      error instanceof Error ? error.message : error,
+    );
+  }
   return validated;
 }
 
