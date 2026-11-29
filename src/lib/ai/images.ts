@@ -3,18 +3,15 @@ import path from "node:path";
 import { randomBytes } from "node:crypto";
 import { safeFetchBinary } from "@/lib/url/fetch-safe";
 import { sanitizeUrl } from "@/lib/security/sanitize";
+import {
+  canUseLocalPublicWrites,
+  extensionFromContentType,
+  sanitizeKeyPart,
+  uploadPublicMedia,
+} from "@/lib/storage/media-upload";
 
 const PRODUCTS_DIR = path.join(process.cwd(), "public", "images", "products");
 const PROFILES_DIR = path.join(process.cwd(), "public", "images", "profiles");
-
-function extensionFromContentType(contentType: string | null, fallback = "jpg"): string {
-  if (!contentType) return fallback;
-  if (contentType.includes("png")) return "png";
-  if (contentType.includes("webp")) return "webp";
-  if (contentType.includes("gif")) return "gif";
-  if (contentType.includes("jpeg") || contentType.includes("jpg")) return "jpg";
-  return fallback;
-}
 
 export async function downloadProductImage(
   imageUrl: string,
@@ -25,6 +22,14 @@ export async function downloadProductImage(
 
   try {
     const { buffer, contentType } = await safeFetchBinary(safe, 3_000_000);
+    if (!canUseLocalPublicWrites()) {
+      return await uploadPublicMedia({
+        buffer,
+        mimeType: contentType || "image/jpeg",
+        folder: "products",
+        keyPrefix: productId,
+      });
+    }
     const ext = extensionFromContentType(contentType);
     await mkdir(PRODUCTS_DIR, { recursive: true });
     const filename = `${productId}-${randomBytes(4).toString("hex")}.${ext}`;
@@ -40,12 +45,30 @@ export async function saveUploadedProductImage(params: {
   mimeType: string;
   productId?: string;
 }): Promise<string> {
-  await mkdir(PRODUCTS_DIR, { recursive: true });
-  const ext = extensionFromContentType(params.mimeType, "png");
   const id = params.productId ?? `upload_${Date.now().toString(36)}`;
-  const filename = `${id}-${randomBytes(4).toString("hex")}.${ext}`;
-  await writeFile(path.join(PRODUCTS_DIR, filename), params.buffer);
-  return `/images/products/${filename}`;
+  if (!canUseLocalPublicWrites()) {
+    return uploadPublicMedia({
+      buffer: params.buffer,
+      mimeType: params.mimeType,
+      folder: "products",
+      keyPrefix: id,
+    });
+  }
+
+  try {
+    await mkdir(PRODUCTS_DIR, { recursive: true });
+    const ext = extensionFromContentType(params.mimeType, "png");
+    const filename = `${sanitizeKeyPart(id)}-${randomBytes(4).toString("hex")}.${ext}`;
+    await writeFile(path.join(PRODUCTS_DIR, filename), params.buffer);
+    return `/images/products/${filename}`;
+  } catch {
+    return uploadPublicMedia({
+      buffer: params.buffer,
+      mimeType: params.mimeType,
+      folder: "products",
+      keyPrefix: id,
+    });
+  }
 }
 
 export async function saveUploadedProfileImage(params: {
@@ -53,14 +76,29 @@ export async function saveUploadedProfileImage(params: {
   mimeType: string;
   profileKey?: string;
 }): Promise<string> {
-  await mkdir(PROFILES_DIR, { recursive: true });
-  const ext = extensionFromContentType(params.mimeType, "jpg");
-  const id = (params.profileKey || "profile")
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40) || "profile";
-  const filename = `${id}-${randomBytes(4).toString("hex")}.${ext}`;
-  await writeFile(path.join(PROFILES_DIR, filename), params.buffer);
-  return `/images/profiles/${filename}`;
+  const id = sanitizeKeyPart(params.profileKey || "profile");
+  if (!canUseLocalPublicWrites()) {
+    return uploadPublicMedia({
+      buffer: params.buffer,
+      mimeType: params.mimeType,
+      folder: "profiles",
+      keyPrefix: id,
+    });
+  }
+
+  try {
+    await mkdir(PROFILES_DIR, { recursive: true });
+    const ext = extensionFromContentType(params.mimeType, "jpg");
+    const filename = `${id}-${randomBytes(4).toString("hex")}.${ext}`;
+    await writeFile(path.join(PROFILES_DIR, filename), params.buffer);
+    return `/images/profiles/${filename}`;
+  } catch {
+    // Local disk unavailable — fall through to Supabase (also used on Vercel).
+    return uploadPublicMedia({
+      buffer: params.buffer,
+      mimeType: params.mimeType,
+      folder: "profiles",
+      keyPrefix: id,
+    });
+  }
 }
