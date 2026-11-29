@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Demonstration art set product image">
+  <rect width="800" height="600" fill="#F7F3EA"/>
+  <rect x="220" y="160" width="360" height="260" rx="24" fill="#F4E4D4"/>
+  <rect x="250" y="200" width="40" height="180" rx="8" fill="#C62828"/>
+  <rect x="310" y="200" width="40" height="180" rx="8" fill="#1565C0"/>
+  <rect x="370" y="200" width="40" height="180" rx="8" fill="#2E7D32"/>
+  <rect x="430" y="200" width="40" height="180" rx="8" fill="#F9A825"/>
+  <rect x="490" y="200" width="40" height="180" rx="8" fill="#6A1B9A"/>
+  <circle cx="560" cy="280" r="28" fill="#FFCC80"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2F5D50">Demo · Watercolor Art Set</text>
+</svg>

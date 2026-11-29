@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Demonstration headphones product image">
+  <rect width="800" height="600" fill="#F7F3EA"/>
+  <path d="M250 320 Q250 180 400 180 Q550 180 550 320" fill="none" stroke="#2F5D50" stroke-width="36" stroke-linecap="round"/>
+  <rect x="210" y="300" width="70" height="140" rx="24" fill="#2F5D50"/>
+  <rect x="520" y="300" width="70" height="140" rx="24" fill="#2F5D50"/>
+  <rect x="222" y="320" width="46" height="100" rx="16" fill="#3F7A68"/>
+  <rect x="532" y="320" width="46" height="100" rx="16" fill="#3F7A68"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2F5D50">Demo · Kids Headphones</text>
+</svg>

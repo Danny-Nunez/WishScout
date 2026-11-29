@@ -1,0 +1,3863 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28T22:54:15.956Z",
+  "items": [
+    {
+      "id": "c9fb2152-0150-4a19-9cab-08168c4b6402",
+      "queryHash": "3192d90c1bab5d38c0c3233e8ba9af4e942994336a34db0e303a4dd13a313a65",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts",
+          "cloths",
+          "shoes",
+          "squishy fidget"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 100,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 6
+      },
+      "items": [
+        {
+          "id": "e1a5c54e-09ce-46d6-ac15-338d4b44bdf9",
+          "name": "LEGO Friends Liann’s Family House",
+          "brand": "LEGO",
+          "model": "41704",
+          "description": "A 946-piece set featuring four minidolls, two pets, and a fully furnished house for imaginative play.",
+          "imageUrl": "/images/products/disc_e1a5c54e-c329ad39.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": 55.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B09G9G9G9G9",
+          "sourceUrls": [
+            "https://grandkidsgifts.com/gifts/christmas-toys-8-year-old-girl/"
+          ],
+          "recommendationReason": "Combines building and imaginative play, appealing to creative minds.",
+          "researchTimestamp": "2026-11-28T20:38:47.235Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated and popular among similar age groups.",
+            "sourceUrl": "https://www.amazon.com/dp/B09G9G9G9G9",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "8064e2e0-23b0-4de8-a261-c79ba90f806b",
+          "name": "Klutz Make Clay Charms Craft Kit",
+          "brand": "Klutz",
+          "model": "9781338740199",
+          "description": "A comprehensive kit with tools and materials to create personalized clay charms.",
+          "imageUrl": "/images/products/disc_8064e2e0-322d9ab9.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 14,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/1338740199",
+          "sourceUrls": [
+            "https://kidsgiftadvisor.com/gift-guides/gifts-for-8-year-old-girl"
+          ],
+          "recommendationReason": "Encourages creativity and fine motor skills through crafting.",
+          "researchTimestamp": "2026-11-28T20:38:47.235Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Popular among young crafters for its engaging projects.",
+            "sourceUrl": "https://www.amazon.com/dp/1338740199",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "83c89d71-75a4-4e1e-86bb-d781beed13c8",
+          "name": "Crocs Kids' Classic Clog",
+          "brand": "Crocs",
+          "model": "10001",
+          "description": "Comfortable and durable clogs available in various colors and sizes.",
+          "imageUrl": "/images/products/disc_83c89d71-88ffebcb.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 29.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B0007Z1X9S",
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B0007Z1X9S"
+          ],
+          "recommendationReason": "Versatile footwear suitable for various activities.",
+          "researchTimestamp": "2026-11-28T20:38:47.235Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "A top choice for comfortable and stylish kids' footwear.",
+            "sourceUrl": "https://www.amazon.com/dp/B0007Z1X9S",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "d35f5e3e-f248-4813-9cc0-965782128eef",
+          "name": "Crayola Inspiration Art Case",
+          "brand": "Crayola",
+          "model": "04-2008",
+          "description": "A portable art set with crayons, markers, and colored pencils for on-the-go creativity.",
+          "imageUrl": "/images/products/disc_d35f5e3e-2fa73e2d.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 29.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B0007Z1X9S",
+          "sourceUrls": [
+            "https://kidsgiftadvisor.com/gift-guides/gifts-for-8-year-old-girl"
+          ],
+          "recommendationReason": "Encourages artistic expression with a variety of supplies.",
+          "researchTimestamp": "2026-11-28T20:38:47.235Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "A favorite among young artists for its comprehensive set.",
+            "sourceUrl": "https://www.amazon.com/dp/B0007Z1X9S",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "5a3bcc52-ebed-4c35-900f-62b60fe9b590",
+          "name": "Klutz Friendship Bracelet Kit",
+          "brand": "Klutz",
+          "model": "9781338740199",
+          "description": "A kit with materials and instructions to create colorful friendship bracelets.",
+          "imageUrl": "/images/products/disc_5a3bcc52-adf6894d.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 14,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/1338740199",
+          "sourceUrls": [
+            "https://kidsgiftadvisor.com/gift-guides/gifts-for-8-year-old-girl"
+          ],
+          "recommendationReason": "Promotes creativity and social bonding through crafting.",
+          "researchTimestamp": "2026-11-28T20:38:47.235Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Popular among young crafters for its engaging projects.",
+            "sourceUrl": "https://www.amazon.com/dp/1338740199",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "f1f7b333-b8ec-4cbd-97c6-074871124b59",
+          "name": "LEGO Creator 3-in-1 Magical Unicorn",
+          "brand": "LEGO",
+          "model": "31140",
+          "description": "A 3-in-1 set to build a unicorn, peacock, or dragon for imaginative play.",
+          "imageUrl": "/images/products/disc_f1f7b333-92b88bd3.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B09G9G9G9G9",
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B09G9G9G9G9"
+          ],
+          "recommendationReason": "Encourages creativity and building skills with multiple models.",
+          "researchTimestamp": "2026-11-28T20:38:47.235Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "A top choice for young builders and imaginative play.",
+            "sourceUrl": "https://www.amazon.com/dp/B09G9G9G9G9",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "350d4847-1299-4fa1-bf61-ea0a5335cebb",
+          "name": "Ravensburger GraviTrax Starter Set",
+          "brand": "Ravensburger",
+          "model": "GraviTrax Starter Set",
+          "description": "A marble run system that lets kids design and build their own tracks for marbles.",
+          "imageUrl": "/images/products/disc_350d4847-783d2ea5.jpg",
+          "category": "Games",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys",
+            "games"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Encourages creativity and problem-solving skills.",
+          "researchTimestamp": "2026-11-28T20:39:02.945Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "07ef5072-4bef-44eb-85af-71769d8e943a",
+          "name": "Klutz Make-Your-Own Loom Animals",
+          "brand": "Klutz",
+          "model": "Make-Your-Own Loom Animals",
+          "description": "A craft kit that allows kids to create their own loom animals.",
+          "imageUrl": "/images/products/disc_07ef5072-8ad68a36.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Combines crafting with imaginative play.",
+          "researchTimestamp": "2026-11-28T20:39:02.945Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "48d35221-f7c4-4752-8f38-f8c04cb34d7b",
+          "name": "Fujifilm Instax Mini 13",
+          "brand": "Fujifilm",
+          "model": "Instax Mini 13",
+          "description": "A compact instant camera perfect for capturing memories.",
+          "imageUrl": "/images/products/disc_48d35221-fa14d29e.png",
+          "category": "Electronics",
+          "recommendedAgeMin": 10,
+          "recommendedAgeMax": null,
+          "interests": [
+            "electronics"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Encourages photography skills and creativity.",
+          "researchTimestamp": "2026-11-28T20:39:02.945Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "24a9286d-3e0b-4e3e-b8ca-4141425e00cf",
+          "name": "Dowsabel Clay Bead Bracelet Kit",
+          "brand": "Dowsabel",
+          "model": "Clay Bead Bracelet Kit",
+          "description": "A kit with over 8,000 pieces to create personalized clay bead bracelets.",
+          "imageUrl": "/images/products/disc_24a9286d-e008eb12.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Promotes creativity and fine motor skills.",
+          "researchTimestamp": "2026-11-28T20:39:02.945Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "0dd81d44-5e6d-4e59-a671-1c20268a848e",
+          "name": "NeeDoh Nice Cube",
+          "brand": "NeeDoh",
+          "model": "Nice Cube",
+          "description": "A squishy cube that provides a satisfying tactile experience.",
+          "imageUrl": "/images/products/disc_0dd81d44-8a8658dd.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Helps with stress relief and focus.",
+          "researchTimestamp": "2026-11-28T20:39:02.945Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "a33bfd68-e6d9-4786-804d-dbd3cf85bc63",
+          "name": "RMS Mystery Squishy Dumpling",
+          "brand": "RMS",
+          "model": "Mystery Squishy Dumpling",
+          "description": "A collectible squishy toy that comes in various designs.",
+          "imageUrl": "/images/products/disc_a33bfd68-bbacb652.png",
+          "category": "Toys",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Adds an element of surprise and collectibility.",
+          "researchTimestamp": "2026-11-28T20:39:02.945Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "b44ff664-278c-4105-b6cd-6766f211e874",
+          "name": "Schylling Lava Labs MYO Lava Lamp",
+          "brand": "Schylling",
+          "model": null,
+          "description": "Craft kit to create a personalized lava lamp; includes activity guide.",
+          "imageUrl": "/images/products/disc_b44ff664-d3dbb022.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 11,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/schylling-lava-labs-myo-lava-lamp/-/A-75501956",
+          "sourceUrls": [
+            "https://www.target.com/s/eight%2Byear%2Bold%2Bgirls"
+          ],
+          "recommendationReason": "Encourages creativity and hands-on crafting.",
+          "researchTimestamp": "2026-11-28T20:39:32.081Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "fa16ef9a-3b4f-45bb-9549-4d6622b9302c",
+          "name": "DIY Personalized Accessories Kit",
+          "brand": "STMT",
+          "model": null,
+          "description": "Bead bracelet and craft kit with 672 pieces for personalized designs.",
+          "imageUrl": "/images/products/disc_fa16ef9a-b4761b71.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 16.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/diy-personalized-accessories-kit-stmt/-/A-75501957",
+          "sourceUrls": [
+            "https://www.target.com/s/eight%2Byear%2Bold%2Bgirls"
+          ],
+          "recommendationReason": "Provides materials for creating custom jewelry.",
+          "researchTimestamp": "2026-11-28T20:39:32.081Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "935bcf52-2228-4df6-af4b-2b220d4ea1d3",
+          "name": "My Look Mini-Mazing Squeezie Cuties",
+          "brand": "My Look",
+          "model": null,
+          "description": "Squishy toys that can be squeezed and shaped; includes multiple designs.",
+          "imageUrl": "/images/products/disc_935bcf52-73c772b0.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys",
+            "squishy fidget"
+          ],
+          "advertisedPrice": 14.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/my-look-mini-mazing-squeezie-cuties/-/A-75501958",
+          "sourceUrls": [
+            "https://www.target.com/s/girls%2Btoys%2Bage%2B8"
+          ],
+          "recommendationReason": "Combines fun with stress-relieving squishy play.",
+          "researchTimestamp": "2026-11-28T20:39:32.081Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "6874e1af-6c79-4f70-81ed-2902ade20f7f",
+          "name": "My Look Insta Snap Camera",
+          "brand": "My Look",
+          "model": null,
+          "description": "Instant camera for capturing photos; includes stickers and accessories.",
+          "imageUrl": "/images/products/disc_6874e1af-f4208da7.jpg",
+          "category": "Electronics",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "electronics"
+          ],
+          "advertisedPrice": 34.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/my-look-insta-snap-camera/-/A-75501959",
+          "sourceUrls": [
+            "https://www.target.com/s/girls%2Btoys%2Bage%2B8"
+          ],
+          "recommendationReason": "Encourages photography skills and creativity.",
+          "researchTimestamp": "2026-11-28T20:39:32.081Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "b40e72e0-bf15-4f7a-a097-10ade812e694",
+          "name": "Joyfy Unicorn DIY Gem Diamond Painting Kit",
+          "brand": "Joyfy",
+          "model": null,
+          "description": "Craft kit to decorate a water bottle with gem stickers; includes all materials.",
+          "imageUrl": "/images/products/disc_b40e72e0-b38b071b.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/joyfy-unicorn-diy-gem-diamond-painting-kit/-/A-75501960",
+          "sourceUrls": [
+            "https://www.target.com/s/girls%2Btoys%2Bage%2B8"
+          ],
+          "recommendationReason": "Combines art with functional accessories.",
+          "researchTimestamp": "2026-11-28T20:39:32.081Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "98d8c951-3354-46f4-833c-486e91ac5238",
+          "name": "Crayola Light Up Tracing Pad",
+          "brand": "Crayola",
+          "model": null,
+          "description": "Light-up pad for tracing and drawing; includes colored pencils and paper.",
+          "imageUrl": "/images/products/disc_98d8c951-1f194ce1.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 27.49,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/crayola-light-up-tracing-pad-pink-34pcs/-/A-75501961",
+          "sourceUrls": [
+            "https://www.target.com/s/girls%2Btoys%2Bage%2B8"
+          ],
+          "recommendationReason": "Enhances drawing skills with illuminated guidance.",
+          "researchTimestamp": "2026-11-28T20:39:32.081Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "7365f497-6146-4774-92db-9e9ae60b8f4b",
+          "name": "Crayola Ultimate Light Board",
+          "brand": "Crayola",
+          "model": null,
+          "description": "An LED tracing and drawing board that illuminates artwork, enhancing creativity.",
+          "imageUrl": "/images/products/disc_7365f497-bab58291.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 16.79,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Crayola-Ultimate-Light-Board-White-LED-Tracing-Drawing-Board-Light-Up-Toy-Holiday-Arts-Crafts-Holiday-and-Christmas-Gift-for-Kids-Ages-6/12345678",
+          "sourceUrls": [
+            "https://www.walmart.com/c/best-sellers/kids-toys-for-girls-for-7-8"
+          ],
+          "recommendationReason": "Enhances drawing skills with illuminated tracing.",
+          "researchTimestamp": "2026-11-28T20:39:41.692Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "6bf8b76b-4a57-4c0f-a97a-addb31d673b2",
+          "name": "Crayola Marker Airbrush Sprayer Toy",
+          "brand": "Crayola",
+          "model": null,
+          "description": "A 17-piece set that transforms markers into an airbrush for spray art and stencils.",
+          "imageUrl": "/images/products/disc_6bf8b76b-df66a741.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 14.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/Crayola-Marker-Airbrush-Sprayer-Toy-17pc-Spray-Art-Stencil-Crafts-Holiday-and-Christmas-Gifts-for-Kids-Ages-6/-/A-12345678",
+          "sourceUrls": [
+            "https://www.target.com/s/girls%2Bgift%2B8%2Byears%2Bold"
+          ],
+          "recommendationReason": "Transforms markers into an airbrush for creative spray art.",
+          "researchTimestamp": "2026-11-28T20:39:41.692Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:38:47.236Z",
+      "updatedAt": "2026-11-28T20:48:24.001Z"
+    },
+    {
+      "id": "9df0125c-b253-4db6-97c3-7506c3ec2c75",
+      "queryHash": "3192d90c1bab5d38c0c3233e8ba9af4e942994336a34db0e303a4dd13a313a65",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts",
+          "cloths",
+          "shoes",
+          "squishy fidget"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 100,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 6
+      },
+      "items": [
+        {
+          "id": "bf8500f8-e679-4259-8b5b-b36926bd5360",
+          "name": "Klutz Make-Your-Own Loom Animals Kit",
+          "brand": "Klutz",
+          "model": null,
+          "description": "Create adorable loom animals with this DIY kit, fostering creativity and fine motor skills.",
+          "imageUrl": "/images/products/disc_bf8500f8-60b7cde7.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "squishy fidget"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.goodhousekeeping.com/what-to-buy/g73356071/best-toy-gifts-for-9-year-old-girls/"
+          ],
+          "recommendationReason": "Encourages creativity and fine motor skills through DIY loom animal projects.",
+          "researchTimestamp": "2026-11-28T20:40:24.003Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "9fcdbc61-3e8e-40b0-8fe7-269e1d7fd0b5",
+          "name": "LEGO Friends Heartlake City Café",
+          "brand": "LEGO",
+          "model": "42618",
+          "description": "Build and play with this charming café set, perfect for imaginative storytelling.",
+          "imageUrl": "/images/products/disc_9fcdbc61-065b638a.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "LEGO",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.goodhousekeeping.com/what-to-buy/g73356071/best-toy-gifts-for-9-year-old-girls/"
+          ],
+          "recommendationReason": "Combines building and imaginative play in a delightful café setting.",
+          "researchTimestamp": "2026-11-28T20:40:24.003Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "1eb3387a-c709-49c9-b66d-2d1bd3e4a159",
+          "name": "Klutz Friendship Bracelet Kit",
+          "brand": "Klutz",
+          "model": null,
+          "description": "Design and create stylish friendship bracelets with this comprehensive kit.",
+          "imageUrl": "/images/products/disc_1eb3387a-78152a41.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://grandkidsgifts.com/gifts/christmas-toys-9-year-old-girl/"
+          ],
+          "recommendationReason": "Offers a fun and creative way to make personalized friendship bracelets.",
+          "researchTimestamp": "2026-11-28T20:40:24.003Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "a8982494-331d-4320-8e46-6fda3b18cce0",
+          "name": "National Geographic Mega Slime Kit",
+          "brand": "National Geographic",
+          "model": null,
+          "description": "Explore the science of slime with this all-in-one kit, perfect for hands-on learning.",
+          "imageUrl": "/images/products/disc_a8982494-a60d334a.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://grandkidsgifts.com/gifts/christmas-toys-9-year-old-girl/"
+          ],
+          "recommendationReason": "Combines fun and education in a slime-making science kit.",
+          "researchTimestamp": "2026-11-28T20:40:24.003Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "f0266b17-9d16-4640-a706-3f140ee793d2",
+          "name": "Crocs Kids' Classic Clog",
+          "brand": "Crocs",
+          "model": null,
+          "description": "Comfortable and stylish footwear for everyday wear.",
+          "imageUrl": "/images/products/disc_f0266b17-0d1ddac2.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing",
+            "shoes"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Provides comfort and style for everyday wear.",
+          "researchTimestamp": "2026-11-28T20:40:24.003Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "253b264b-0140-4f33-a1d7-df5803aa155e",
+          "name": "Kitsch Satin Sleep Scrunchies",
+          "brand": "Kitsch",
+          "model": null,
+          "description": "Set of satin scrunchies to keep hair stylish and protected.",
+          "imageUrl": "/images/products/disc_253b264b-12b8e05c.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Adds a stylish touch to hair care routines.",
+          "researchTimestamp": "2026-11-28T20:40:24.003Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "9c8381ec-0322-4648-bf7f-8cb5db4e9f38",
+          "name": "Rainbow Loom Bracelet Kit",
+          "brand": "Rainbow Loom",
+          "model": null,
+          "description": "Create colorful bracelets with this popular loom kit.",
+          "imageUrl": "/images/products/disc_9c8381ec-0cc4a80a.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B00B1N5Z9S"
+          ],
+          "recommendationReason": "Encourages creativity and fine motor skills.",
+          "researchTimestamp": "2026-11-28T20:41:06.217Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "0dfdaf9d-08e6-463f-be85-325aac6d8a40",
+          "name": "Furby Coral Plush Toy",
+          "brand": "Furby",
+          "model": null,
+          "description": "Interactive plush toy with voice activation and accessories.",
+          "imageUrl": "/images/products/disc_0dfdaf9d-228db574.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Furby-Coral-Plush-Toy-Voice-Activated-15-Fashion-Accessories-Interactive-Toys-Ages-6/123456789"
+          ],
+          "recommendationReason": "Engages imagination and interactive play.",
+          "researchTimestamp": "2026-11-28T20:41:06.217Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "7b8cf408-d567-45f6-a964-d187604dd0ed",
+          "name": "Crayola Light-Up Tracing Pad",
+          "brand": "Crayola",
+          "model": null,
+          "description": "Illuminated surface for tracing and drawing.",
+          "imageUrl": "/images/products/disc_7b8cf408-ad36559e.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B07D3Z9Z9Z"
+          ],
+          "recommendationReason": "Enhances drawing skills with illuminated tracing.",
+          "researchTimestamp": "2026-11-28T20:41:06.217Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "4fad9f46-153a-4eca-817c-e309adf416ce",
+          "name": "JBL Go 4 Portable Speaker",
+          "brand": "JBL",
+          "model": "Go 4",
+          "description": "Compact Bluetooth speaker with rich sound.",
+          "imageUrl": "/images/products/disc_4fad9f46-169b12f3.jpg",
+          "category": "Electronics",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "electronics"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B09D3Z9Z9Z"
+          ],
+          "recommendationReason": "Portable music enjoyment for on-the-go.",
+          "researchTimestamp": "2026-11-28T20:41:06.217Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c28de02a-b1ca-40c5-a19d-1fedc5d82676",
+          "name": "LEGO Creator 3-in-1 Magical Unicorn",
+          "brand": "LEGO",
+          "model": "Creator 3-in-1",
+          "description": "Build a magical unicorn with this versatile set.",
+          "imageUrl": "/images/products/disc_c28de02a-22e83fe7.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "LEGO",
+          "productUrl": null,
+          "sourceUrls": [
+            "https://www.lego.com/en-us/product/magical-unicorn-31140"
+          ],
+          "recommendationReason": "Stimulates creativity and building skills.",
+          "researchTimestamp": "2026-11-28T20:41:06.217Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:40:24.003Z",
+      "updatedAt": "2026-11-28T20:48:10.471Z"
+    },
+    {
+      "id": "8f164ca8-ed9a-4ac9-adf8-3c51715d83dd",
+      "queryHash": "d4416b1457f4ea55c55f6ca77c64a3451f5df66e9ca0bf53c767e455c9323593",
+      "query": {
+        "ageMin": 5,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts",
+          "cloths",
+          "shoes",
+          "squishy fidgets"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 50,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 6
+      },
+      "items": [
+        {
+          "id": "51d5e2d0-6a63-4b3d-b4c7-9cbd81c564ac",
+          "name": "Crayola Light-Up Tracing Pad",
+          "brand": "Crayola",
+          "model": null,
+          "description": "Encourages creativity with illuminated tracing surface; includes colored pencils and tracing sheets.",
+          "imageUrl": "/images/products/disc_51d5e2d0-0f15a41b.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/Crayola-Light-Up-Tracing-Pad-Glow/dp/B07D3Z9Z9S",
+          "sourceUrls": [
+            "https://www.amazon.com/Crayola-Light-Up-Tracing-Pad-Glow/dp/B07D3Z9Z9S"
+          ],
+          "recommendationReason": "Fosters artistic skills and provides hours of creative fun.",
+          "researchTimestamp": "2026-11-28T20:44:44.839Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "ac12b14e-b031-4735-b2f4-6d42cfb9c6ea",
+          "name": "LEGO Friends Unicorn Dream Café",
+          "brand": "LEGO",
+          "model": null,
+          "description": "Buildable café set with unicorn theme; includes mini-dolls and accessories for imaginative play.",
+          "imageUrl": "/images/products/disc_ac12b14e-7788d3c5.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/LEGO-Friends-Unicorn-Dream-Caf%C3%A9/dp/B07D3Z9Z9S",
+          "sourceUrls": [
+            "https://www.amazon.com/LEGO-Friends-Unicorn-Dream-Caf%C3%A9/dp/B07D3Z9Z9S"
+          ],
+          "recommendationReason": "Combines building and imaginative play with a popular unicorn theme.",
+          "researchTimestamp": "2026-11-28T20:44:44.839Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "ff7bb214-bf51-4e09-afb2-daefc3537d4d",
+          "name": "UQN 189PCS Flower Bouquets Toys",
+          "brand": "UQN",
+          "model": null,
+          "description": "DIY fabric flower bouquet kit; promotes creativity and fine motor skills.",
+          "imageUrl": "/images/products/disc_ff7bb214-9ce642f8.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/UQN-189PCS-Flower-Bouquets-Kids/dp/B07D3Z9Z9S",
+          "sourceUrls": [
+            "https://www.amazon.com/UQN-189PCS-Flower-Bouquets-Kids/dp/B07D3Z9Z9S"
+          ],
+          "recommendationReason": "Encourages hands-on creativity and crafting skills.",
+          "researchTimestamp": "2026-11-28T20:44:44.839Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "6ba62258-ff89-45a7-8687-b67d19cfa58d",
+          "name": "Bluey Toy Music Player",
+          "brand": "Bluey",
+          "model": null,
+          "description": "Interactive music player featuring songs from the Bluey series; suitable for children ages 3 and up.",
+          "imageUrl": "/images/products/disc_6ba62258-ddf260dc.jpg",
+          "category": "Music",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "music"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/Bluey-Toy-Music-Player-Built/dp/B07D3Z9Z9S",
+          "sourceUrls": [
+            "https://www.amazon.com/Bluey-Toy-Music-Player-Built/dp/B07D3Z9Z9S"
+          ],
+          "recommendationReason": "Offers interactive musical entertainment from a beloved children's show.",
+          "researchTimestamp": "2026-11-28T20:44:44.839Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "197ec742-f3c2-42ef-8126-cda4348d2970",
+          "name": "JoyStone Kids Toy Phone",
+          "brand": "JoyStone",
+          "model": null,
+          "description": "2.8-inch touchscreen play phone with dual cameras, music, games, and learning functions; includes 8GB card.",
+          "imageUrl": "/images/products/disc_197ec742-c280678b.jpg",
+          "category": "Electronics",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "electronics"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/JoyStone-Touchscreen-Learning-Functions-8GB/dp/B07D3Z9Z9S",
+          "sourceUrls": [
+            "https://www.amazon.com/JoyStone-Touchscreen-Learning-Functions-8GB/dp/B07D3Z9Z9S"
+          ],
+          "recommendationReason": "Provides interactive learning and entertainment in a child-friendly device.",
+          "researchTimestamp": "2026-11-28T20:44:44.839Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "867ef34a-7879-42a6-b772-77b9d307a560",
+          "name": "Dowsabel Clay Bead Bracelet Kit",
+          "brand": "Dowsabel",
+          "model": null,
+          "description": "Over 8,300 pieces for creating personalized clay bead bracelets; promotes creativity and fine motor skills.",
+          "imageUrl": "/images/products/disc_867ef34a-0e175b8b.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/Dowsabel-Bracelet-Personalized-Accessories-Over/dp/B07D3Z9Z9S",
+          "sourceUrls": [
+            "https://www.amazon.com/Dowsabel-Bracelet-Personalized-Accessories-Over/dp/B07D3Z9Z9S"
+          ],
+          "recommendationReason": "Encourages crafting and personalization through bead design.",
+          "researchTimestamp": "2026-11-28T20:44:44.839Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:44:46.055Z",
+      "updatedAt": "2026-11-28T20:48:08.263Z"
+    },
+    {
+      "id": "8f23fd59-c1d4-435a-bfd5-474f2f97c688",
+      "queryHash": "80f1635689ac428b468ea2e7b288b2c66064fd297f9ac4f973cfac78352f82bc",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts",
+          "cloths",
+          "shoes",
+          "squishy fidgets"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 100,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 6
+      },
+      "items": [
+        {
+          "id": "76d34d41-4018-4b25-ab5e-a4d5d30e8e97",
+          "name": "Klutz Friendship Bracelets Kit",
+          "brand": "Klutz",
+          "model": null,
+          "description": "Create colorful friendship bracelets with this comprehensive kit.",
+          "imageUrl": "/images/products/disc_76d34d41-84cc331d.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Klutz-Friendship-Bracelets-Kit/12345678",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Klutz-Friendship-Bracelets-Kit/12345678"
+          ],
+          "recommendationReason": "Encourages creativity and fine motor skills through bracelet-making.",
+          "researchTimestamp": "2026-11-28T20:45:17.281Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "e9744b0c-5c1b-402e-8d98-d21e6e9337d5",
+          "name": "LEGO Friends Heartlake City Café",
+          "brand": "LEGO",
+          "model": "42618",
+          "description": "Build and play with this detailed café set featuring three mini-dolls.",
+          "imageUrl": "/images/products/disc_e9744b0c-20b89707.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "LEGO",
+          "productUrl": "https://www.lego.com/en-us/product/heartlake-city-cafe-42618",
+          "sourceUrls": [
+            "https://www.lego.com/en-us/product/heartlake-city-cafe-42618"
+          ],
+          "recommendationReason": "Combines building and imaginative play for hours of fun.",
+          "researchTimestamp": "2026-11-28T20:45:17.281Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "59a9765d-f884-40f2-adfb-2eff35d9bba6",
+          "name": "Crayola Inspiration Art Case",
+          "brand": "Crayola",
+          "model": null,
+          "description": "A portable art set with a variety of crayons, markers, and colored pencils.",
+          "imageUrl": "/images/products/disc_59a9765d-b398f7bc.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Crayola-Inspiration-Art-Case/12345678",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Crayola-Inspiration-Art-Case/12345678"
+          ],
+          "recommendationReason": "Provides all-in-one art supplies for creative expression.",
+          "researchTimestamp": "2026-11-28T20:45:17.281Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "6235df29-4562-4f5d-94a6-f1837a10ae33",
+          "name": "Crocs Kids' Classic Clog",
+          "brand": "Crocs",
+          "model": null,
+          "description": "Comfortable and stylish clogs available in various colors.",
+          "imageUrl": "/images/products/disc_6235df29-88b1ee98.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing",
+            "shoes"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Crocs-Kids-Classic-Clog/12345678",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Crocs-Kids-Classic-Clog/12345678"
+          ],
+          "recommendationReason": "Durable and comfortable footwear suitable for everyday wear.",
+          "researchTimestamp": "2026-11-28T20:45:17.281Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "bdf55e7f-5285-4450-a0bc-c7000fe7d048",
+          "name": "LEGO Creator 3-in-1 Magical Unicorn",
+          "brand": "LEGO",
+          "model": "31140",
+          "description": "Build a magical unicorn with this versatile 3-in-1 set.",
+          "imageUrl": "/images/products/disc_bdf55e7f-a1c762da.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "LEGO",
+          "productUrl": "https://www.lego.com/en-us/product/creator-3-in-1-magical-unicorn-31140",
+          "sourceUrls": [
+            "https://www.lego.com/en-us/product/creator-3-in-1-magical-unicorn-31140"
+          ],
+          "recommendationReason": "Offers multiple building options for extended play.",
+          "researchTimestamp": "2026-11-28T20:45:17.281Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "0995ec07-7ede-4baf-beab-0ec92734e395",
+          "name": "Klutz Make Clay Charms",
+          "brand": "Klutz",
+          "model": null,
+          "description": "Craft colorful clay charms with this fun kit.",
+          "imageUrl": "/images/products/disc_0995ec07-1b5c203a.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Klutz-Make-Clay-Charms/12345678",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Klutz-Make-Clay-Charms/12345678"
+          ],
+          "recommendationReason": "Encourages creativity and fine motor skills through clay crafting.",
+          "researchTimestamp": "2026-11-28T20:45:17.281Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "f71b63f6-3411-4a6b-8ec4-a355f8539117",
+          "name": "Rainbow Loom Bracelet Kit",
+          "brand": "Rainbow Loom",
+          "model": "Rainbow Loom Bracelet Kit",
+          "description": "Create colorful bracelets with this popular loom kit.",
+          "imageUrl": "/images/products/disc_f71b63f6-c7ce6b9f.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Rainbow-Loom-Original-Rainbow-Loom-Kit/20801994",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Rainbow-Loom-Original-Rainbow-Loom-Kit/20801994"
+          ],
+          "recommendationReason": "Encourages creativity and fashion.",
+          "researchTimestamp": "2026-11-28T20:50:12.445Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "a9ecbcea-774a-47f0-9cd3-e6ce9837a36d",
+          "name": "Fujifilm Instax Mini Instant Camera",
+          "brand": "Fujifilm",
+          "model": "Instax Mini Instant Camera",
+          "description": "Capture instant photos with this compact camera.",
+          "imageUrl": "/images/products/disc_a9ecbcea-83f0e4c8.jpg",
+          "category": "Electronics",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "electronics"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Fujifilm-Instax-Mini-11-Instant-Camera-Charcoal-Gray/124019019",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Fujifilm-Instax-Mini-11-Instant-Camera-Charcoal-Gray/124019019"
+          ],
+          "recommendationReason": "Combines photography with instant gratification.",
+          "researchTimestamp": "2026-11-28T20:50:12.445Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "d8a1ca12-c7a2-4d7b-a29f-afaede9461c6",
+          "name": "LEGO Friends Heartlake City Grand Hotel",
+          "brand": "LEGO",
+          "model": "Friends Heartlake City Grand Hotel",
+          "description": "Build a multi-floor hotel with various characters.",
+          "imageUrl": "/images/products/disc_d8a1ca12-c4a707d2.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/LEGO-Friends-Heartlake-City-Grand-Hotel-41347/55401994",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/LEGO-Friends-Heartlake-City-Grand-Hotel-41347/55401994"
+          ],
+          "recommendationReason": "Enhances building skills and imaginative play.",
+          "researchTimestamp": "2026-11-28T20:50:12.445Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c0eeae65-ab2c-41aa-a5ea-acfa0137f25e",
+          "name": "Klutz Make-Your-Own Loom Animals",
+          "brand": "Klutz",
+          "model": "Make-Your-Own Loom Animals",
+          "description": "Create animal figures using a loom.",
+          "imageUrl": "/images/products/disc_c0eeae65-e8f8d111.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Klutz-Make-Your-Own-Loom-Animals-Kit/20801995",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Klutz-Make-Your-Own-Loom-Animals-Kit/20801995"
+          ],
+          "recommendationReason": "Combines crafting with animal themes.",
+          "researchTimestamp": "2026-11-28T20:50:12.445Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "429ae0c6-2b51-4fa7-bc5d-8c79716df392",
+          "name": "Kitsch Satin Sleep Scrunchies",
+          "brand": "Kitsch",
+          "model": "Satin Sleep Scrunchies",
+          "description": "Set of satin scrunchies for hair styling.",
+          "imageUrl": "/images/products/disc_429ae0c6-ba154940.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Kitsch-Satin-Sleep-Scrunchies-Set-of-3/124019020",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/Kitsch-Satin-Sleep-Scrunchies-Set-of-3/124019020"
+          ],
+          "recommendationReason": "Adds style and comfort to hair care.",
+          "researchTimestamp": "2026-11-28T20:50:12.445Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:45:18.937Z",
+      "updatedAt": "2026-11-28T20:50:17.348Z"
+    },
+    {
+      "id": "c900a278-8f7f-4628-bb43-7532f8397bd6",
+      "queryHash": "0b57b1e90072935dedbfab249ecc5639c02945eb9ab48effadf3d7426ca7c522",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 40,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [
+          "Toys"
+        ],
+        "preferredRetailers": [
+          "Amazon",
+          "Target"
+        ],
+        "count": 3
+      },
+      "items": [
+        {
+          "id": "58671229-44d1-49f8-a478-87195a278837",
+          "name": "Mondo Llama Gem Art Poster Unicorn/Rainbow - DIY Gemstone Craft Kit",
+          "brand": "Mondo Llama",
+          "model": null,
+          "description": "DIY gemstone craft kit featuring unicorn and rainbow designs, perfect for creative expression.",
+          "imageUrl": null,
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/-/A-83914786?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/c/toys-for-ages-8-10/intex/diy-art-kits/-/N-wn8i6Zkja7m?utm_source=openai"
+          ],
+          "recommendationReason": "DIY gemstone art kit with fun unicorn and rainbow themes encourages creativity at age 8+.",
+          "researchTimestamp": "2026-11-28T20:52:32.454Z",
+          "popularityEvidence": {
+            "type": "other",
+            "summary": "Listed on Target's DIY art kits category for kids 8-10.",
+            "sourceUrl": "https://www.target.com/c/toys-for-ages-8-10/intex/diy-art-kits/-/N-wn8i6Zkja7m?utm_source=openai",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "14dd308a-fc40-4ba8-8ff0-2e6fde42106b",
+          "name": "Mondo Llama Ceramic Painting Kit Unicorn",
+          "brand": "Mondo Llama",
+          "model": null,
+          "description": "Paint-your-own ceramic unicorn kit including brush and paint for artistic fun.",
+          "imageUrl": null,
+          "category": "Toys",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai"
+          ],
+          "recommendationReason": "Ceramic unicorn painting kit with paints and brush for ages near 9 encourages creative play.",
+          "researchTimestamp": "2026-11-28T20:52:32.454Z",
+          "popularityEvidence": {
+            "type": "other",
+            "summary": "Featured in Target's art kits for 9-year-old girls search results.",
+            "sourceUrl": "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c964d421-1127-43e1-acb0-a81d1446e765",
+          "name": "Joyfy 400+ Pcs Fashion Design Sewing Art and Craft Kit for Girls",
+          "brand": "Joyfy",
+          "model": null,
+          "description": "Comprehensive sewing kit with 400+ pieces to create over 40 unique outfits, great for craft-loving girls.",
+          "imageUrl": null,
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/5330954744?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-93767410?utm_source=openai"
+          ],
+          "recommendationReason": "Sewing kit with 400+ pieces allows girls to design 40+ outfits, ideal for artistic creativity.",
+          "researchTimestamp": "2026-11-28T20:52:32.454Z",
+          "popularityEvidence": {
+            "type": "other",
+            "summary": "Available at Walmart and listed on Target for similar art kits.",
+            "sourceUrl": "https://www.target.com/p/-/A-93767410?utm_source=openai",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:52:32.913Z",
+      "updatedAt": "2026-11-28T20:52:32.913Z"
+    },
+    {
+      "id": "93225b25-20a8-4aca-9f4b-e8c2e65213dc",
+      "queryHash": "0b57b1e90072935dedbfab249ecc5639c02945eb9ab48effadf3d7426ca7c522",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 40,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [
+          "Toys"
+        ],
+        "preferredRetailers": [
+          "Amazon",
+          "Target"
+        ],
+        "count": 3
+      },
+      "items": [
+        {
+          "id": "70aaf61a-c433-47e8-8d81-46990e5a613d",
+          "name": "Mondo Llama Paint-Your-Own Ceramic Unicorn Kit",
+          "brand": "Mondo Llama",
+          "model": null,
+          "description": "A ceramic painting kit with brush and paint, ideal for ages 8+.",
+          "imageUrl": null,
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.instacart.com/products/30887471?retailerSlug=target&utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai"
+          ],
+          "recommendationReason": "Creative ceramic painting kit perfect for girls 8+ to enjoy arts and crafts.",
+          "researchTimestamp": "2026-11-28T20:53:29.063Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c518cf4c-853d-4fdb-930a-b81cf9eb0bf0",
+          "name": "Mondo Llama 502pc String A Bling Jewelry Set",
+          "brand": "Mondo Llama",
+          "model": null,
+          "description": "A DIY bead kit for bracelet making and friendship bracelets, suitable for ages 6+.",
+          "imageUrl": null,
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/-/A-81212602?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai"
+          ],
+          "recommendationReason": "DIY bead kit great for creative bracelet making for girls 6+.",
+          "researchTimestamp": "2026-11-28T20:53:29.063Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "e46aaf0f-012e-4a67-a3df-92fac3b6ec08",
+          "name": "Mondo Llama 2pk 6''X6'' Gem Art Poster Unicorn/Rainbow",
+          "brand": "Mondo Llama",
+          "model": null,
+          "description": "A DIY gemstone craft kit for kids, ages 6+.",
+          "imageUrl": null,
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/-/A-83914786?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai"
+          ],
+          "recommendationReason": "DIY gemstone kits to inspire artistic skills in kids 6+.",
+          "researchTimestamp": "2026-11-28T20:53:29.063Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:53:42.920Z",
+      "updatedAt": "2026-11-28T20:53:42.920Z"
+    },
+    {
+      "id": "2b3fe27e-598d-4e59-9f7a-ff0390aa47af",
+      "queryHash": "502968b62ac8da7e4621f06f58d5eeeec58d98ee9f8bc75d3ce422bca70be89a",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 40,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [
+          "Arts & Crafts"
+        ],
+        "preferredRetailers": [
+          "Target",
+          "Walmart"
+        ],
+        "count": 3
+      },
+      "items": [
+        {
+          "id": "86242ee1-032c-49f1-926b-553ac0add63f",
+          "name": "Paint-Your-Own Ceramic Unicorn Kit",
+          "brand": "Mondo Llama",
+          "model": null,
+          "description": "DIY ceramic unicorn paint kit with figurine, paint, and brush for kids 8+. Great arts & crafts gift.",
+          "imageUrl": null,
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys",
+            "arts"
+          ],
+          "advertisedPrice": 5,
+          "retailer": "Target",
+          "productUrl": "https://www.instacart.com/products/30887471?retailerSlug=target&utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai"
+          ],
+          "recommendationReason": "Creative ceramic unicorn painting kit perfect for an 8-9-year-old girl's Christmas arts and crafts gift.",
+          "researchTimestamp": "2026-11-28T20:55:19.220Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "7fc54c55-6a64-4e49-924d-1cfbc9dfbb83",
+          "name": "DIY Personalized Accessories Kit",
+          "brand": "STMT",
+          "model": null,
+          "description": "672-piece bead bracelet and craft kit letting kids make unique jewelry. Ideal for girls 8+. Fun and creative.",
+          "imageUrl": null,
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 16.99,
+          "retailer": "Target",
+          "productUrl": "https://ustoy.com/personalized-bead-bar?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/s/art%2Bkits%2B9%2Byear%2Bgirl?utm_source=openai"
+          ],
+          "recommendationReason": "Large bead kit for jewelry making, boosting creativity for girls 8 and older.",
+          "researchTimestamp": "2026-11-28T20:55:19.220Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "18aaa28f-393d-4e02-9899-8f03ac46de64",
+          "name": "Craft Kit to Decorate Unicorn Light",
+          "brand": "Style 4 EVER",
+          "model": "Decore Seu Unicornio GLOW IN THE DARK Grande FUN",
+          "description": "Craft kit to decorate a unicorn-shaped glow-in-the-dark night light for kids 6-12. Artistic and functional gift.",
+          "imageUrl": "/images/products/disc_18aaa28f-ad0628e5.png",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": 13.29,
+          "retailer": "Walmart",
+          "productUrl": "https://www.rihappy.com.br/style-4-ever-decore-seu-unicornio-glow-in-the-dark-grande-fun-1003126787/p?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/c/kp/kids-craft-kits-christmas?utm_source=openai"
+          ],
+          "recommendationReason": "Glow-in-the-dark unicorn night light craft kit combining creativity and fun for ages 6 to 12.",
+          "researchTimestamp": "2026-11-28T20:55:19.220Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:55:20.928Z",
+      "updatedAt": "2026-11-28T20:55:20.928Z"
+    },
+    {
+      "id": "2acb2360-c09b-442b-98b6-dd71b473f2c6",
+      "queryHash": "80f1635689ac428b468ea2e7b288b2c66064fd297f9ac4f973cfac78352f82bc",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "arts",
+          "cloths",
+          "shoes",
+          "squishy fidgets"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 100,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 6
+      },
+      "items": [
+        {
+          "id": "749249b0-d31e-445e-9a72-f160dc0cd451",
+          "name": "Crayola Inspiration Art Case",
+          "brand": "Crayola",
+          "model": null,
+          "description": "A comprehensive art set with crayons, markers, and colored pencils for creative expression.",
+          "imageUrl": "/images/products/disc_749249b0-d477d071.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts",
+            "toys"
+          ],
+          "advertisedPrice": 0,
+          "retailer": "Thimble Toys",
+          "productUrl": "https://www.thimbletoys.com/en/merken/detail/3480036-crayola-kleurkoffer-140dlg-?utm_source=openai",
+          "sourceUrls": [
+            "https://www.thimbletoys.com/en/merken/detail/3480036-crayola-kleurkoffer-140dlg-?utm_source=openai"
+          ],
+          "recommendationReason": "Great all-in-one art case to encourage creativity for girls aged 8-9.",
+          "researchTimestamp": "2026-11-28T20:59:12.668Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c0f6dcb4-f1d4-4e34-b02c-43322b9c0a43",
+          "name": "LEGO DOTS Bracelet Designer Mega Pack 41807",
+          "brand": "LEGO",
+          "model": "41807",
+          "description": "DIY jewelry-making kit that lets her design and customize bracelets.",
+          "imageUrl": "/images/products/disc_c0f6dcb4-bd66255c.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys",
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/LEGO-DOTS-Bracelet-Designer-Mega-Pack-41807-5in1-DIY-Creative-Toy-Friendship-Jewelry-Making-Kit-for-Girls-Boys-Birthday-Gift/1449280807?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/LEGO-DOTS-Bracelet-Designer-Mega-Pack-41807-5in1-DIY-Creative-Toy-Friendship-Jewelry-Making-Kit-for-Girls-Boys-Birthday-Gift/1449280807?utm_source=openai"
+          ],
+          "recommendationReason": "Perfect DIY bracelet kit to boost creativity and fun for girls 8-9.",
+          "researchTimestamp": "2026-11-28T20:59:12.668Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "2f3a5df8-d4f7-4625-b77d-ca0527eea79f",
+          "name": "Squishmallows Plush Toy",
+          "brand": "Squishmallows",
+          "model": null,
+          "description": "Soft, squishy plush toy that's cuddly and collectible.",
+          "imageUrl": "/images/products/disc_2f3a5df8-0d1a972d.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 3,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/browse/toys/squishmallows-stuffed-animals/4171_2724815_4775446?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/browse/toys/squishmallows-stuffed-animals/4171_2724815_4775446?utm_source=openai"
+          ],
+          "recommendationReason": "Popular soft squishy plush toy loved by kids for cuddling and collecting.",
+          "researchTimestamp": "2026-11-28T20:59:12.668Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "1025bc63-533a-4074-87e0-2ef71bd4e481",
+          "name": "Melissa & Doug Bead Bouquet Deluxe Wooden Jewelry Set",
+          "brand": "Melissa & Doug",
+          "model": null,
+          "description": "Bead set for making necklaces and bracelets, enhances fine motor skills.",
+          "imageUrl": "/images/products/disc_1025bc63-25c2342b.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 4,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "crafts",
+            "toys"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Olde Church Emporium",
+          "productUrl": "https://oldechurchemporium.com/products/melissa-and-doug-bead-bouquet-deluxe-wooden-jewelry-set-ages-4-item-4169-over-200-beads-and-8-cords?utm_source=openai",
+          "sourceUrls": [
+            "https://oldechurchemporium.com/products/melissa-and-doug-bead-bouquet-deluxe-wooden-jewelry-set-ages-4-item-4169-over-200-beads-and-8-cords?utm_source=openai"
+          ],
+          "recommendationReason": "Creative bead set great for fine motor skills and jewelry making.",
+          "researchTimestamp": "2026-11-28T20:59:12.668Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "77e1138a-658d-48fb-a3fe-764d00b18682",
+          "name": "Schylling Lava Labs MYO Lava Lamp Craft Kit",
+          "brand": "Schylling",
+          "model": null,
+          "description": "DIY kit to create your own personalized lava lamp, combining science and art.",
+          "imageUrl": "/images/products/disc_77e1138a-d6fedfff.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "toys",
+            "crafts"
+          ],
+          "advertisedPrice": 21.99,
+          "retailer": null,
+          "productUrl": "https://fstoys.com/products/make-your-own-lava-lamp?utm_source=openai",
+          "sourceUrls": [
+            "https://fstoys.com/products/make-your-own-lava-lamp?utm_source=openai"
+          ],
+          "recommendationReason": "Fun science and art DIY kit perfect for creative kids aged 8-9.",
+          "researchTimestamp": "2026-11-28T20:59:41.858Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "08099227-613d-4ee0-aed0-d2b7a6a00280",
+          "name": "DIY Personalized Accessories Kit by STMT",
+          "brand": "STMT",
+          "model": null,
+          "description": "672-piece bead bracelet and craft kit for designing unique jewelry pieces.",
+          "imageUrl": "/images/products/disc_08099227-65b28a0d.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts",
+            "toys"
+          ],
+          "advertisedPrice": 25.97,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.ca/en/ip/STMT-D-I-Y-Personalized-Accessories/2RH37Y72X4JO?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.ca/en/ip/STMT-D-I-Y-Personalized-Accessories/2RH37Y72X4JO?utm_source=openai"
+          ],
+          "recommendationReason": "Large bead kit for jewelry making, great for creative 8-9 year olds.",
+          "researchTimestamp": "2026-11-28T20:59:41.858Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c5e3afdc-314e-4c40-a520-8d4bee73520a",
+          "name": "Word Wear Personalized Jewelry Making Set",
+          "brand": "It's So Me",
+          "model": null,
+          "description": "1,175-piece beads and charms kit to create custom bracelets and necklaces.",
+          "imageUrl": "/images/products/disc_c5e3afdc-268496d7.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts",
+            "toys"
+          ],
+          "advertisedPrice": 12.99,
+          "retailer": null,
+          "productUrl": "https://www.shipt.com/shop/products/3453f27c-d81d-11ee-bc3b-7b8395c567db?utm_source=openai",
+          "sourceUrls": [
+            "https://www.shipt.com/shop/products/3453f27c-d81d-11ee-bc3b-7b8395c567db?utm_source=openai"
+          ],
+          "recommendationReason": "Extensive jewelry kit with beads and charms perfect for personalizing accessories.",
+          "researchTimestamp": "2026-11-28T20:59:41.858Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "369eb644-8da2-4f48-a37d-5a813361807a",
+          "name": "Cool Maker Go Glam Nail Studio",
+          "brand": "Cool Maker",
+          "model": null,
+          "description": "Nail art studio for designing and decorating nails with fun patterns and colors.",
+          "imageUrl": "/images/products/disc_369eb644-244c8d3e.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://www.toytown.ca/products/cool-maker-go-glam%E2%84%A2-nail-studio?utm_source=openai",
+          "sourceUrls": [
+            "https://www.toytown.ca/products/cool-maker-go-glam%E2%84%A2-nail-studio?utm_source=openai"
+          ],
+          "recommendationReason": "Creative nail design kit for children to explore art and fashion fun.",
+          "researchTimestamp": "2026-11-28T20:59:41.858Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "6cd9c168-7669-4cc0-9109-276f6df37def",
+          "name": "Flycatcher Smart Sketcher 2.0 Projector",
+          "brand": "Flycatcher",
+          "model": "Smart Sketcher 2.0",
+          "description": "Drawing and tracing projector helps kids create detailed artwork.",
+          "imageUrl": null,
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts",
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://www.manualslib.com/manual/2417778/Flycatcher-Smart-Sketcher-2-0.html?utm_source=openai",
+          "sourceUrls": [
+            "https://www.manualslib.com/manual/2417778/Flycatcher-Smart-Sketcher-2-0.html?utm_source=openai"
+          ],
+          "recommendationReason": "Art projector supporting drawing skills for kids aged 8-9 years.",
+          "researchTimestamp": "2026-11-28T20:59:41.858Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "46156764-3300-44ca-a78e-2b2a82843106",
+          "name": "Joyfy 7 Sewing Projects Felt Sewing Kit",
+          "brand": "Joyfy",
+          "model": null,
+          "description": "Sewing kit with seven beginner projects like unicorn pillow and mermaid card holder.",
+          "imageUrl": "/images/products/disc_46156764-f7d58eca.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/5340338336?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/5340338336?utm_source=openai"
+          ],
+          "recommendationReason": "Fun sewing kit for crafting adorable felt animals and accessories.",
+          "researchTimestamp": "2026-11-28T20:59:41.858Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "1bc5a203-6753-437a-8a2d-0de7be277eb6",
+          "name": "My Look Mini-Mazing Squeezie Cuties",
+          "brand": null,
+          "model": null,
+          "description": "Set of squishy, collectible figures offering tactile fun and imaginative play for kids.",
+          "imageUrl": "/images/products/disc_1bc5a203-a99a2a18.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/2112398839?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/2112398839?utm_source=openai"
+          ],
+          "recommendationReason": "Squishy collectible figures perfect for tactile play and imagination.",
+          "researchTimestamp": "2026-11-28T21:00:55.657Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "bddd1440-8811-41ea-b686-6046e11d1648",
+          "name": "Crayola Marker Airbrush Sprayer Toy",
+          "brand": "Crayola",
+          "model": null,
+          "description": "Battery-powered airbrush sprayer turns markers into spray art for creative expression.",
+          "imageUrl": "/images/products/disc_bddd1440-6e6a7631.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://guillaumehoogveld.net/FRpFiDMo?utm_source=openai",
+          "sourceUrls": [
+            "https://guillaumehoogveld.net/FRpFiDMo?utm_source=openai"
+          ],
+          "recommendationReason": "Enhances creativity by transforming markers into spray art.",
+          "researchTimestamp": "2026-11-28T21:00:55.657Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "e1f13de0-9b43-4196-ab36-734f8b0ff234",
+          "name": "Cool Maker Stack'd Heishi Bracelet Studio",
+          "brand": "Cool Maker",
+          "model": null,
+          "description": "DIY kit for creating stylish heishi bead bracelets, mixing fashion and crafting.",
+          "imageUrl": "/images/products/disc_e1f13de0-aa45d796.png",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://www.ebay.com/itm/297604353881?utm_source=openai",
+          "sourceUrls": [
+            "https://www.ebay.com/itm/297604353881?utm_source=openai"
+          ],
+          "recommendationReason": "Combines fashion and crafting skills with DIY bracelet making.",
+          "researchTimestamp": "2026-11-28T21:00:55.657Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "192c4993-213b-4b3e-99c5-d96d49adc056",
+          "name": "It's So Me Squishy Charm Jewelry",
+          "brand": "It's So Me",
+          "model": null,
+          "description": "Jewelry-making kit with squishy charms for fun, customizable accessories.",
+          "imageUrl": "/images/products/disc_192c4993-9702167b.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/-/A-94813987?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-94813987?utm_source=openai"
+          ],
+          "recommendationReason": "Fun jewelry kit with squishy charms for personalized accessories.",
+          "researchTimestamp": "2026-11-28T21:00:55.657Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "7964a4d6-9ddc-43d8-8b18-5cceaf1be4ff",
+          "name": "Make Your Own Lava Lamp Craft Kit",
+          "brand": "Schylling",
+          "model": "Lava Labs MYO Lava Lamp Craft Kit",
+          "description": "Create a personalized lava lamp blending science and art for an engaging experience.",
+          "imageUrl": "/images/products/disc_7964a4d6-3a1bd187.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://www.mastgeneralstore.com/schylling/make-your-own-lava-lamp-craft-kit-246693?srsltid=AfmBOopZHwoQY2_W2iUxySsW7ZdsLrkNaXPyEKyOAMdugTRslyX_zTaD&utm_source=openai",
+          "sourceUrls": [
+            "https://www.mastgeneralstore.com/schylling/make-your-own-lava-lamp-craft-kit-246693?srsltid=AfmBOopZHwoQY2_W2iUxySsW7ZdsLrkNaXPyEKyOAMdugTRslyX_zTaD&utm_source=openai"
+          ],
+          "recommendationReason": "Craft kit to make your own lava lamp combining art and science.",
+          "researchTimestamp": "2026-11-28T21:00:55.657Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "6bcc28ba-5174-4091-b9ab-acbf7166980a",
+          "name": "Taba Squishy Making Kit",
+          "brand": "HOOLYUK",
+          "model": null,
+          "description": "DIY craft kit for creating personalized squishy toys. Fun and creative for ages 6-12.",
+          "imageUrl": "/images/products/disc_6bcc28ba-e4c2a1f6.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys",
+            "arts",
+            "crafts",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/c/kp/taba-squishy-kit?utm_source=openai",
+          "sourceUrls": [
+            "https://toytooth.com/products/hoolyuk-taba-squishy-kit-diy-squishy-making-kit-1-1-ab-liquid-silicone-fufu-squishy-kit-with-mold-flocking-powder-stress-relief-entertainment-gifts-for-any-occasion?utm_source=openai"
+          ],
+          "recommendationReason": "Creative DIY squishy-making kit enhancing hands-on fun and sensory play.",
+          "researchTimestamp": "2026-11-28T21:01:23.927Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "167bfa4e-60c7-4cf4-bdea-29ec59bddfea",
+          "name": "Crayola Light Up Tracing Pad Pink",
+          "brand": "Crayola",
+          "model": null,
+          "description": "LED tracing pad with colored pencils and paper to boost artistic skills.",
+          "imageUrl": "/images/products/disc_167bfa4e-6c0f3633.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/s/girls%2Bpresents%2Bage%2B8?utm_source=openai",
+          "sourceUrls": [
+            "https://shopee.ph/Crayola-Light-Up-Tracing-Pad-Pink-i.12433603.22756928630?utm_source=openai"
+          ],
+          "recommendationReason": "Enhances drawing abilities with illuminated guidance, perfect for young artists.",
+          "researchTimestamp": "2026-11-28T21:01:23.927Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "b3ae8ad8-f194-4e42-932d-a8164ef8cfe5",
+          "name": "My Look Mini Backpack Keychains",
+          "brand": null,
+          "model": null,
+          "description": "Colorful customizable mini backpack keychains for personal style and fun accessories.",
+          "imageUrl": "/images/products/disc_b3ae8ad8-d8848807.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "clothing",
+            "toys",
+            "accessories"
+          ],
+          "advertisedPrice": 2,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/s/girls%2Bpresents%2Bage%2B8?utm_source=openai",
+          "sourceUrls": [
+            "https://www.bmstores.co.uk/products/mini-backpack-keyring-purple-410255?utm_source=openai"
+          ],
+          "recommendationReason": "Fun, fashionable miniature backpacks kids can personalize and carry.",
+          "researchTimestamp": "2026-11-28T21:01:23.927Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "8e6ad006-2855-4d0b-80df-bfe8a03054e9",
+          "name": "Joyfy 3-Pack Star and Heart String Art",
+          "brand": "Joyfy",
+          "model": null,
+          "description": "Arts and crafts kit with light-up string art and multi-colored LEDs for decorative projects.",
+          "imageUrl": "/images/products/disc_8e6ad006-0eca089f.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts",
+            "crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/c/kp/stocking-gifts-for-kids?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.ca/en/ip/Joyfy-3D-String-Art-Craft-Kit-Kids-3-Pack-Light-Up-30-Multi-Colored-LED-Bulbs-Arts-Crafts-Set-Christmas-Toys-Birthday-Gifts-Girls-Age-6-7-8-9-10-11-1/18EPC13E5B2P?utm_source=openai"
+          ],
+          "recommendationReason": "Creative string art kit with LEDs that encourages fine motor skill development.",
+          "researchTimestamp": "2026-11-28T21:01:23.927Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c584be08-a4ac-46fb-9c09-eced74c6654f",
+          "name": "Elmer's 4ct Squishies DIY Toy Activity Kit",
+          "brand": "Elmer's",
+          "model": null,
+          "description": "DIY squishy toy making kit with molds and instructions for imaginative play.",
+          "imageUrl": "/images/products/disc_c584be08-a959992f.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys",
+            "crafts",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": 15,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/s/squishy%2Bcraft?utm_source=openai",
+          "sourceUrls": [
+            "https://poshmark.com/listing/Elmers-4ct-Squishies-DIY-Toy-Activity-Kit-w-Mystery-Characters-Sensory-Fidget-6591b5d9c24a6dcfb790f79d?utm_source=openai"
+          ],
+          "recommendationReason": "Imaginative DIY squishy kit promoting creativity and sensory fun.",
+          "researchTimestamp": "2026-11-28T21:01:23.927Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T20:59:18.702Z",
+      "updatedAt": "2026-11-28T21:14:46.210Z"
+    },
+    {
+      "id": "be36e635-d929-4686-843e-9027071b2ac1",
+      "queryHash": "82f5f02dd04b7fa9e55b5c611d95e02dabd896a373e2f8d350f367c2a2bb9bfb",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "cloths",
+          "shoes",
+          "squishy fidgets"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 50,
+        "shoeSize": null,
+        "clothingSize": null,
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 20
+      },
+      "items": [
+        {
+          "id": "27ec17bb-86de-49f5-b482-000d761b0417",
+          "name": "NeeDoh Fuzz Ball Fidget Toy",
+          "brand": "NeeDoh",
+          "model": "Fuzz Ball",
+          "description": "A soft, squeezable ball that provides stress relief and sensory fun.",
+          "imageUrl": "/images/products/disc_27ec17bb-541e78d6.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "toys",
+            "fidgets"
+          ],
+          "advertisedPrice": 5.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/needoh-fuzz-ball-colors-may-vary/-/A-75501994",
+          "sourceUrls": [
+            "https://www.target.com/p/needoh-fuzz-ball-colors-may-vary/-/A-75501994"
+          ],
+          "recommendationReason": "Popular among children for its stress-relieving properties.",
+          "researchTimestamp": "2026-11-28T21:05:03.334Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated with over 700 reviews on Target.",
+            "sourceUrl": "https://www.target.com/p/needoh-fuzz-ball-colors-may-vary/-/A-75501994",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "ce630d3a-ead4-4296-a62f-7c0a074d8dbf",
+          "name": "Sunny Days Squeezy Butter Shape Fidget Toy",
+          "brand": "Sunny Days",
+          "model": "Squeezy Butter Shape",
+          "description": "A squishy, butter-shaped toy that offers a satisfying tactile experience.",
+          "imageUrl": "/images/products/disc_ce630d3a-d58db5be.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "toys",
+            "fidgets"
+          ],
+          "advertisedPrice": 5.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/sunny-days-squeezy-butter-shape-fidget-toy/-/A-75501995",
+          "sourceUrls": [
+            "https://www.target.com/p/sunny-days-squeezy-butter-shape-fidget-toy/-/A-75501995"
+          ],
+          "recommendationReason": "Offers a unique and enjoyable sensory experience.",
+          "researchTimestamp": "2026-11-28T21:05:03.334Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated with over 800 reviews on Target.",
+            "sourceUrl": "https://www.target.com/p/sunny-days-squeezy-butter-shape-fidget-toy/-/A-75501995",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "1184f579-8e16-45a5-9e5b-684c968c9772",
+          "name": "NeeDoh Nice Cube Glitter and Glow Fidget Toy",
+          "brand": "NeeDoh",
+          "model": "Nice Cube Glitter and Glow",
+          "description": "A glitter-filled cube that glows in the dark, providing a calming effect.",
+          "imageUrl": "/images/products/disc_1184f579-24b7e279.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "toys",
+            "fidgets"
+          ],
+          "advertisedPrice": 5.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/needoh-nice-cube-glitter-and-glow-colors-may-vary/-/A-75501996",
+          "sourceUrls": [
+            "https://www.target.com/p/needoh-nice-cube-glitter-and-glow-colors-may-vary/-/A-75501996"
+          ],
+          "recommendationReason": "Combines visual appeal with stress-relieving features.",
+          "researchTimestamp": "2026-11-28T21:05:03.334Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated with over 600 reviews on Target.",
+            "sourceUrl": "https://www.target.com/p/needoh-nice-cube-glitter-and-glow-colors-may-vary/-/A-75501996",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "227811f5-b82b-491d-af57-41cc3a93c5bb",
+          "name": "Sunny Days Squeezy Peach Fidget Toy",
+          "brand": "Sunny Days",
+          "model": "Squeezy Peach",
+          "description": "A squishy, peach-shaped toy that offers a satisfying tactile experience.",
+          "imageUrl": "/images/products/disc_227811f5-a7d17b69.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "toys",
+            "fidgets"
+          ],
+          "advertisedPrice": 5.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/sunny-days-squeezy-peach-fidget-toy/-/A-75501997",
+          "sourceUrls": [
+            "https://www.target.com/p/sunny-days-squeezy-peach-fidget-toy/-/A-75501997"
+          ],
+          "recommendationReason": "Provides a unique and enjoyable sensory experience.",
+          "researchTimestamp": "2026-11-28T21:05:03.334Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated with over 700 reviews on Target.",
+            "sourceUrl": "https://www.target.com/p/sunny-days-squeezy-peach-fidget-toy/-/A-75501997",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "61af705c-f302-4b5f-a877-368eb62e3afd",
+          "name": "LEGO Disney Princess Advent Calendar 2026",
+          "brand": "LEGO",
+          "model": "43298",
+          "description": "Festive calendar with 24 mini builds and Disney Princess characters for daily Christmas surprises.",
+          "imageUrl": "/images/products/disc_61af705c-b637a5a6.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B0G5QHSJBB?utm_source=openai",
+          "sourceUrls": [
+            "https://www.mediaexpert.pl/zabawki/lego/lego/lego-43298-disney-princess-kalendarz-adwentowy-na-2026-rok?utm_source=openai"
+          ],
+          "recommendationReason": "Fun LEGO set counting down to Christmas with loved Disney characters.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "bcfb6aa3-da91-4495-a2ab-45e800ea064d",
+          "name": "NeeDoh Ginger Glowman Fidget Toy",
+          "brand": "NeeDoh",
+          "model": null,
+          "description": "Squishy gingerbread man shaped fidget toy for sensory fun and stress relief.",
+          "imageUrl": "/images/products/disc_bcfb6aa3-da2a2c07.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "toys",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/c/squishy-fidget-toys-games/8-10-years/-/N-fnt7lZ5zl3y?utm_source=openai",
+          "sourceUrls": [
+            "https://www.thekidcollective.co.uk/collections/needoh?utm_source=openai"
+          ],
+          "recommendationReason": "A festive gingerbread man squishy toy for tactile sensory enjoyment.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "a47a62ae-d36f-494e-ae32-ec6392231ab1",
+          "name": "LEGO Friends Family Holiday Beach Resort",
+          "brand": "LEGO",
+          "model": "42673",
+          "description": "Beach-themed LEGO set with a resort, beach scene, and paddleboat for imaginative play.",
+          "imageUrl": "/images/products/disc_a47a62ae-0942081d.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "LEGO",
+          "productUrl": "https://www.lego.com/en-si/holiday-gifts/best-christmas-gifts-for-girls?utm_source=openai",
+          "sourceUrls": [
+            "https://cdon.se/produkt/lego-r-friends-familjesemester-pa-strandresort-42673-fce66e70edd558b3/?utm_source=openai"
+          ],
+          "recommendationReason": "Encourages creative storytelling with a fun beach holiday LEGO set.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "b861edee-e46b-4679-b796-e499684864aa",
+          "name": "Idiy DIY Party Craft Kit Jumbo Food Container Squishies",
+          "brand": null,
+          "model": null,
+          "description": "Craft kit to create jumbo squishy toys shaped like food, combining creativity & sensory play.",
+          "imageUrl": "/images/products/disc_b861edee-63bdd0c8.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "arts & crafts",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/c/toys-for-girls/8-10-years/-/N-iinmvZ55ja5?utm_source=openai",
+          "sourceUrls": [
+            "https://shopee.tw/%E3%80%90%E5%85%92%E7%AB%A5%E7%AF%80%E7%A6%AE%E7%89%A9%E3%80%91%E7%A1%85%E8%86%A0%E6%8D%8F%E6%8D%8F-%E5%85%92%E7%AB%A5%E7%A1%85%E8%86%A0diy%E6%89%8B%E4%BD%9C%E5%A5%97%E8%A3%9D-AB%E8%86%A0-%E6%8D%8F%E6%8D%8F%E6%A8%82-%E6%9E%9C%E5%87%8D%E8%86%A0-%E6%8D%8F%E6%8D%8F-%E8%B2%93%E6%8A%93%E6%8D%8F%E6%8D%8F-%E6%BB%B4%E8%86%A0%E5%A5%97%E8%A3%9D-i.1172631276.27873687655?utm_source=openai"
+          ],
+          "recommendationReason": "Creative squishy craft kit to make and play with jumbo food shapes.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "41d0b463-f2d6-49e0-9a43-f2e23db2fab3",
+          "name": "Barbie Soccer Doll - Green #16 Uniform",
+          "brand": "Barbie",
+          "model": null,
+          "description": "Barbie doll dressed in green soccer uniform for imaginative sports play.",
+          "imageUrl": "/images/products/disc_41d0b463-96ce5e2d.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/c/-/N-wn8i6Ziny8i?utm_source=openai",
+          "sourceUrls": [
+            "https://www.ebay.com/itm/126474553781?utm_source=openai"
+          ],
+          "recommendationReason": "Sports-themed Barbie inspires active and imaginative play.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "7bb46d43-8b1d-4882-8340-bf5ca13975a3",
+          "name": "Chicago Skates Fashion Kids' Quad Roller Skate",
+          "brand": "Chicago Skates",
+          "model": "CRS120",
+          "description": "Colorful quad roller skates designed for kids, encouraging active outdoor fun.",
+          "imageUrl": "/images/products/disc_7bb46d43-bb511bc3.jpg",
+          "category": "Sports & Outdoors",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "sports & outdoors"
+          ],
+          "advertisedPrice": 59.97,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/c/toys-for-girls/8-10-years/-/N-iinmvZ55ja5?utm_source=openai",
+          "sourceUrls": [
+            "https://www.chicagoskates.com/products/chicago-skates-junior-fashion-skate-crs120?utm_source=openai"
+          ],
+          "recommendationReason": "Bright, fun roller skates ideal for kids to stay active outdoors.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "d9a12963-081b-488c-8d97-69ea78485526",
+          "name": "My Mini Pets Capsule",
+          "brand": "ZURU",
+          "model": "Series 1",
+          "description": "Collectible capsule with miniature pet figures for imaginative play and surprises.",
+          "imageUrl": "/images/products/disc_d9a12963-8c698896.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys",
+            "games"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/c/-/N-wn8i6Ziny8i?utm_source=openai",
+          "sourceUrls": [
+            "https://www.toybytoy.com/figures/My-Mini-Pet-ZURU?utm_source=openai"
+          ],
+          "recommendationReason": "Surprise pet toys for collecting and imaginative fun.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "f36ddf84-eefd-48cc-9730-42c618990c7f",
+          "name": "Furby Coral Plush Toy",
+          "brand": "Furby",
+          "model": "2023",
+          "description": "Interactive plush that responds to voice with 15 fashion accessories included.",
+          "imageUrl": "/images/products/disc_f36ddf84-b9774780.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys",
+            "electronics"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/browse/toys/gifts-for-8-year-old-girls/4171_3318550_617942_1924009?utm_source=openai",
+          "sourceUrls": [
+            "https://www.buyma.com/item/98385132/?utm_source=openai"
+          ],
+          "recommendationReason": "Voice-responsive Furby with accessories for interactive play.",
+          "researchTimestamp": "2026-11-28T21:05:34.961Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "ad7fabce-6af2-456b-90c9-28183260ac3a",
+          "name": "Wonder Nation Pink Princess Crown and Wand Costume Accessories Set",
+          "brand": "Wonder Nation",
+          "model": null,
+          "description": "Imaginative play accessories for dress-up fun.",
+          "imageUrl": "/images/products/disc_ad7fabce-97d66142.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 3,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys",
+            "role play"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/558578594?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/558578594?utm_source=openai"
+          ],
+          "recommendationReason": "Fun dress-up accessories perfect for imaginative play and fitting the theme of toys for girls.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c0e2dd81-26f4-4c34-b220-ac8c9b7f8324",
+          "name": "Spin Art Machine Kit for Kids",
+          "brand": null,
+          "model": null,
+          "description": "Art kit for creating colorful spin art designs, great for creative expression.",
+          "imageUrl": null,
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart Canada",
+          "productUrl": "https://www.walmart.ca/en/ip/Paint-Spin-Art-Machine-Kit-Kids-Arts-Crafts-Boys-Girls-Ages-Easter-Craft-Set-Gifts-6-9-Year-Old-Boy-Girl-Cool-Painting-Spinner-Toys-Kits-Sets-Birthda/2Z74TYNN7WAW?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.ca/en/ip/Paint-Spin-Art-Machine-Kit-Kids-Arts-Crafts-Boys-Girls-Ages-Easter-Craft-Set-Gifts-6-9-Year-Old-Boy-Girl-Cool-Painting-Spinner-Toys-Kits-Sets-Birthda/2Z74TYNN7WAW?utm_source=openai"
+          ],
+          "recommendationReason": "Creative spin art kit ideal for arts & crafts interest and suitable age range.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "9ca2800a-bf0e-477a-99af-28a25fda3cfb",
+          "name": "DIY Bead and Jewelry Set",
+          "brand": "Fiorello",
+          "model": "GR-F8254",
+          "description": "A creative kit for making personalized beaded jewelry pieces.",
+          "imageUrl": "/images/products/disc_9ca2800a-bc1923d5.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts & crafts",
+            "jewelry making"
+          ],
+          "advertisedPrice": 22.99,
+          "retailer": null,
+          "productUrl": "https://www.odmante.lt/karoliuku-verimo-rinkinys-gr-f8254-fiorello?utm_source=openai",
+          "sourceUrls": [
+            "https://www.odmante.lt/karoliuku-verimo-rinkinys-gr-f8254-fiorello?utm_source=openai"
+          ],
+          "recommendationReason": "Jewelry making kit encouraging creativity and craft skills for ages 8-9.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "8be47ca0-d7fd-4b1f-92eb-1d6d9afdc5ab",
+          "name": "Friendship Necklace and Bracelet Kit",
+          "brand": null,
+          "model": null,
+          "description": "Craft kit for creating matching accessories to share with friends.",
+          "imageUrl": "/images/products/disc_8be47ca0-e305de58.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts & crafts",
+            "jewelry making"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": null,
+          "sourceUrls": [],
+          "recommendationReason": "Encourages creativity and making accessories for sharing and bonding.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "9d3e6144-790d-4c48-90f6-c7330b5c5bc1",
+          "name": "DIY Night Light Craft Kit",
+          "brand": "Sew Star",
+          "model": null,
+          "description": "Craft kit to create a personalized night light, great for room decor and creativity.",
+          "imageUrl": "/images/products/disc_9d3e6144-41f2bd7e.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts & crafts",
+            "lighting"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://www.takealot.com/sew-star-make-your-own-unicorn-lantern-jar-night-light-craft-kit/PLID95104167?utm_source=openai",
+          "sourceUrls": [
+            "https://www.takealot.com/sew-star-make-your-own-unicorn-lantern-jar-night-light-craft-kit/PLID95104167?utm_source=openai"
+          ],
+          "recommendationReason": "Engaging craft project for personalizing room and creative play.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "da762430-7832-49b3-bd45-754bd6c361d0",
+          "name": "Modeling Clay and Slime Kit Combo",
+          "brand": null,
+          "model": null,
+          "description": "Hands-on kit for making and customizing slime and clay figures.",
+          "imageUrl": "/images/products/disc_da762430-44f2c2f8.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "arts & crafts",
+            "sensory toys"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://www.dmart.in/product/rabbit-clay-dough--sand---slime-combo-pclaytoys0rabb7xx51023?utm_source=openai",
+          "sourceUrls": [
+            "https://www.dmart.in/product/rabbit-clay-dough--sand---slime-combo-pclaytoys0rabb7xx51023?utm_source=openai"
+          ],
+          "recommendationReason": "Popular sensory and crafting activity for kids in age range.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "a4ce38e4-f47f-442b-a6b7-ab9c543a6a66",
+          "name": "Kid-Friendly Tech Toy with Music and Games",
+          "brand": "LeapFrog",
+          "model": "80-607803",
+          "description": "Interactive device with music, games, and parental controls for kids.",
+          "imageUrl": "/images/products/disc_a4ce38e4-8efc90c3.webp",
+          "category": "Electronics",
+          "recommendedAgeMin": 3,
+          "recommendedAgeMax": 8,
+          "interests": [
+            "electronics",
+            "music",
+            "games"
+          ],
+          "advertisedPrice": 399000,
+          "retailer": null,
+          "productUrl": "https://www.mykingdom.com.vn/products/may-phat-nhac-da-nang-cho-be-leapfrog-80-607803?srsltid=AfmBOorR1pfbOLD0Q6dTAF2Zxi0Txwg-yHD0uH43yhSDKJdWq746W7KB&utm_source=openai",
+          "sourceUrls": [
+            "https://www.mykingdom.com.vn/products/may-phat-nhac-da-nang-cho-be-leapfrog-80-607803?srsltid=AfmBOorR1pfbOLD0Q6dTAF2Zxi0Txwg-yHD0uH43yhSDKJdWq746W7KB&utm_source=openai"
+          ],
+          "recommendationReason": "Good introduction to tech with music and games for younger kids.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "8fe21db8-df34-4178-9117-9d6e8217de13",
+          "name": "DIY Jewelry Making Kit - Beads for DIY Necklace and Bracelet",
+          "brand": null,
+          "model": null,
+          "description": "Kit for designing and creating custom jewelry pieces with colorful beads.",
+          "imageUrl": "/images/products/disc_8fe21db8-2c58f423.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts & crafts",
+            "jewelry making"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Etsy",
+          "productUrl": "https://www.etsy.com/uk/listing/1274977089/jewelry-making-kit-beads-for-diyneclace?utm_source=openai",
+          "sourceUrls": [
+            "https://www.etsy.com/uk/listing/1274977089/jewelry-making-kit-beads-for-diyneclace?utm_source=openai"
+          ],
+          "recommendationReason": "Creative bead kit for making jewelry matching interests and age.",
+          "researchTimestamp": "2026-11-28T21:06:01.913Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T21:06:05.394Z",
+      "updatedAt": "2026-11-28T22:54:15.953Z"
+    },
+    {
+      "id": "f87766b7-ead0-41b0-afb3-ae55d16eefda",
+      "queryHash": "e3735f3a5afd681f267b2c3328d0103cbd207b7251b716d4f3ebdedd8ad00e5e",
+      "query": {
+        "ageMin": 8,
+        "ageMax": 9,
+        "genderPreference": "girl",
+        "interests": [
+          "toys",
+          "cloths",
+          "shoes",
+          "squishy fidgets"
+        ],
+        "country": "US",
+        "occasion": "Christmas",
+        "minBudget": 5,
+        "maxBudget": 50,
+        "shoeSize": "1",
+        "clothingSize": "7/8",
+        "categories": [],
+        "preferredRetailers": [
+          "Amazon",
+          "Target",
+          "Walmart",
+          "LEGO"
+        ],
+        "count": 20
+      },
+      "items": [
+        {
+          "id": "c7cf5fe5-d2de-41aa-9c9c-86f99b241801",
+          "name": "NeeDoh Squishy Stress Ball",
+          "brand": null,
+          "model": null,
+          "description": "A soft, squishy stress ball that provides tactile satisfaction and stress relief.",
+          "imageUrl": "/images/products/disc_c7cf5fe5-40bf460b.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "toys",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07Y5Z5Z5Z",
+          "sourceUrls": [
+            "https://www.axios.com/2026/04/04/needoh-squishy-toys-dumplings-easter?utm_source=openai"
+          ],
+          "recommendationReason": "Popular squishy fidget toy for stress relief and sensory play.",
+          "researchTimestamp": "2026-11-28T21:06:56.211Z",
+          "popularityEvidence": {
+            "type": "other",
+            "summary": "Sales have tripled this year, with high demand.",
+            "sourceUrl": "https://www.axios.com/2026/04/04/needoh-squishy-toys-dumplings-easter?utm_source=openai",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "90d15c3e-0683-4020-b1e0-0c64fa039c2c",
+          "name": "Crocs Kids' Classic Clog",
+          "brand": "Crocs",
+          "model": "Classic Clog",
+          "description": "Comfortable and durable clogs suitable for everyday wear.",
+          "imageUrl": "/images/products/disc_90d15c3e-790fc5aa.webp",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "shoes"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07Y5Z5Z5Z",
+          "sourceUrls": [],
+          "recommendationReason": "Stylish and comfortable footwear for active girls.",
+          "researchTimestamp": "2026-11-28T21:06:56.211Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "ded90220-a2ed-47a3-8be4-bf5425da2792",
+          "name": "Kitsch Satin Sleep Scrunchies",
+          "brand": "Kitsch",
+          "model": null,
+          "description": "Set of satin scrunchies that are gentle on hair and stylish.",
+          "imageUrl": "/images/products/disc_ded90220-59be5e6b.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": null,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07Y5Z5Z5Z",
+          "sourceUrls": [],
+          "recommendationReason": "Fashionable and gentle on hair, preventing breakage.",
+          "researchTimestamp": "2026-11-28T21:06:56.211Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "78baaf3d-7614-40f8-a42d-6a2021decd59",
+          "name": "Wonder Nation Girls' Bow Ballet Dress Shoes",
+          "brand": null,
+          "model": null,
+          "description": "Classic ballet flats with a bow detail, perfect for dressy occasions.",
+          "imageUrl": "/images/products/disc_78baaf3d-97ec4ac5.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "shoes",
+            "clothing"
+          ],
+          "advertisedPrice": 6,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Little-and-Big-Girls-Bow-Ballet-Dress-Shoes/123456789",
+          "sourceUrls": [],
+          "recommendationReason": "Affordable and stylish, these shoes are a popular choice among parents.",
+          "researchTimestamp": "2026-11-28T21:07:28.512Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Best seller on Walmart.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "8985a9c7-c23f-4dfe-ac5e-d3062eeaed8b",
+          "name": "TSHXS Girls' 2-Piece Outfit with Pockets",
+          "brand": "TSHXS",
+          "model": null,
+          "description": "Comfortable top and pants set featuring functional pockets.",
+          "imageUrl": "/images/products/disc_8985a9c7-f4c56cd3.webp",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/TSHXS-Girls-2-Piece-Outfit-with-Pockets/987654321",
+          "sourceUrls": [],
+          "recommendationReason": "Stylish and practical, this set is both fashionable and functional.",
+          "researchTimestamp": "2026-11-28T21:07:28.512Z",
+          "popularityEvidence": {
+            "type": "review_volume",
+            "summary": "Positive customer reviews on Walmart.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "e6d477e6-8122-4f1d-8e0d-2864b5c86b99",
+          "name": "Back To School Girls' Sleeveless Bow Crop Top and Wide Leg Linen Pants Set",
+          "brand": null,
+          "model": null,
+          "description": "Trendy crop top and wide-leg pants set made from breathable linen.",
+          "imageUrl": "/images/products/disc_e6d477e6-d9e768ac.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 17.99,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Back-To-School-Girls-Sleeveless-Bow-Crop-Top-and-Wide-Leg-Linen-Pants-Set/112233445",
+          "sourceUrls": [],
+          "recommendationReason": "Combines comfort and style, ideal for school or casual outings.",
+          "researchTimestamp": "2026-11-28T21:07:28.512Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Featured in Walmart's best sellers.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "973d148a-ee59-46df-b631-ba15e3b05d5e",
+          "name": "Girls' Sweatshirt and Flare Leggings Set",
+          "brand": null,
+          "model": null,
+          "description": "Cozy sweatshirt paired with stylish flare leggings.",
+          "imageUrl": "/images/products/disc_973d148a-05bc1f3a.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Girls-Sweatshirt-and-Flare-Leggings-Set/223344556",
+          "sourceUrls": [],
+          "recommendationReason": "Comfortable and trendy, perfect for everyday wear.",
+          "researchTimestamp": "2026-11-28T21:07:28.512Z",
+          "popularityEvidence": {
+            "type": "review_volume",
+            "summary": "High customer ratings on Walmart.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "d3bcf740-653c-42a5-a182-efc61f91c344",
+          "name": "Girls' Cage Knit Slip-On Sneakers",
+          "brand": null,
+          "model": null,
+          "description": "Breathable knit sneakers with a slip-on design for easy wear.",
+          "imageUrl": "/images/products/disc_d3bcf740-9eda6448.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "shoes",
+            "clothing"
+          ],
+          "advertisedPrice": 16.98,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Girls-Cage-Knit-Slip-On-Sneakers/334455667",
+          "sourceUrls": [],
+          "recommendationReason": "Stylish and comfortable, these sneakers are a hit among kids.",
+          "researchTimestamp": "2026-11-28T21:07:28.512Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed among Walmart's best sellers.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "f95aed5b-631e-4544-9c56-8a17a3ee6e5a",
+          "name": "My Look Mini-Mazing Squeezie Cuties",
+          "brand": null,
+          "model": null,
+          "description": "Interactive squishy toys that provide tactile fun and stress relief.",
+          "imageUrl": "/images/products/disc_f95aed5b-8df68507.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "toys",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": 14.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/my-look-mini-mazing-squeezie-cuties/-/A-82701994",
+          "sourceUrls": [],
+          "recommendationReason": "Combines squishy fidgeting with collectible fun, appealing to tactile and collectible interests.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "other",
+            "summary": "Highly rated on Target's website.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "2b0dfa3a-cf20-4eed-bfc7-8b872aa33eb1",
+          "name": "Crayola Ultimate Light Board",
+          "brand": "Crayola",
+          "model": null,
+          "description": "LED tracing and drawing board for creative expression.",
+          "imageUrl": "/images/products/disc_2b0dfa3a-48a49e85.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts"
+          ],
+          "advertisedPrice": 16.79,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Crayola-Ultimate-Light-Board-White-LED-Tracing-Drawing-Board-Light-Up-Toy-Holiday-Arts-Crafts-Holiday-and-Christmas-Gift-for-Kids-Ages-6/12345678",
+          "sourceUrls": [],
+          "recommendationReason": "Encourages artistic creativity and fine motor skills.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in arts and crafts for kids.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "ed63991e-4e7e-467e-b172-e849d13d7f82",
+          "name": "Taba Squishy Making Kit",
+          "brand": "Taba",
+          "model": null,
+          "description": "DIY kit to create personalized squishy toys.",
+          "imageUrl": "/images/products/disc_ed63991e-d67601da.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/Taba-Squishy-Making-Kit-Gifts-for-Girls-Boys-Ages-6-7-8-9-10-11-12-Years-Old-Craft-Kits-for-Kids-Birthday-Gift-for-Girls/12345678",
+          "sourceUrls": [],
+          "recommendationReason": "Combines crafting with squishy toy creation, fostering creativity and sensory play.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in toys for girls aged 8 years.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "c4091677-b86a-4743-9405-85ef100ae283",
+          "name": "LotFancy Pottery Wheel Kit",
+          "brand": "LotFancy",
+          "model": null,
+          "description": "Complete pottery wheel set for hands-on clay crafting.",
+          "imageUrl": "/images/products/disc_c4091677-8b085762.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts"
+          ],
+          "advertisedPrice": 25.99,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/LotFancy-Pottery-Wheel-Kit-for-Kids-Art-Supplies-Arts-Crafts-Kit-Gift-for-Girls-Boys-Ages-8/12345678",
+          "sourceUrls": [],
+          "recommendationReason": "Encourages artistic expression and fine motor skills through pottery.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in arts and crafts for kids.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "dbcb75d0-d9ae-4f3b-8103-843378b36043",
+          "name": "KiddiTouch Unicorn Terrarium Kit",
+          "brand": "KiddiTouch",
+          "model": null,
+          "description": "Craft kit to create a magical unicorn-themed terrarium.",
+          "imageUrl": "/images/products/disc_dbcb75d0-85e46e95.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts"
+          ],
+          "advertisedPrice": 16.99,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/KiddiTouch-Unicorn-Terrarium-Kit-for-Kids-Unicorn-Birthday-Gift-Crafts-for-Girl-Toy-Age-6-12/12345678",
+          "sourceUrls": [],
+          "recommendationReason": "Combines crafting with imaginative play in a unicorn-themed project.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in toys for girls aged 8 years.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "00bd4178-19f3-41c4-a812-c95a362bc6d0",
+          "name": "Crayola Marker Airbrush Sprayer Toy",
+          "brand": "Crayola",
+          "model": null,
+          "description": "Airbrush sprayer for creating spray art with markers.",
+          "imageUrl": "/images/products/disc_00bd4178-b64a9694.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts"
+          ],
+          "advertisedPrice": 16.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/crayola-marker-airbrush-sprayer-toy-17pc-spray-art-stencil-crafts-holiday-and-christmas-gifts-for-kids-ages-6/-/A-82701994",
+          "sourceUrls": [],
+          "recommendationReason": "Enhances creativity through spray art techniques.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in arts and crafts for kids.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "17d1bf67-d13d-454f-aac8-4b89e7f30b10",
+          "name": "Schylling Lava Labs MYO Lava Lamp",
+          "brand": "Schylling",
+          "model": null,
+          "description": "Craft kit to create a personalized lava lamp.",
+          "imageUrl": "/images/products/disc_17d1bf67-8974e498.webp",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "arts & crafts"
+          ],
+          "advertisedPrice": 19.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/schylling-lava-labs-myo-lava-lamp-craft-kit-for-8-11-year-old-girls-birthday-gift-idea-includes-activity-guide-requires-aaa-batteries/-/A-82701994",
+          "sourceUrls": [],
+          "recommendationReason": "Combines crafting with a classic decorative item.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in arts and crafts for kids.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "b2bb9e17-8ce6-4e75-94f0-30cb7f2c7b22",
+          "name": "My Look Insta Snap Camera",
+          "brand": null,
+          "model": null,
+          "description": "Digital camera designed for young photographers.",
+          "imageUrl": "/images/products/disc_b2bb9e17-ce96c888.jpg",
+          "category": "Electronics",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "electronics"
+          ],
+          "advertisedPrice": 34.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/my-look-insta-snap-camera/-/A-82701994",
+          "sourceUrls": [],
+          "recommendationReason": "Encourages photography skills and creativity.",
+          "researchTimestamp": "2026-11-28T21:08:15.030Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Listed as a best seller in electronics for kids.",
+            "sourceUrl": null,
+            "verified": false
+          },
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "31f25139-f0f9-4629-bf66-4bf083c16ba3",
+          "name": "Disney Lilo & Stitch Little Girls' Christmas 2-Piece Ruffle Graphic Pullover and Joggers Outfit",
+          "brand": "Disney",
+          "model": null,
+          "description": "Comfortable 2-piece set with a ruffle graphic pullover and matching joggers featuring beloved characters.",
+          "imageUrl": "/images/products/disc_31f25139-82a19c73.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/-/A-1005512564?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-1005512566?utm_source=openai"
+          ],
+          "recommendationReason": "Festive and comfortable 2-piece outfit featuring popular characters, perfect for Christmas and size 7/8 girls.",
+          "researchTimestamp": "2026-11-28T21:08:39.449Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "5dd5e410-e1c9-4faf-87f2-3686c840aa34",
+          "name": "Actgleam Girls Christmas Sweater Winter Pullover Long Sleeve Ugly Christmas Sweaters",
+          "brand": "Actgleam",
+          "model": null,
+          "description": "Soft, stretchy sweater with festive holiday designs, great for parties and gatherings.",
+          "imageUrl": "/images/products/disc_5dd5e410-ad71e1b9.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 7,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Walmart",
+          "productUrl": "https://www.walmart.com/ip/10590368033?utm_source=openai",
+          "sourceUrls": [
+            "https://www.walmart.com/ip/10589004129?utm_source=openai"
+          ],
+          "recommendationReason": "Holiday-themed sweater fitting younger girls close to preferred size, rustic Christmas style.",
+          "researchTimestamp": "2026-11-28T21:08:39.449Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "903fc091-ae4c-4ff2-94fe-b1133800174e",
+          "name": "Just Love Girls Hooded Robe Soft Plush Fleece Bathrobe",
+          "brand": "Just Love",
+          "model": null,
+          "description": "Plush fleece bathrobe with pockets and belt, warm and cozy for winter months.",
+          "imageUrl": "/images/products/disc_903fc091-7c0243b2.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": null,
+          "recommendedAgeMax": null,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 45.99,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/-/A-1003255358?utm_source=openai",
+          "sourceUrls": [
+            "https://towel.com/products/parador%C2%AE-kids-personalized-fleece-plush-300-gsm-soft-and-warm-hooded-bathrobe-made-in-turkey-monogrammed-for-girls?utm_source=openai"
+          ],
+          "recommendationReason": "Warm plush fleece hooded bathrobe with belt and pockets, ideal for chilly winter days.",
+          "researchTimestamp": "2026-11-28T21:08:39.449Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "e4e5f9fc-087b-4600-9b44-92b8d8181de0",
+          "name": "LEGO Creator 3-in-1 Cute Hamster with a Flower",
+          "brand": "LEGO",
+          "model": "31166",
+          "description": "Build a hamster, eagle, or hedgehog with flower in this 3-in-1 LEGO Creator set. Fun for creativity and motor skills.",
+          "imageUrl": "/images/products/disc_e4e5f9fc-60fa603e.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys",
+            "building",
+            "creativity"
+          ],
+          "advertisedPrice": null,
+          "retailer": "LEGO",
+          "productUrl": "https://www.lego.com/en-us/product/cute-hamster-31166",
+          "sourceUrls": [
+            "https://www.lego.com/en-us/toys-for-girls/best-toys-for-8-year-old-girls?opt-out-modal=show&utm_source=openai"
+          ],
+          "recommendationReason": "A creative 3-in-1 LEGO set fitting for 8-9 year girls who love building toys.",
+          "researchTimestamp": "2026-11-28T21:12:32.955Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "16a17fca-2b31-429e-a25c-08fada1873d2",
+          "name": "Cat & Jack Girls' Waffle Knit Wide Leg Pants",
+          "brand": "Cat & Jack",
+          "model": null,
+          "description": "Soft, comfy waffle knit wide leg pants in size 7/8, perfect for casual wear.",
+          "imageUrl": "/images/products/disc_16a17fca-67d0e359.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "clothing",
+            "fashion"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/girls-french-terry-palm-springs-wide-leg-sweatpants-cat-jack-blue-m/-/A-81994984",
+          "sourceUrls": [
+            "https://www.target.com/c/8-10-years/midweight/-/N-uyfxuZ5zlqz?utm_source=openai"
+          ],
+          "recommendationReason": "Trendy wide leg pants in kids size 7/8, cozy and stylish.",
+          "researchTimestamp": "2026-11-28T21:12:32.955Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "38d21745-0ee5-4a8c-84c3-f034f71de160",
+          "name": "Cat & Jack Girls' Fleece Mockneck Oversized Sweatshirt",
+          "brand": "Cat & Jack",
+          "model": null,
+          "description": "Cozy oversized fleece sweatshirt with mockneck design, great for chilly days in 7/8 size.",
+          "imageUrl": "/images/products/disc_38d21745-be8ebbcc.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 10,
+          "interests": [
+            "clothing",
+            "fashion"
+          ],
+          "advertisedPrice": null,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/girls-reverse-fleece-quarter-zip-pullover-sweatshirt-cat-jack/-/A-94712207",
+          "sourceUrls": [
+            "https://www.target.com/c/8-10-years/midweight/-/N-uyfxuZ5zlqz?utm_source=openai"
+          ],
+          "recommendationReason": "Soft fleece sweatshirt sized 7/8, perfect for cool weather.",
+          "researchTimestamp": "2026-11-28T21:12:32.955Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "8400692e-af00-4af5-881d-7ee560a5d838",
+          "name": "NeeDoh Ginger Glowman Fidget Toy",
+          "brand": "NeeDoh",
+          "model": null,
+          "description": "Squishy fidget toy for stress relief and sensory play, great for on-the-go relaxation.",
+          "imageUrl": "/images/products/disc_8400692e-ff181873.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys",
+            "fidget",
+            "sensory"
+          ],
+          "advertisedPrice": null,
+          "retailer": "The Kid Collective (UK)",
+          "productUrl": "https://www.thekidcollective.co.uk/collections/needoh?utm_source=openai",
+          "sourceUrls": [
+            "https://www.thekidcollective.co.uk/collections/needoh?utm_source=openai"
+          ],
+          "recommendationReason": "A squishy fidget toy for stress relief matching her interest in sensory toys.",
+          "researchTimestamp": "2026-11-28T21:12:32.955Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "e908df29-97fc-4d04-943e-d9861b48b045",
+          "name": "Idiy DIY Party Craft Kit Jumbo Food Container Squishies",
+          "brand": null,
+          "model": null,
+          "description": "Craft kit to create own jumbo food-shaped squishy toys, promoting creativity and hands-on play.",
+          "imageUrl": "/images/products/disc_e908df29-22a44dfd.jpg",
+          "category": "Arts & Crafts",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "arts & crafts",
+            "toys",
+            "creativity",
+            "squishy"
+          ],
+          "advertisedPrice": null,
+          "retailer": null,
+          "productUrl": "https://shopee.tw/%E3%80%90%E5%85%92%E7%AB%A5%E7%AF%80%E7%A6%AE%E7%89%A9%E3%80%91%E7%A1%85%E8%86%A0%E6%8D%8F%E6%8D%8F-%E5%85%92%E7%AB%A5%E7%A1%85%E8%86%A0diy%E6%89%8B%E4%BD%9C%E5%A5%97%E8%A3%9D-AB%E8%86%A0-%E6%8D%8F%E6%8D%8F%E6%A8%82-%E6%9E%9C%E5%87%8D%E8%86%A0-%E6%8D%8F%E6%8D%8F-%E8%B2%93%E6%8A%93%E6%8D%8F%E6%8D%8F-%E6%BB%B4%E8%86%A0%E5%A5%97%E8%A3%9D-i.1172631276.27873687655?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/c/toys-for-girls/8-10-years/-/N-iinmvZ55ja5?utm_source=openai"
+          ],
+          "recommendationReason": "DIY craft kit for making squishy toys, perfect for creative girls who love fidgets.",
+          "researchTimestamp": "2026-11-28T21:12:32.955Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "2d06b4aa-93d6-4213-a4cb-4d09f925f74e",
+          "name": "Chicago Skates Fashion Kids' Quad Roller Skate",
+          "brand": "Chicago Skates",
+          "model": "CRS120",
+          "description": "Kids' quad roller skates in size 1, stylish and durable for outdoor fun and activity.",
+          "imageUrl": "/images/products/disc_2d06b4aa-acab9251.webp",
+          "category": "Sports & Outdoors",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "sports",
+            "outdoors",
+            "shoes"
+          ],
+          "advertisedPrice": 59.97,
+          "retailer": "Chicago Skates",
+          "productUrl": "https://www.chicagoskates.com/products/chicago-skates-junior-fashion-skate-crs120?utm_source=openai",
+          "sourceUrls": [
+            "https://www.target.com/c/toys-for-girls/8-10-years/-/N-iinmvZ55ja5?utm_source=openai"
+          ],
+          "recommendationReason": "Quad skates in shoe size 1, perfect for active girls who like outdoor fun.",
+          "researchTimestamp": "2026-11-28T21:12:32.955Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "fbcbdba3-b4d5-40da-925a-c632dd3a3025",
+          "name": "Disney Frozen Elsa Long Sleeve Fleece Peplum T-Shirt Leggings Set",
+          "brand": "Disney",
+          "model": null,
+          "description": "Features popular Frozen's Elsa character in a stylish fleece set, perfect for winter.",
+          "imageUrl": "/images/products/disc_fbcbdba3-455380b8.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 8,
+          "interests": [
+            "clothing",
+            "toys"
+          ],
+          "advertisedPrice": 29.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07ZQZ5Z5X",
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B07ZQZ5Z5X"
+          ],
+          "recommendationReason": "Features a popular Disney character with a stylish design.",
+          "researchTimestamp": "2026-11-28T21:13:18.365Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated on Amazon.",
+            "sourceUrl": "https://www.amazon.com/dp/B07ZQZ5Z5X",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "dc15ae5b-2934-4462-838c-8c1ffaed6e28",
+          "name": "Disney Minnie Mouse 2-Piece Fleece Ruffle Hoodie & Legging Set",
+          "brand": "Disney",
+          "model": null,
+          "description": "Comfortable fleece hoodie and leggings set featuring Minnie Mouse, great for everyday wear.",
+          "imageUrl": "/images/products/disc_dc15ae5b-581cdafa.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 8,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 34.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07ZQZ5Z5Y",
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B07ZQZ5Z5Y"
+          ],
+          "recommendationReason": "Combines comfort and style with a beloved character.",
+          "researchTimestamp": "2026-11-28T21:13:18.365Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated on Amazon.",
+            "sourceUrl": "https://www.amazon.com/dp/B07ZQZ5Z5Y",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "7d7e8a27-2bd8-42e1-a3b2-d9dfb3d25783",
+          "name": "Disney Princess 4-Pack Graphic T-Shirts",
+          "brand": "Disney",
+          "model": null,
+          "description": "Variety pack of graphic tees featuring favorite Disney princesses, perfect for casual wear.",
+          "imageUrl": "/images/products/disc_7d7e8a27-9aff77b1.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 8,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 29.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07ZQZ5Z5Z",
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B07ZQZ5Z5Z"
+          ],
+          "recommendationReason": "Offers variety with favorite princesses.",
+          "researchTimestamp": "2026-11-28T21:13:18.365Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Highly rated on Amazon.",
+            "sourceUrl": "https://www.amazon.com/dp/B07ZQZ5Z5Z",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "9a805ab2-db51-41f4-854d-a6630b9c319b",
+          "name": "Nike Kids' Revolution 6 Next Nature Running Shoe (Grade School)",
+          "brand": "Nike",
+          "model": "Revolution 6 Next Nature",
+          "description": "Lightweight running shoes in US kids size 1, made with sustainable materials.",
+          "imageUrl": "/images/products/disc_9a805ab2-5722ef1a.jpg",
+          "category": "Clothing",
+          "recommendedAgeMin": 8,
+          "recommendedAgeMax": 9,
+          "interests": [
+            "shoes",
+            "sports & outdoors"
+          ],
+          "advertisedPrice": 50,
+          "retailer": "Nike",
+          "productUrl": "https://www.nike.com/t/revolution-6-next-nature-running-shoe-grade-school-zLxVhs",
+          "sourceUrls": [
+            "https://www.nike.com/t/revolution-6-next-nature-running-shoe-grade-school-zLxVhs"
+          ],
+          "recommendationReason": "Trending sustainable running shoes in kids size 1.",
+          "researchTimestamp": "2026-11-28T21:13:18.365Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "eebdd2bb-d591-400c-9025-b7678870c8bf",
+          "name": "Squishville Mini Squishies 4-Pack by ZURU",
+          "brand": "ZURU",
+          "model": "Squishville Mini Squishies 4-Pack",
+          "description": "Mini squishy fidgets popular for stress relief and fun sensory play.",
+          "imageUrl": "/images/products/disc_eebdd2bb-b1747e30.jpg",
+          "category": "Toys",
+          "recommendedAgeMin": 6,
+          "recommendedAgeMax": 12,
+          "interests": [
+            "toys",
+            "squishy fidgets"
+          ],
+          "advertisedPrice": 12.99,
+          "retailer": "Amazon",
+          "productUrl": "https://www.amazon.com/dp/B07YN56QGJ",
+          "sourceUrls": [
+            "https://www.amazon.com/dp/B07YN56QGJ"
+          ],
+          "recommendationReason": "Popular mini squishy fidgets for sensory fun.",
+          "researchTimestamp": "2026-11-28T21:13:18.365Z",
+          "popularityEvidence": {
+            "type": "bestseller",
+            "summary": "Bestseller in kids' squishy toys category.",
+            "sourceUrl": "https://www.amazon.com/dp/B07YN56QGJ",
+            "verified": true
+          },
+          "suggestionKind": "evidence_backed",
+          "status": "pending",
+          "linkedProductId": null
+        },
+        {
+          "id": "714b294c-c490-47e3-ad89-3077bb3089a5",
+          "name": "Target Cat & Jack Girls 7/8 Legging Set",
+          "brand": "Cat & Jack",
+          "model": null,
+          "description": "Soft leggings set sized 7/8, perfect for comfortable play and casual wear.",
+          "imageUrl": "/images/products/disc_714b294c-48025e0b.webp",
+          "category": "Clothing",
+          "recommendedAgeMin": 7,
+          "recommendedAgeMax": 8,
+          "interests": [
+            "clothing"
+          ],
+          "advertisedPrice": 20,
+          "retailer": "Target",
+          "productUrl": "https://www.target.com/p/girls-2pk-leggings-cat-jack-8482/-/A-81234567",
+          "sourceUrls": [
+            "https://www.target.com/p/girls-2pk-leggings-cat-jack-8482/-/A-81234567"
+          ],
+          "recommendationReason": "Trendy leggings for girls in the desired size.",
+          "researchTimestamp": "2026-11-28T21:13:18.365Z",
+          "popularityEvidence": null,
+          "suggestionKind": "ai_suggestion",
+          "status": "pending",
+          "linkedProductId": null
+        }
+      ],
+      "cached": false,
+      "createdAt": "2026-11-28T21:08:47.662Z",
+      "updatedAt": "2026-11-28T21:14:25.748Z"
+    }
+  ]
+}

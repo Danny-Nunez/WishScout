@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28T20:29:29.990Z",
+  "items": [
+    {
+      "id": "b6abf903-c805-41d8-9c0f-75a2651d3fd2",
+      "wishlistId": "d40df32b-0546-4f14-b0d2-55e3d00a8b0b",
+      "productId": "9ce76d79-2fb4-42f0-9fa2-0d27d6ef385b",
+      "priority": "high",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": "Hardcover preferred",
+      "preferredVariation": "3-book set",
+      "displayOrder": 0,
+      "notes": null,
+      "createdAt": "2025-11-18T12:10:00.000Z",
+      "updatedAt": "2026-11-28T20:29:29.984Z"
+    },
+    {
+      "id": "7e56325f-069c-48ef-95b5-e1651d8d50c9",
+      "wishlistId": "d40df32b-0546-4f14-b0d2-55e3d00a8b0b",
+      "productId": "e2d85ac9-d10d-4eb0-9c51-02ea4c6d26e0",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": null,
+      "preferredVariation": "Standard edition",
+      "displayOrder": 1,
+      "notes": null,
+      "createdAt": "2025-11-18T12:15:00.000Z",
+      "updatedAt": "2026-11-28T20:29:29.986Z"
+    },
+    {
+      "id": "98b34e34-8b70-426a-af24-ce06e4a00554",
+      "wishlistId": "d40df32b-0546-4f14-b0d2-55e3d00a8b0b",
+      "productId": "9d59e3b8-fac4-4587-b536-c16eb2b6f43a",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": "Forest green",
+      "preferredSize": null,
+      "preferredVariation": "Volume-limited model",
+      "displayOrder": 2,
+      "notes": null,
+      "createdAt": "2025-11-18T12:20:00.000Z",
+      "updatedAt": "2026-11-28T20:29:29.988Z"
+    },
+    {
+      "id": "1fb8727b-8d6a-4854-a825-28c513d001aa",
+      "wishlistId": "d40df32b-0546-4f14-b0d2-55e3d00a8b0b",
+      "productId": "c6857906-fe5a-4b06-917e-048942114df8",
+      "priority": "high",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": null,
+      "preferredVariation": null,
+      "displayOrder": 3,
+      "notes": null,
+      "createdAt": "2026-11-28T19:51:55.893Z",
+      "updatedAt": "2026-11-28T20:29:29.990Z"
+    }
+  ]
+}

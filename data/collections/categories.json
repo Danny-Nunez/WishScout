@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28T20:21:04.482Z",
+  "items": [
+    {
+      "id": "3109c430-25c9-427b-8894-791150a0af79",
+      "name": "Toys",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "2fdadde5-e43a-49a7-be82-9ddc4957630a",
+      "name": "Games",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "640b1d72-5e86-49dd-9bcb-b47150d9790b",
+      "name": "Books",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "65a4db22-4432-4805-839e-9a0d5b2dac63",
+      "name": "Arts & Crafts",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "8ff6ea37-e7a6-40eb-a659-66daf9606033",
+      "name": "Electronics",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "59202f50-11c9-482b-88e4-59f531d2ad9a",
+      "name": "Clothing",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "164f1f59-09ef-43c2-86a9-e55fa9a21af3",
+      "name": "Sports & Outdoors",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "5fe19cbb-10ac-4f7b-9130-18659a6ff3de",
+      "name": "Music",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "a60bbd73-52f0-4729-b6dd-c7cbfa21cab5",
+      "name": "Experiences",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    },
+    {
+      "id": "3afb0519-5a70-439a-80b6-fe63375043e0",
+      "name": "Other",
+      "description": null,
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    }
+  ]
+}

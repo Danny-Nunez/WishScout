@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="64" viewBox="0 0 280 64" role="img" aria-label="WishScouts">
+  <circle cx="28" cy="32" r="22" fill="#2F5D50"/>
+  <path d="M28 16 L32 28 L44 28 L34 36 L38 48 L28 40 L18 48 L22 36 L12 28 L24 28 Z" fill="#C9A227"/>
+  <text x="62" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#1F3D34">WishScouts</text>
+</svg>

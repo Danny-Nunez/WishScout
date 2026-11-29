@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -16,6 +14,7 @@
 # next.js
 /.next/
 /out/
+.dev-stash/
 
 # production
 /build
@@ -30,8 +29,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local private AI usage + temporary backups
+/data/private/**
+!/data/private/.gitkeep
+/data/backups/**
+!/data/backups/.gitkeep
+/data/tmp-test/
+
+# OS / editor
+.idea/
+.vscode/
+*.swp

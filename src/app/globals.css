@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --snow: #ffffff;
+  --ivory: #f7f3ea;
+  --ivory-deep: #efe8da;
+  --pine: #2f5d50;
+  --pine-deep: #1b3022;
+  --pine-soft: #e8f0ec;
+  --cranberry: #c62828;
+  --cranberry-hover: #a61f1f;
+  --festive-pink: #c23a5f;
+  --ribbon: #d62828;
+  --gold: #c9a227;
+  --gold-soft: #f3e7c0;
+  --ink: #1a2a24;
+  --muted: #5c6b64;
+  --border: #d9e2dc;
+  --card: #ffffff;
+  --danger: #9b1c1c;
+  --ok: #1f6f54;
+  --shadow: 0 10px 30px rgba(31, 61, 52, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-snow: var(--snow);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-pine-soft: var(--pine-soft);
+  --color-cranberry: var(--cranberry);
+  --color-cranberry-hover: var(--cranberry-hover);
+  --color-festive-pink: var(--festive-pink);
+  --color-ribbon: var(--ribbon);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-source-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--snow);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Source Sans 3", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.holiday-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ribbon);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0.7rem 1.6rem 0.7rem 1.25rem;
+  filter: drop-shadow(0 8px 16px rgba(27, 48, 34, 0.22));
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+.holiday-ribbon::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: #a61f1f;
+  clip-path: polygon(100% 0, 100% 100%, 0 85%, 0 15%);
+}
+
+/* Don't force link color — let Tailwind text-* utilities win on CTAs */
+a:where(:not([class*="text-"])) {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--pine-deep);
+}
+
+.snowfall {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.snowfall span {
+  position: absolute;
+  top: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-uncover {
+  0%,
+  14% {
+    transform: translateY(calc(var(--hero-reveal-shift, 280px) * -1));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-sheet-fade {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+.animate-hero-uncover {
+  animation: hero-uncover 1.45s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.animate-hero-sheet-fade {
+  animation: hero-sheet-fade 1.15s ease both;
+}
+
+/* Hold the sheet over the hero until the visitor accepts the welcome. */
+.hero-uncover-pending {
+  transform: translateY(calc(var(--hero-reveal-shift, 280px) * -1));
+}
+
+.hero-sheet-fade-pending {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .snowfall span,
+  .animate-fade-up,
+  .animate-pulse-soft,
+  .animate-hero-uncover,
+  .animate-hero-sheet-fade {
+    animation: none !important;
+  }
+
+  .hero-uncover-pending,
+  .hero-sheet-fade-pending {
+    transform: none;
+    opacity: 1;
+  }
 }

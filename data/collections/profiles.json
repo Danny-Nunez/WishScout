@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28T20:21:04.477Z",
+  "items": [
+    {
+      "id": "6bfc6064-7da0-49bc-9754-1748e2eae503",
+      "displayName": "Juliet",
+      "welcomeMessage": "Welcome to Juliet's Christmas wishlist! These are her top wishes this year. Prices shown are previously observed advertised prices — please verify before purchasing.",
+      "profileImageUrl": "/avatar-juliet.webp",
+      "ageNote": null,
+      "ageYears": null,
+      "genderPreference": "girl",
+      "createdAt": "2026-11-28T20:21:04.476Z",
+      "updatedAt": "2026-11-28T20:21:04.476Z"
+    }
+  ]
+}

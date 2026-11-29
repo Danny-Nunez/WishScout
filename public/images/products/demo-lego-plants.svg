@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Demonstration LEGO plants product image">
+  <rect width="800" height="600" fill="#F7F3EA"/>
+  <rect x="260" y="360" width="280" height="120" rx="16" fill="#2F5D50"/>
+  <rect x="300" y="320" width="80" height="40" rx="8" fill="#3F7A68"/>
+  <rect x="420" y="300" width="80" height="60" rx="8" fill="#4F8F78"/>
+  <circle cx="340" cy="250" r="48" fill="#7CB342"/>
+  <circle cx="460" cy="230" r="56" fill="#8BC34A"/>
+  <circle cx="400" cy="200" r="36" fill="#AED581"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2F5D50">Demo · LEGO Botanicals</text>
+</svg>
