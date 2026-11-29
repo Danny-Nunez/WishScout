@@ -3,8 +3,7 @@ import path from "node:path";
 import { BudgetExceededError } from "@/lib/ai/budget";
 import { getRepositories } from "@/lib/repositories";
 import { refreshCompareOffers } from "@/lib/services/refresh-compare-offers";
-import { publishPrimaryWishlist } from "@/lib/services/publish";
-import { getPrimaryWishlist } from "@/lib/services/wishlist";
+import { publishAllPublicWishlists } from "@/lib/services/publish";
 import { isLocalDev } from "@/lib/security/admin-guard";
 import { atomicWriteFile } from "@/lib/storage/atomic-write";
 
@@ -107,21 +106,20 @@ export async function runDailyPriceCheck(dateKey: string): Promise<string> {
   const startedAt = new Date().toISOString();
   await writeState({ dateKey, status: "running", startedAt });
 
-  const wishlist = await getPrimaryWishlist();
   const repos = getRepositories();
-  const items = (await repos.wishlistItems.list()).filter(
-    (item) => item.wishlistId === wishlist.id,
-  );
+  const productIds = [
+    ...new Set((await repos.wishlistItems.list()).map((item) => item.productId)),
+  ];
 
   let ok = 0;
   let failed = 0;
   const notes: string[] = [];
 
-  for (const item of items) {
-    const product = await repos.products.getById(item.productId);
+  for (const productId of productIds) {
+    const product = await repos.products.getById(productId);
     if (!product) {
       failed += 1;
-      notes.push(`${item.productId}: missing product`);
+      notes.push(`${productId}: missing product`);
       continue;
     }
     try {
@@ -145,7 +143,7 @@ export async function runDailyPriceCheck(dateKey: string): Promise<string> {
   }
 
   try {
-    await publishPrimaryWishlist();
+    await publishAllPublicWishlists();
   } catch (error) {
     notes.push(
       `publish failed: ${error instanceof Error ? error.message : "unknown error"}`,

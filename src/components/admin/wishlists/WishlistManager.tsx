@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUp, Check, Loader2, Star, Trash2, X } from "lucide-react";
-import type { WishlistItemView } from "@/lib/services/wishlist";
+import { useRouter } from "next/navigation";
+import { ArrowDown, ArrowUp, Check, Loader2, Plus, Star, Trash2, X } from "lucide-react";
+import type { WishlistItemView, WishlistWithProfile } from "@/lib/services/wishlist";
 import { formatUsd, computeLowestPrice } from "@/lib/pricing/calculate";
 import type { Product } from "@/lib/schemas/wishlist";
+import { slugifyPersonName } from "@/lib/url/slugify";
 
 function asPublicProduct(view: WishlistItemView): Product {
   return {
@@ -51,15 +53,33 @@ function asPublicProduct(view: WishlistItemView): Product {
 export function WishlistManager({
   initialItems,
   title,
+  wishlistId,
+  slug,
+  lists: initialLists,
 }: {
   initialItems: WishlistItemView[];
   title: string;
+  wishlistId: string;
+  slug: string;
+  lists: WishlistWithProfile[];
 }) {
+  const router = useRouter();
   const [items, setItems] = useState(initialItems);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [releasingId, setReleasingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "danger" } | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [displayName, setDisplayName] = useState("");
+  const [welcomeMessage, setWelcomeMessage] = useState("");
+  const [ageYears, setAgeYears] = useState("");
+  const [personSlug, setPersonSlug] = useState("");
+  const [slugTouched, setSlugTouched] = useState(false);
+
+  useEffect(() => {
+    setItems(initialItems);
+  }, [initialItems, wishlistId]);
 
   useEffect(() => {
     if (!toast) return;
@@ -72,7 +92,7 @@ export function WishlistManager({
     const res = await fetch("/api/admin/wishlists", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...(body as object), wishlistId }),
     });
     const json = (await res.json()) as {
       items?: WishlistItemView[];
@@ -121,12 +141,138 @@ export function WishlistManager({
     }
   }
 
+  async function createPerson(e: React.FormEvent) {
+    e.preventDefault();
+    setCreating(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/wishlists", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "create",
+          displayName,
+          welcomeMessage: welcomeMessage || undefined,
+          ageYears: ageYears ? Number(ageYears) : null,
+          slug: personSlug || undefined,
+        }),
+      });
+      const json = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(json.error || "Could not create person");
+      setShowCreate(false);
+      setDisplayName("");
+      setWelcomeMessage("");
+      setAgeYears("");
+      setPersonSlug("");
+      setSlugTouched(false);
+      setNotice("Person created — editing their list now");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not create person");
+    } finally {
+      setCreating(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="font-display text-3xl text-pine-deep">{title}</h2>
-        <p className="mt-1 text-muted">{items.length} gifts on the public list</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="font-display text-3xl text-pine-deep">{title}</h2>
+          <p className="mt-1 text-muted">
+            {items.length} gifts · public at{" "}
+            <a
+              href={`/w/${slug}`}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-pine underline-offset-2 hover:underline"
+            >
+              /w/{slug}
+            </a>
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowCreate((open) => !open)}
+          className="inline-flex items-center gap-2 rounded-full bg-pine px-4 py-2 text-sm font-semibold text-white"
+        >
+          <Plus className="h-4 w-4" />
+          Add person
+        </button>
       </div>
+
+      {showCreate ? (
+        <form
+          onSubmit={(e) => void createPerson(e)}
+          className="space-y-3 rounded-2xl border border-border bg-white p-5"
+        >
+          <h3 className="font-display text-xl text-pine-deep">New person &amp; list</h3>
+          <p className="text-sm text-muted">
+            Creates a profile and an empty public wishlist. You can add gifts afterward.
+            {initialLists.length > 0 ? ` ${initialLists.length} list(s) exist already.` : ""}
+          </p>
+          <label className="block text-sm font-semibold">
+            Name
+            <input
+              required
+              className="mt-1 w-full rounded-xl border border-border px-3 py-2"
+              value={displayName}
+              onChange={(e) => {
+                const next = e.target.value;
+                setDisplayName(next);
+                if (!slugTouched) setPersonSlug(slugifyPersonName(next));
+              }}
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            URL slug
+            <input
+              className="mt-1 w-full rounded-xl border border-border px-3 py-2"
+              value={personSlug}
+              onChange={(e) => {
+                setSlugTouched(true);
+                setPersonSlug(slugifyPersonName(e.target.value));
+              }}
+              placeholder="e.g. alex-christmas"
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            Age (optional)
+            <input
+              type="number"
+              min={1}
+              className="mt-1 w-full rounded-xl border border-border px-3 py-2"
+              value={ageYears}
+              onChange={(e) => setAgeYears(e.target.value)}
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            Welcome message (optional)
+            <textarea
+              className="mt-1 min-h-20 w-full rounded-xl border border-border px-3 py-2"
+              value={welcomeMessage}
+              onChange={(e) => setWelcomeMessage(e.target.value)}
+            />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="submit"
+              disabled={creating || !displayName.trim()}
+              className="rounded-full bg-pine px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+            >
+              {creating ? "Creating…" : "Create list"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowCreate(false)}
+              className="rounded-full border border-border px-4 py-2 text-sm font-semibold"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : null}
+
       {error ? <p className="text-sm text-danger">{error}</p> : null}
       {notice ? <p className="text-sm font-semibold text-ok">{notice}</p> : null}
 
@@ -201,7 +347,7 @@ export function WishlistManager({
                       itemId: view.item.id,
                       patch: { isTopWish: !view.item.isTopWish },
                     }).then(async () => {
-                      const res = await fetch("/api/admin/wishlists");
+                      const res = await fetch(`/api/admin/wishlists?wishlistId=${wishlistId}`);
                       const json = (await res.json()) as { items: WishlistItemView[] };
                       setItems(json.items);
                       setNotice("Updated");

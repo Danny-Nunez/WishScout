@@ -11,6 +11,7 @@ import {
   Settings,
   Tags,
 } from "lucide-react";
+import { ActiveWishlistSwitcher } from "@/components/admin/shell/ActiveWishlistSwitcher";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -70,7 +71,8 @@ export function AdminShell({
               );
             })}
           </nav>
-          <div className="mt-8 space-y-2 border-t border-border pt-4 text-sm">
+          <div className="mt-8 space-y-3 border-t border-border pt-4 text-sm">
+            <ActiveWishlistSwitcher />
             <p className="text-muted">Signed in as {username}</p>
             {budgetLabel ? (
               <p className="font-semibold text-pine-deep">{budgetLabel}</p>
@@ -80,7 +82,7 @@ export function AdminShell({
               target="_blank"
               className="block rounded-xl border border-border px-3 py-2 font-semibold"
             >
-              Preview public
+              All public lists
             </Link>
             <button
               type="button"

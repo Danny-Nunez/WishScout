@@ -10,13 +10,34 @@ import {
 import { atomicWriteFile } from "@/lib/storage/atomic-write";
 import { nowIso } from "@/lib/schemas/collections";
 
-const PUBLIC_WISHLIST_PATH = path.join(
-  process.cwd(),
-  "public",
-  "data",
-  "wishlist.json",
-);
-const LEGACY_WISHLIST_PATH = path.join(process.cwd(), "data", "wishlist.json");
+const PUBLIC_DATA_DIR = path.join(process.cwd(), "public", "data");
+const DATA_DIR = path.join(process.cwd(), "data");
+const PUBLIC_WISHLIST_PATH = path.join(PUBLIC_DATA_DIR, "wishlist.json");
+const LEGACY_WISHLIST_PATH = path.join(DATA_DIR, "wishlist.json");
+// Use `lists/` (not `wishlists/`) so a root-owned leftover folder cannot block publishes.
+const PUBLIC_WISHLISTS_DIR = path.join(PUBLIC_DATA_DIR, "lists");
+const DATA_WISHLISTS_DIR = path.join(DATA_DIR, "lists");
+const PUBLIC_INDEX_PATH = path.join(PUBLIC_WISHLISTS_DIR, "index.json");
+const DATA_INDEX_PATH = path.join(DATA_WISHLISTS_DIR, "index.json");
+
+export type WishlistIndexEntry = {
+  slug: string;
+  name: string;
+  title: string;
+  profileImageUrl: string | null;
+};
+
+export type WishlistIndexDocument = {
+  lists: WishlistIndexEntry[];
+  updatedAt: string;
+};
+
+function slugPaths(slug: string) {
+  return {
+    publicPath: path.join(PUBLIC_WISHLISTS_DIR, `${slug}.json`),
+    dataPath: path.join(DATA_WISHLISTS_DIR, `${slug}.json`),
+  };
+}
 
 /**
  * Build a sanitized public wishlist snapshot compatible with WishlistPage.
@@ -122,16 +143,98 @@ export async function buildPublicWishlistDocument(
   });
 }
 
-export async function publishWishlistSnapshot(wishlistId: string): Promise<WishlistDocument> {
-  const doc = await buildPublicWishlistDocument(wishlistId);
+async function writeWishlistIndex(): Promise<WishlistIndexDocument> {
+  const repos = getRepositories();
+  const wishlists = (await repos.wishlists.list()).filter((w) => w.isPublic);
+  const profiles = await repos.profiles.list();
+  const profileMap = new Map(profiles.map((p) => [p.id, p]));
+
+  const lists: WishlistIndexEntry[] = wishlists
+    .map((w) => {
+      const profile = profileMap.get(w.profileId);
+      return {
+        slug: w.slug,
+        name: profile?.displayName ?? w.title,
+        title: w.title,
+        profileImageUrl: profile?.profileImageUrl ?? null,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const doc: WishlistIndexDocument = {
+    lists,
+    updatedAt: nowIso(),
+  };
   const payload = `${JSON.stringify(doc, null, 2)}\n`;
-  await mkdir(path.dirname(PUBLIC_WISHLIST_PATH), { recursive: true });
-  await atomicWriteFile(PUBLIC_WISHLIST_PATH, payload);
-  // Keep legacy path in sync for older readers / migration tooling
-  await atomicWriteFile(LEGACY_WISHLIST_PATH, payload);
+  await mkdir(PUBLIC_WISHLISTS_DIR, { recursive: true });
+  await mkdir(DATA_WISHLISTS_DIR, { recursive: true });
+  await atomicWriteFile(PUBLIC_INDEX_PATH, payload);
+  await atomicWriteFile(DATA_INDEX_PATH, payload);
   return doc;
 }
 
+function isPrimarySlug(slug: string, allSlugs: string[]): boolean {
+  if (slug === "juliet-christmas") return true;
+  return allSlugs[0] === slug && !allSlugs.includes("juliet-christmas");
+}
+
+async function writeSnapshotBestEffort(filePath: string, payload: string): Promise<void> {
+  try {
+    await mkdir(path.dirname(filePath), { recursive: true });
+    await atomicWriteFile(filePath, payload);
+  } catch (error) {
+    // Vercel serverless filesystem is read-only outside /tmp — DB remains source of truth.
+    console.warn(
+      `[publish] skipped file write ${filePath}:`,
+      error instanceof Error ? error.message : error,
+    );
+  }
+}
+
+export async function publishWishlistSnapshot(wishlistId: string): Promise<WishlistDocument> {
+  const repos = getRepositories();
+  const wishlist = await repos.wishlists.getById(wishlistId);
+  if (!wishlist) throw new Error(`Wishlist not found: ${wishlistId}`);
+
+  const doc = await buildPublicWishlistDocument(wishlistId);
+  const payload = `${JSON.stringify(doc, null, 2)}\n`;
+  const { publicPath, dataPath } = slugPaths(wishlist.slug);
+
+  await writeSnapshotBestEffort(publicPath, payload);
+  await writeSnapshotBestEffort(dataPath, payload);
+
+  const allPublic = (await repos.wishlists.list())
+    .filter((w) => w.isPublic)
+    .map((w) => w.slug);
+  if (isPrimarySlug(wishlist.slug, allPublic)) {
+    await writeSnapshotBestEffort(PUBLIC_WISHLIST_PATH, payload);
+    await writeSnapshotBestEffort(LEGACY_WISHLIST_PATH, payload);
+  }
+
+  try {
+    await writeWishlistIndex();
+  } catch (error) {
+    console.warn(
+      "[publish] skipped wishlist index write:",
+      error instanceof Error ? error.message : error,
+    );
+  }
+  return doc;
+}
+
+export async function publishAllPublicWishlists(): Promise<WishlistDocument[]> {
+  const wishlists = (await getRepositories().wishlists.list()).filter((w) => w.isPublic);
+  const docs: WishlistDocument[] = [];
+  for (const wishlist of wishlists) {
+    docs.push(await publishWishlistSnapshot(wishlist.id));
+  }
+  if (docs.length === 0) {
+    await writeWishlistIndex();
+  }
+  return docs;
+}
+
+/** @deprecated Prefer publishWishlistSnapshot / publishAllPublicWishlists */
 export async function publishPrimaryWishlist(): Promise<WishlistDocument | null> {
   const wishlists = await getRepositories().wishlists.list();
   const primary =

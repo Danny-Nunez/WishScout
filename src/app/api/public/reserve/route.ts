@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 const BodySchema = z.object({
   productId: z.string().uuid(),
   name: z.string().min(1).max(40),
+  slug: z.string().min(1).max(80),
   /** Release is admin-only; public endpoint only accepts reserve. */
   action: z.literal("reserve").default("reserve"),
 });
@@ -21,7 +22,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter your first name." }, { status: 400 });
     }
 
-    const result = await reserveGift({ productId: parsed.productId, name });
+    const result = await reserveGift({
+      productId: parsed.productId,
+      name,
+      slug: parsed.slug,
+    });
 
     return NextResponse.json({ ok: true, reservation: result });
   } catch (error) {

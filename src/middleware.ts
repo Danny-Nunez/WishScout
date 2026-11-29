@@ -2,8 +2,15 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
 
+function normalizePathname(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.slice(0, -1);
+  }
+  return pathname;
+}
+
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const pathname = normalizePathname(request.nextUrl.pathname);
 
   const isAdminPage = pathname.startsWith("/admin");
   const isLogin = pathname === "/admin/login";
@@ -13,7 +20,8 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/auth/logout") ||
     pathname.startsWith("/api/auth/me");
   const isPublicWishlistGet =
-    pathname === "/api/wishlist" && request.method === "GET";
+    (pathname === "/api/wishlist" || pathname === "/api/public/wishlist") &&
+    request.method === "GET";
   const isPublicReserveApi =
     pathname === "/api/public/reserve" && request.method === "POST";
 

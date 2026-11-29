@@ -7,14 +7,18 @@ import {
   type RecommendationItem,
 } from "@/lib/schemas/collections";
 import { CategorySchema } from "@/lib/schemas/wishlist";
-import { addProductToWishlist, getPrimaryWishlist } from "@/lib/services/wishlist";
+import {
+  addProductToWishlist,
+  resolveActiveWishlist,
+} from "@/lib/services/wishlist";
 import { downloadProductImage } from "@/lib/ai/images";
 import { sanitizeUrl } from "@/lib/security/sanitize";
 import { retailerFromUrl } from "@/lib/url/retailer-from-url";
 
-export async function addRecommendationToJulietList(params: {
+export async function addRecommendationToWishlist(params: {
   runId: string;
   recommendationId: string;
+  wishlistId?: string;
 }): Promise<{ product: CatalogProduct; itemId: string }> {
   const repos = getRepositories();
   const run = await repos.recommendations.getById(params.runId);
@@ -23,7 +27,7 @@ export async function addRecommendationToJulietList(params: {
   const item = run.items.find((r) => r.id === params.recommendationId);
   if (!item) throw new Error("Recommendation not found");
 
-  const wishlist = await getPrimaryWishlist();
+  const wishlist = await resolveActiveWishlist(params.wishlistId);
   const stamp = nowIso();
   const productId = newId();
 
@@ -152,6 +156,9 @@ export async function addRecommendationToJulietList(params: {
 
   return { product, itemId: view.item.id };
 }
+
+/** @deprecated Use addRecommendationToWishlist */
+export const addRecommendationToJulietList = addRecommendationToWishlist;
 
 export async function setRecommendationStatus(params: {
   runId: string;

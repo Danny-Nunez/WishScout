@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "config": {
+    "title": "Adrien's Wishlist",
+    "subtitle": null,
+    "shareTitle": "Adrien's Wishlist — WishScouts",
+    "currency": "USD",
+    "locale": "en-US"
+  },
+  "profile": {
+    "name": "Adrien",
+    "welcomeMessage": "Welcome to Adrien's wishlist! Pick a gift and reserve it so others know it's claimed.",
+    "profileImageUrl": null,
+    "ageNote": null
+  },
+  "display": {
+    "defaultSort": "displayOrder",
+    "showDemoBadge": false,
+    "enablePublicAi": false
+  },
+  "products": [],
+  "lastUpdatedAt": "2026-11-29T15:55:22.985Z"
+}

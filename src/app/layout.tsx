@@ -15,9 +15,9 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "Juliet's Christmas Wishlist | WishScouts",
+  title: "WishScouts",
   description:
-    "A private family Christmas wishlist powered by WishScouts. Prices are previously observed advertised prices.",
+    "Private family Christmas wishlists powered by WishScouts. Prices are previously observed advertised prices.",
   robots: {
     index: false,
     follow: false,

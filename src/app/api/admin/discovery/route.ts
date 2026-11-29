@@ -10,7 +10,7 @@ import {
   loadMoreGiftRecommendations,
 } from "@/lib/ai/discovery";
 import {
-  addRecommendationToJulietList,
+  addRecommendationToWishlist,
   setRecommendationStatus,
 } from "@/lib/services/discovery-actions";
 import { getRepositories } from "@/lib/repositories";
@@ -75,9 +75,10 @@ export async function POST(request: Request) {
         .object({
           runId: z.string().uuid(),
           recommendationId: z.string().uuid(),
+          wishlistId: z.string().uuid().optional(),
         })
         .parse(body);
-      const result = await addRecommendationToJulietList(parsed);
+      const result = await addRecommendationToWishlist(parsed);
       return NextResponse.json({ ok: true, ...result });
     }
 

@@ -9,12 +9,12 @@ import {
   nowIso,
 } from "@/lib/schemas/collections";
 import { CategorySchema } from "@/lib/schemas/wishlist";
-import { publishPrimaryWishlist } from "@/lib/services/publish";
+import { publishAllPublicWishlists } from "@/lib/services/publish";
 import { sanitizeUrl } from "@/lib/security/sanitize";
 import { retailerFromUrl } from "@/lib/url/retailer-from-url";
 import {
   addProductToWishlist,
-  getPrimaryWishlist,
+  resolveActiveWishlist,
 } from "@/lib/services/wishlist";
 
 export const runtime = "nodejs";
@@ -24,18 +24,29 @@ function sortProductsNewestFirst<T extends { createdAt: string }>(products: T[])
   return [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const session = await requireAdminSession();
   if (isSessionResponse(session)) return session;
   const repos = getRepositories();
+  const wishlist = await resolveActiveWishlist(
+    new URL(request.url).searchParams.get("wishlistId"),
+  );
   const products = sortProductsNewestFirst(await repos.products.list());
   const offers = await repos.productOffers.list();
-  const wishlistItems = await repos.wishlistItems.list();
+  const wishlistItems = (await repos.wishlistItems.list()).filter(
+    (item) => item.wishlistId === wishlist.id,
+  );
   const preferredSizes: Record<string, string | null> = {};
   for (const item of wishlistItems) {
     preferredSizes[item.productId] = item.preferredSize ?? null;
   }
-  return NextResponse.json({ products, offers, preferredSizes });
+  return NextResponse.json({
+    products,
+    offers,
+    preferredSizes,
+    wishlistId: wishlist.id,
+    wishlistTitle: wishlist.title,
+  });
 }
 
 export async function POST(request: Request) {
@@ -60,6 +71,7 @@ export async function POST(request: Request) {
           .optional()
           .transform((value) => (value ? value : null)),
         addToWishlist: z.boolean().optional().default(true),
+        wishlistId: z.string().uuid().optional(),
       })
       .parse(await request.json());
 
@@ -98,7 +110,7 @@ export async function POST(request: Request) {
     let addedToWishlist = false;
 
     if (body.addToWishlist) {
-      const wishlist = await getPrimaryWishlist();
+      const wishlist = await resolveActiveWishlist(body.wishlistId);
       const offers =
         sourceUrl != null
           ? [
@@ -132,7 +144,7 @@ export async function POST(request: Request) {
     } else {
       saved = await getRepositories().products.upsert(product);
       try {
-        await publishPrimaryWishlist();
+        await publishAllPublicWishlists();
       } catch (publishError) {
         console.error("[catalog.create] publish failed", publishError);
       }
@@ -201,7 +213,7 @@ export async function PATCH(request: Request) {
     }
 
     try {
-      await publishPrimaryWishlist();
+      await publishAllPublicWishlists();
     } catch (publishError) {
       console.error("[catalog.patch] publish failed", publishError);
     }
@@ -233,7 +245,7 @@ export async function DELETE(request: Request) {
     for (const item of items.filter((i) => i.productId === id)) {
       await repos.wishlistItems.delete(item.id);
     }
-    await publishPrimaryWishlist();
+    await publishAllPublicWishlists();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return NextResponse.json(

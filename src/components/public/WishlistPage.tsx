@@ -42,6 +42,8 @@ import WishlistWelcome from "@/components/public/WishlistWelcome";
 
 type Props = {
   initialData: WishlistDocument;
+  /** Public URL slug for refresh + reservations */
+  slug: string;
 };
 
 function formatChecked(value: string | null): string {
@@ -71,7 +73,7 @@ function formatProductTitle(value: string): string {
     .join(" ");
 }
 
-export function WishlistPage({ initialData }: Props) {
+export function WishlistPage({ initialData, slug }: Props) {
   const [data, setData] = useState(initialData);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied">("idle");
@@ -91,7 +93,7 @@ export function WishlistPage({ initialData }: Props) {
     setMusicMuted(nextMuted);
   }
 
-  const wishlistId = data.profile.name.trim().toLowerCase().replace(/\s+/g, "-") || "wishlist";
+  const wishlistId = slug || data.profile.name.trim().toLowerCase().replace(/\s+/g, "-") || "wishlist";
 
   const enterWishlist = useCallback((soundEnabled: boolean, options?: { immediate?: boolean }) => {
     if (welcomedRef.current) return;
@@ -124,7 +126,12 @@ export function WishlistPage({ initialData }: Props) {
       const res = await fetch("/api/public/reserve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId, name: firstName, action: "reserve" }),
+        body: JSON.stringify({
+          productId,
+          name: firstName,
+          slug,
+          action: "reserve",
+        }),
       });
       const json = (await res.json()) as {
         reservation?: { reservedByName: string | null; reservedAt: string | null };
@@ -164,9 +171,10 @@ export function WishlistPage({ initialData }: Props) {
     let cancelled = false;
     const refresh = async () => {
       try {
-        const res = await fetch(`/data/wishlist.json?ts=${Date.now()}`, {
-          cache: "no-store",
-        });
+        const apiUrl = `/api/public/wishlist?slug=${encodeURIComponent(slug)}&ts=${Date.now()}`;
+        const fileUrl = `/data/lists/${encodeURIComponent(slug)}.json?ts=${Date.now()}`;
+        let res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) res = await fetch(fileUrl, { cache: "no-store" });
         if (!res.ok) return;
         const json = (await res.json()) as WishlistDocument;
         if (!cancelled) setData(json);
@@ -180,7 +188,7 @@ export function WishlistPage({ initialData }: Props) {
       cancelled = true;
       window.clearInterval(id);
     };
-  }, []);
+  }, [slug]);
 
   useEffect(() => {
     if (!shareMenuOpen) return;
@@ -224,7 +232,8 @@ export function WishlistPage({ initialData }: Props) {
 
   const giftCount = data.products.length;
   const introMessage =
-    "Welcome to Juliet's Christmas wishlist! Pick a gift, reserve it, and watch our little scouts bring Christmas to life.";
+    data.profile.welcomeMessage?.trim() ||
+    `Welcome to ${data.profile.name}'s wishlist! Pick a gift, reserve it, and watch our little scouts bring Christmas to life.`;
   const reservedCount = useMemo(
     () => products.filter((product) => Boolean(product.reservedByName)).length,
     [products],
@@ -454,7 +463,9 @@ export function WishlistPage({ initialData }: Props) {
           >
             <Sparkles className="mx-auto mb-3 h-8 w-8 text-gold" aria-hidden />
             <h2 className="font-display text-2xl text-pine-deep">No gifts yet</h2>
-            <p className="mt-2 text-muted">Check back soon for Juliet&apos;s wishlist.</p>
+            <p className="mt-2 text-muted">
+              Check back soon for {data.profile.name}&apos;s wishlist.
+            </p>
           </div>
         ) : (
           <ul

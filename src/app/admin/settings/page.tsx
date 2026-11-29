@@ -1,15 +1,19 @@
 import { getBudgetSnapshot } from "@/lib/ai/budget";
 import { getRepositories } from "@/lib/repositories";
-import { getPrimaryWishlist } from "@/lib/services/wishlist";
+import {
+  listWishlistsWithProfiles,
+  resolveActiveWishlist,
+} from "@/lib/services/wishlist";
 import { SettingsPanel } from "@/components/admin/settings/SettingsPanel";
 
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
-  const wishlist = await getPrimaryWishlist();
+  const wishlist = await resolveActiveWishlist();
   const profile = await getRepositories().profiles.getById(wishlist.profileId);
   const budget = await getBudgetSnapshot();
   const recommendationRunsCached = (await getRepositories().recommendations.list()).length;
+  const lists = await listWishlistsWithProfiles();
 
   return (
     <SettingsPanel
@@ -20,6 +24,7 @@ export default async function SettingsPage() {
         recommendationRunsCached,
         wishlist,
         profile,
+        lists,
       }}
     />
   );

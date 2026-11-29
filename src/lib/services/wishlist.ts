@@ -4,11 +4,21 @@ import {
   nowIso,
   type CatalogProduct,
   type ProductOfferRecord,
+  type ProfileRecord,
   type WishlistItemRecord,
   type WishlistRecord,
 } from "@/lib/schemas/collections";
 import type { Priority } from "@/lib/schemas/wishlist";
+import { getActiveWishlistIdFromCookie } from "@/lib/auth/active-wishlist";
 import { publishWishlistSnapshot } from "@/lib/services/publish";
+import { slugifyPersonName } from "@/lib/url/slugify";
+
+export type WishlistWithProfile = {
+  wishlist: WishlistRecord;
+  profile: ProfileRecord | null;
+};
+
+export { slugifyPersonName };
 
 export async function getPrimaryWishlist(): Promise<WishlistRecord> {
   const wishlists = await getRepositories().wishlists.list();
@@ -18,6 +28,121 @@ export async function getPrimaryWishlist(): Promise<WishlistRecord> {
     throw new Error("No wishlist found. Run migration first.");
   }
   return primary;
+}
+
+export async function getWishlistById(
+  wishlistId: string,
+): Promise<WishlistRecord | null> {
+  return (await getRepositories().wishlists.getById(wishlistId)) ?? null;
+}
+
+export async function getWishlistBySlug(
+  slug: string,
+): Promise<WishlistRecord | null> {
+  const wishlists = await getRepositories().wishlists.list();
+  return wishlists.find((w) => w.slug === slug) ?? null;
+}
+
+export async function requireWishlist(wishlistId: string): Promise<WishlistRecord> {
+  const wishlist = await getWishlistById(wishlistId);
+  if (!wishlist) throw new Error("Wishlist not found");
+  return wishlist;
+}
+
+export async function listWishlistsWithProfiles(): Promise<WishlistWithProfile[]> {
+  const repos = getRepositories();
+  const wishlists = await repos.wishlists.list();
+  const profiles = await repos.profiles.list();
+  const profileMap = new Map(profiles.map((p) => [p.id, p]));
+  return wishlists
+    .map((wishlist) => ({
+      wishlist,
+      profile: profileMap.get(wishlist.profileId) ?? null,
+    }))
+    .sort((a, b) => {
+      const an = a.profile?.displayName ?? a.wishlist.title;
+      const bn = b.profile?.displayName ?? b.wishlist.title;
+      return an.localeCompare(bn);
+    });
+}
+
+/** Resolve explicit id → cookie → primary fallback. */
+export async function resolveActiveWishlist(
+  wishlistId?: string | null,
+): Promise<WishlistRecord> {
+  if (wishlistId) {
+    const explicit = await getWishlistById(wishlistId);
+    if (explicit) return explicit;
+  }
+  const fromCookie = await getActiveWishlistIdFromCookie();
+  if (fromCookie) {
+    const cookieList = await getWishlistById(fromCookie);
+    if (cookieList) return cookieList;
+  }
+  return getPrimaryWishlist();
+}
+
+export async function createPersonWishlist(params: {
+  displayName: string;
+  welcomeMessage?: string;
+  profileImageUrl?: string | null;
+  ageNote?: string | null;
+  ageYears?: number | null;
+  genderPreference?: ProfileRecord["genderPreference"];
+  slug?: string;
+  title?: string;
+  subtitle?: string | null;
+}): Promise<WishlistWithProfile> {
+  const repos = getRepositories();
+  const stamp = nowIso();
+  const displayName = params.displayName.trim();
+  if (!displayName) throw new Error("Display name is required");
+
+  const existing = await repos.wishlists.list();
+  let slug = slugifyPersonName(params.slug?.trim() || displayName);
+  const used = new Set(existing.map((w) => w.slug));
+  if (used.has(slug)) {
+    let i = 2;
+    while (used.has(`${slug}-${i}`)) i += 1;
+    slug = `${slug}-${i}`;
+  }
+
+  const title = (params.title?.trim() || `${displayName}'s Wishlist`).slice(0, 120);
+  const profile: ProfileRecord = {
+    id: newId(),
+    displayName,
+    welcomeMessage:
+      params.welcomeMessage?.trim() ||
+      `Welcome to ${displayName}'s wishlist! Pick a gift and reserve it so others know it's claimed.`,
+    profileImageUrl: params.profileImageUrl ?? null,
+    ageNote: params.ageNote ?? null,
+    ageYears: params.ageYears ?? null,
+    genderPreference: params.genderPreference ?? "unspecified",
+    createdAt: stamp,
+    updatedAt: stamp,
+  };
+
+  const wishlist: WishlistRecord = {
+    id: newId(),
+    profileId: profile.id,
+    slug,
+    title,
+    subtitle: params.subtitle ?? null,
+    shareTitle: `${title} — WishScouts`,
+    currency: "USD",
+    locale: "en-US",
+    defaultSort: "displayOrder",
+    showDemoBadge: false,
+    enablePublicAi: false,
+    isPublic: true,
+    createdAt: stamp,
+    updatedAt: stamp,
+  };
+
+  await repos.profiles.upsert(profile);
+  await repos.wishlists.upsert(wishlist);
+  await publishWishlistSnapshot(wishlist.id);
+  return { wishlist, profile };
 }
 
 export type WishlistItemView = {
@@ -191,13 +316,24 @@ export type GiftReservationResult = {
 export async function reserveGift(params: {
   productId: string;
   name: string;
+  slug?: string;
+  wishlistId?: string;
 }): Promise<GiftReservationResult> {
   const name = params.name.trim();
   if (name.length < 1 || name.length > 80) {
     throw new Error("Please enter a name (1–80 characters).");
   }
 
-  const wishlist = await getPrimaryWishlist();
+  let wishlist: WishlistRecord | null = null;
+  if (params.wishlistId) {
+    wishlist = await getWishlistById(params.wishlistId);
+  } else if (params.slug) {
+    wishlist = await getWishlistBySlug(params.slug);
+  }
+  if (!wishlist) {
+    throw new Error("Wishlist not found.");
+  }
+
   const repos = getRepositories();
   const item = (await repos.wishlistItems.list()).find(
     (row) => row.wishlistId === wishlist.id && row.productId === params.productId,
@@ -228,13 +364,16 @@ export async function reserveGift(params: {
 export async function releaseGift(params: {
   productId?: string;
   itemId?: string;
+  wishlistId?: string;
 }): Promise<GiftReservationResult> {
-  const wishlist = await getPrimaryWishlist();
   const repos = getRepositories();
   const item = (await repos.wishlistItems.list()).find((row) => {
     if (params.itemId) return row.id === params.itemId;
     if (params.productId) {
-      return row.wishlistId === wishlist.id && row.productId === params.productId;
+      if (params.wishlistId) {
+        return row.wishlistId === params.wishlistId && row.productId === params.productId;
+      }
+      return row.productId === params.productId;
     }
     return false;
   });

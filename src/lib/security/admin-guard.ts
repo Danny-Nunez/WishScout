@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 
 /**
- * Admin APIs are local-development only. Static production builds exclude
- * these routes entirely; this guard is defense-in-depth for `next start`.
+ * Admin is available in local dev, or in production when ALLOW_ADMIN=true
+ * (required on Vercel). Optional static export builds stash these routes.
  */
 export function assertAdminAvailable(): NextResponse | null {
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_ADMIN !== "true") {
     return NextResponse.json(
       {
         error: "Admin APIs are unavailable in production.",
-        hint: "Run the app with `npm run dev` on localhost to manage the wishlist.",
+        hint: "Set ALLOW_ADMIN=true in the host environment (e.g. Vercel) and redeploy.",
       },
       { status: 403 },
     );

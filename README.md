@@ -5,7 +5,7 @@ Festive family wishlist app for discovering gifts, comparing retailer prices, an
 WishScouts has two faces:
 
 1. **Public wishlist** — a shareable Christmas page with an animated North Pole village, optional music, soft gift reservations, and live price cards
-2. **Local admin portal** — AI gift discovery, product catalog, price checks, and publishing (not included in the static production export)
+2. **Admin portal** — AI gift discovery, product catalog, price checks, and publishing (available locally and on Vercel when `ALLOW_ADMIN=true`)
 
 ---
 
@@ -19,7 +19,7 @@ WishScouts has two faces:
 - Auto-refresh of the published snapshot while the page is open
 - `noindex` metadata to reduce accidental search indexing
 
-### Admin portal (local / private)
+### Admin portal
 - **Discovery** — OpenAI web-search gift recommendations for a shopper profile
 - **Products** — catalog CRUD, URL import, shopping search, wishlist attach
 - **Wishlists** — manage Juliet’s list items, sizes, priorities, order
@@ -154,8 +154,9 @@ supabase/migrations/   # Postgres schema + gift reservation columns
 4. Public page loads that snapshot; soft reservations update via `/api/public/reserve`
 
 ### Admin vs production
-- `npm run build` runs `scripts/build-static.mjs`, which temporarily stashes admin UI, APIs, and middleware, then exports a **static** public site to `out/`
-- Local `npm run dev` keeps the full admin + API surface
+- `npm run build` produces a normal Next.js server build (admin + public + APIs) for Vercel/Node hosting
+- Optional `npm run build:static` still exports a public-only static site to `out/`
+- Production admin requires `ALLOW_ADMIN=true` plus admin credentials in the host env
 
 ---
 
@@ -171,7 +172,7 @@ supabase/migrations/   # Postgres schema + gift reservation columns
 | `/admin/settings` | Profile + display settings |
 | `/admin/login` | Session login |
 
-Protected by cookie sessions (`middleware.ts`). Production builds with `ALLOW_ADMIN` unset reject admin APIs.
+Protected by cookie sessions (`middleware.ts`). Production hosts with `ALLOW_ADMIN` unset hide `/admin` and reject admin APIs.
 
 ---
 
@@ -201,9 +202,9 @@ Until step 5, the app continues using JSON files. Schema intent and RLS notes li
 | `npm run dev` | Full local app (admin + public), LAN-reachable |
 | `npm run migrate` | Seed `data/collections` from legacy wishlist (safe to re-run) |
 | `npm run migrate:supabase` | One-time JSON → Supabase import |
-| `npm run build` | Static public export to `out/` (no admin/API) |
-| `npm run build:dev` | Standard Next production build (includes server routes) |
-| `npm start` | Run `next start` after `build:dev` |
+| `npm run build` | Next.js server production build (admin + public + APIs) |
+| `npm run build:static` | Optional static public export to `out/` (no admin/API) |
+| `npm start` | Run `next start` after `npm run build` |
 | `npm test` | Vitest unit tests |
 | `npm run test:watch` | Vitest watch mode |
 | `npm run typecheck` | `tsc --noEmit` |
@@ -223,21 +224,31 @@ Tests cover schemas, publish snapshots, budget controls, discovery helpers, Supa
 
 ---
 
-## Production (static public site)
+## Production (Vercel / Node server)
 
 ```bash
 npm run build
+npm start
 ```
 
-Deploy the `out/` folder to any static host (S3, Netlify, Cloudflare Pages, GitHub Pages, etc.).
+On Vercel, keep the Framework Preset as **Next.js** and use the default build (`npm run build`). Do **not** set the Output Directory to `out/`.
 
-Typical release loop:
-1. Use admin locally to discover gifts and update the list
-2. Confirm `public/data/wishlist.json` and product images look correct
-3. Commit published data + assets
-4. CI/CD runs `npm run build` and deploys `out/`
+Required Vercel env vars:
+- `ALLOW_ADMIN=true`
+- `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET`
+- `STORAGE_PROVIDER=supabase`
+- `SUPABASE_URL` / `SUPABASE_SECRET_KEY` / `SUPABASE_PUBLISHABLE_KEY`
+- `OPENAI_API_KEY` (for discovery / AI admin tools)
 
-> Admin APIs and OpenAI calls are **not** part of the static export. Keep discovery and catalog work on a private machine or a locked-down server with `ALLOW_ADMIN=true` only if you accept that risk.
+After changing env vars, trigger a **Redeploy**. Then open `/admin/login`.
+
+### Optional static public-only export
+
+```bash
+npm run build:static
+```
+
+Deploy the `out/` folder to a static host if you want a public site **without** admin.
 
 ---
 

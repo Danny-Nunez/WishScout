@@ -111,7 +111,7 @@ function DiscoveryCard({
             className="inline-flex items-center gap-1 rounded-full bg-cranberry px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" />
-            {item.status === "added" ? "Added" : "Add to Juliet’s wishlist"}
+            {item.status === "added" ? "Added" : "Add to wishlist"}
           </button>
         </div>
       </div>
@@ -185,8 +185,8 @@ export function DiscoveryPanel({ initialRuns }: { initialRuns: RecommendationRun
         json.run.cached
           ? "Loaded cached research — scroll for more (scroll loads fresh pages)."
           : buildQuery().retailerCategoryUrl
-            ? "Retailer products ready — review the preview and add any card to Juliet’s list."
-            : "Recommendations ready — scroll down for more, or add any card to Juliet’s list.",
+            ? "Retailer products ready — review the preview and add any card to the active list."
+            : "Recommendations ready — scroll down for more, or add any card to the active list.",
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Discovery failed");
@@ -269,7 +269,7 @@ export function DiscoveryPanel({ initialRuns }: { initialRuns: RecommendationRun
           item.id === recommendationId ? { ...item, status: "added" } : item,
         ),
       });
-      setNotice("Added to Juliet’s wishlist and published.");
+      setNotice("Added to the active wishlist and published.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Add failed");
     }
@@ -281,7 +281,7 @@ export function DiscoveryPanel({ initialRuns }: { initialRuns: RecommendationRun
         <h2 className="font-display text-3xl text-pine-deep">Gift discovery</h2>
         <p className="mt-1 text-muted">
           Paste a Target or Macy&apos;s toy category/search URL for grounded discovery, or leave
-          it blank to fall back to AI research. Click any card to add it to Juliet&apos;s list.
+          it blank to fall back to AI research. Click any card to add it to the active list.
         </p>
       </div>
 

@@ -18,6 +18,7 @@
 /.next/
 /.next-static/
 /.next-root-owned-bak/
+/data/wishlists-root-owned-bak/
 /out/
 .dev-stash/
 .turbo/

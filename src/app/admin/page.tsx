@@ -1,23 +1,29 @@
 import Link from "next/link";
 import { getBudgetSnapshot } from "@/lib/ai/budget";
 import { getRepositories } from "@/lib/repositories";
-import { getPrimaryWishlist, listWishlistViews } from "@/lib/services/wishlist";
+import {
+  listWishlistsWithProfiles,
+  listWishlistViews,
+  resolveActiveWishlist,
+} from "@/lib/services/wishlist";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
-  const wishlist = await getPrimaryWishlist();
+  const wishlist = await resolveActiveWishlist();
   const profile = await getRepositories().profiles.getById(wishlist.profileId);
   const items = await listWishlistViews(wishlist.id);
   const budget = await getBudgetSnapshot();
   const runs = await getRepositories().recommendations.list();
+  const lists = await listWishlistsWithProfiles();
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-3xl text-pine-deep">Dashboard</h2>
         <p className="mt-1 text-muted">
-          Local testing portal for {profile?.displayName ?? "Juliet"}&apos;s wishlist.
+          Editing {profile?.displayName ?? "this"}&apos;s list
+          {lists.length > 1 ? ` · ${lists.length} people total` : ""}.
         </p>
       </div>
 
@@ -59,11 +65,18 @@ export default async function AdminDashboardPage() {
             Manage wishlist
           </Link>
           <Link
+            href={`/w/${wishlist.slug}`}
+            target="_blank"
+            className="rounded-full border border-border px-4 py-2 text-sm font-semibold"
+          >
+            Preview this list
+          </Link>
+          <Link
             href="/"
             target="_blank"
             className="rounded-full border border-border px-4 py-2 text-sm font-semibold"
           >
-            Preview public page
+            All public lists
           </Link>
         </div>
       </div>

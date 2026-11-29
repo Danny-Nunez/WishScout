@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ProfileRecord, WishlistRecord } from "@/lib/schemas/collections";
+import { ActiveWishlistSwitcher } from "@/components/admin/shell/ActiveWishlistSwitcher";
+import { slugifyPersonName } from "@/lib/url/slugify";
 
 type SettingsPayload = {
   budget: {
@@ -16,18 +18,19 @@ type SettingsPayload = {
   recommendationRunsCached: number;
   wishlist: WishlistRecord;
   profile: ProfileRecord | null;
+  lists?: unknown[];
 };
 
 export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
   const [profile, setProfile] = useState(
     initial.profile ?? {
       id: "",
-      displayName: "Juliet",
+      displayName: "",
       welcomeMessage: "",
       profileImageUrl: null,
       ageNote: null,
       ageYears: null,
-      genderPreference: "girl" as const,
+      genderPreference: "unspecified" as const,
       createdAt: "",
       updatedAt: "",
     },
@@ -36,6 +39,11 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setWishlist(initial.wishlist);
+    if (initial.profile) setProfile(initial.profile);
+  }, [initial.wishlist, initial.profile]);
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -43,6 +51,7 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        wishlistId: wishlist.id,
         profile: {
           displayName: profile.displayName,
           welcomeMessage: profile.welcomeMessage,
@@ -56,6 +65,7 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
           subtitle: wishlist.subtitle,
           shareTitle: wishlist.shareTitle,
           showDemoBadge: wishlist.showDemoBadge,
+          slug: wishlist.slug,
         },
       }),
     });
@@ -71,8 +81,12 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-3xl text-pine-deep">Settings</h2>
-        <p className="mt-1 text-muted">Local AI and wishlist configuration.</p>
+        <p className="mt-1 text-muted">
+          Local AI budget and the active person&apos;s profile / list.
+        </p>
       </div>
+
+      <ActiveWishlistSwitcher />
 
       <section className="grid gap-4 rounded-2xl border border-border bg-white p-5 sm:grid-cols-3">
         <div>
@@ -97,7 +111,7 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
       </section>
 
       <form onSubmit={(e) => void save(e)} className="space-y-4 rounded-2xl border border-border bg-white p-5">
-        <h3 className="font-display text-xl">Profile & wishlist</h3>
+        <h3 className="font-display text-xl">Profile &amp; wishlist</h3>
         <label className="block text-sm font-semibold">
           Display name
           <input
@@ -131,6 +145,19 @@ export function SettingsPanel({ initial }: { initial: SettingsPayload }) {
             value={wishlist.title}
             onChange={(e) => setWishlist({ ...wishlist, title: e.target.value })}
           />
+        </label>
+        <label className="block text-sm font-semibold">
+          Public URL slug
+          <input
+            className="mt-1 w-full rounded-xl border border-border px-3 py-2"
+            value={wishlist.slug}
+            onChange={(e) =>
+              setWishlist({ ...wishlist, slug: slugifyPersonName(e.target.value) })
+            }
+          />
+          <span className="mt-1 block text-xs font-normal text-muted">
+            Guests open this at /w/{wishlist.slug || "…"}
+          </span>
         </label>
         <label className="flex items-center gap-2 text-sm font-semibold">
           <input

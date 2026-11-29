@@ -1,0 +1,17 @@
+{
+  "lists": [
+    {
+      "slug": "adrien",
+      "name": "Adrien",
+      "title": "Adrien's Wishlist",
+      "profileImageUrl": null
+    },
+    {
+      "slug": "juliet-christmas",
+      "name": "Juliet",
+      "title": "Juliet's Christmas Wishlist",
+      "profileImageUrl": "/avatar-juliet.webp"
+    }
+  ],
+  "updatedAt": "2026-11-29T16:06:07.712Z"
+}

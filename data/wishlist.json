@@ -168,6 +168,46 @@
       "updatedAt": "2026-11-29T13:00:44.778Z"
     },
     {
+      "id": "25115fdc-ec23-43dd-9018-ba185bcf573c",
+      "name": "UGG Classic Tall II",
+      "description": "Sheepskin boot with 11.75\" shaft, durable sole, cushioning, traction",
+      "imageUrl": "/images/products/25115fdc-ec23-43dd-9018-ba185bcf573c-4d8b8a39.webp",
+      "category": "Clothing",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": "1K",
+      "preferredVariation": null,
+      "brand": "UGG",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 150,
+      "displayOrder": 4,
+      "sourceUrl": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/1185920K.html",
+      "offers": [
+        {
+          "id": "bb44a4f8-cbc1-485e-98f9-748c09971072",
+          "retailer": "Ugg",
+          "price": 150,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/1185920K.html",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "unverified",
+          "notes": "Added from product catalog URL",
+          "retrievedAt": "2026-11-29T16:05:53.634Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": null,
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T16:05:53.634Z",
+      "updatedAt": "2026-11-29T16:05:53.987Z"
+    },
+    {
       "id": "59c76480-ee1b-4895-96ff-73ba07ba9cab",
       "name": "new york crew sweatshirt",
       "description": "Size 7/8 - Comfy sweatshirt in our soft cotton-blend fabric. Features a drop-shoulder fit, New York-inspired graphic logo, faux pearl detail and thumbholes at the cuffs. Imported.",
@@ -202,11 +242,11 @@
       ],
       "lastCheckedAt": "2026-11-29T13:01:07.926Z",
       "isDemo": false,
-      "reservedByName": "adrien",
-      "reservedAt": "2026-11-29T14:58:39.532Z",
+      "reservedByName": null,
+      "reservedAt": null,
       "createdAt": "2026-11-29T00:23:41.173Z",
       "updatedAt": "2026-11-29T13:01:07.926Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T14:58:41.251Z"
+  "lastUpdatedAt": "2026-11-29T16:06:07.309Z"
 }

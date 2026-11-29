@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
-    "build": "node scripts/build-static.mjs",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "build:dev": "next build",
+    "build:static": "node scripts/build-static.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",

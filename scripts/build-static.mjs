@@ -61,12 +61,50 @@ function runBuild() {
   });
 }
 
+function runPublishSnapshots() {
+  return new Promise((resolve) => {
+    const child = spawn(
+      "npx",
+      [
+        "tsx",
+        "-e",
+        "import { publishAllPublicWishlists } from './src/lib/services/publish.ts'; publishAllPublicWishlists().then((d)=>console.log('Published', d.length, 'list(s)')).catch((e)=>{console.error(e); process.exit(1);})",
+      ],
+      {
+        cwd: root,
+        stdio: "inherit",
+        env: process.env,
+        shell: process.platform === "win32",
+      },
+    );
+    child.on("exit", (code) => {
+      if (code !== 0) {
+        console.warn("Snapshot publish failed; using existing data/lists files if present.");
+      }
+      resolve();
+    });
+  });
+}
+
 async function ensurePublicWishlist() {
-  const source = path.join(root, "data", "wishlist.json");
+  await runPublishSnapshots();
+
   const destDir = path.join(root, "public", "data");
-  const dest = path.join(destDir, "wishlist.json");
   await mkdir(destDir, { recursive: true });
-  await cp(source, dest);
+
+  const legacySource = path.join(root, "data", "wishlist.json");
+  if (await exists(legacySource)) {
+    await cp(legacySource, path.join(destDir, "wishlist.json"));
+  }
+
+  for (const folder of ["lists", "wishlists"]) {
+    const source = path.join(root, "data", folder);
+    const dest = path.join(destDir, folder);
+    if (await exists(source)) {
+      await mkdir(dest, { recursive: true });
+      await cp(source, dest, { recursive: true });
+    }
+  }
 }
 
 /** Remove `.next`, or rename it aside if a prior `sudo next` left root-owned files. */

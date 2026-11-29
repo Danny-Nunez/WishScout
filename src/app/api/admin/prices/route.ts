@@ -3,9 +3,9 @@ import { z } from "zod";
 import { isSessionResponse, requireAdminSession } from "@/lib/auth/request";
 import { getRepositories } from "@/lib/repositories";
 import { BudgetExceededError } from "@/lib/ai/client";
-import { publishPrimaryWishlist } from "@/lib/services/publish";
+import { publishAllPublicWishlists } from "@/lib/services/publish";
 import { pingProductLivePrice } from "@/lib/services/ping-product-price";
-import { getPrimaryWishlist } from "@/lib/services/wishlist";
+import { resolveActiveWishlist } from "@/lib/services/wishlist";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,8 +33,9 @@ export async function POST(request: Request) {
     const body = z
       .object({
         productIds: z.array(z.string().uuid()).max(20).optional(),
-        /** Ping every product currently on Juliet's wishlist */
+        /** Ping every product currently on the active wishlist */
         wishlistOnly: z.boolean().optional().default(false),
+        wishlistId: z.string().uuid().optional(),
         allowAiFallback: z.boolean().optional().default(true),
       })
       .parse(await request.json());
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
     let productIds = body.productIds ?? [];
 
     if (body.wishlistOnly || productIds.length === 0) {
-      const wishlist = await getPrimaryWishlist();
+      const wishlist = await resolveActiveWishlist(body.wishlistId);
       const items = (await repos.wishlistItems.list()).filter(
         (item) => item.wishlistId === wishlist.id,
       );
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
     }
 
     try {
-      await publishPrimaryWishlist();
+      await publishAllPublicWishlists();
     } catch (publishError) {
       console.error("[prices.refresh] publish failed", publishError);
     }

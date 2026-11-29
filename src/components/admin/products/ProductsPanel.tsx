@@ -182,7 +182,7 @@ export function ProductsPanel({
     setUrlInput(hit.sourceUrl ?? "");
     setWarnings([]);
     setNotice(
-      `Loaded “${hit.name}” from web search — review the details, then add it to Juliet’s wishlist.`,
+      `Loaded “${hit.name}” from web search — review the details, then add it to the active wishlist.`,
     );
     setMode("add");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -238,7 +238,7 @@ export function ProductsPanel({
       setNotice(
         isEditing
           ? "Fields updated from the URL — review them, then save changes."
-          : "Fields filled from the URL — review them, then click Add to Juliet’s wishlist.",
+          : "Fields filled from the URL — review them, then click Add to wishlist.",
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not read that URL");
@@ -392,7 +392,7 @@ export function ProductsPanel({
       }
       const addedName = json.product?.name ?? "product";
       const message = json.addedToWishlist
-        ? `Added “${addedName}” to the catalog and Juliet’s wishlist.`
+        ? `Added “${addedName}” to the catalog and active wishlist.`
         : `Added “${addedName}” to the catalog.`;
       closeComposer();
       setNotice(message);
@@ -469,7 +469,7 @@ export function ProductsPanel({
             <div>
               <h3 className="font-display text-xl text-pine-deep">Shopping search</h3>
               <p className="text-sm text-muted">
-                Results match your query first. Juliet profile (ages{" "}
+                Results match your query first. Active profile (ages{" "}
                 {JULIET_SHOPPING_PROFILE.ageMin}–{JULIET_SHOPPING_PROFILE.ageMax}
                 {", "}
                 {JULIET_SHOPPING_PROFILE.genderPreference}) is used as secondary context — clothing
@@ -791,7 +791,7 @@ export function ProductsPanel({
                   ? "Saving…"
                   : isEditing
                     ? "Save changes"
-                    : "Add to Juliet’s wishlist"}
+                    : "Add to wishlist"}
               </button>
               <button
                 type="button"
