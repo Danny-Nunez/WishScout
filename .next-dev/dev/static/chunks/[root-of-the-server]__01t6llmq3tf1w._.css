@@ -1435,6 +1435,10 @@
     width: 100%;
   }
 
+  .w-max {
+    width: max-content;
+  }
+
   .max-w-4xl {
     max-width: var(--container-4xl);
   }
@@ -1473,6 +1477,10 @@
 
   .max-w-\[120px\] {
     max-width: 120px;
+  }
+
+  .max-w-\[calc\(100vw-1\.5rem\)\] {
+    max-width: calc(100vw - 1.5rem);
   }
 
   .max-w-\[min\(100\%\,20rem\)\] {
@@ -2657,6 +2665,11 @@
   .leading-\[1\.05\] {
     --tw-leading: 1.05;
     line-height: 1.05;
+  }
+
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
   }
 
   .leading-relaxed {

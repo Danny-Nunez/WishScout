@@ -163,11 +163,11 @@ export function WishlistPicker({ lists }: { lists: WishlistIndexEntry[] }) {
                 Santa&apos;s Nice List
               </h1>
               <p
-                className="absolute bottom-0 left-1/2 z-20 inline-flex max-w-[min(100%,20rem)] -translate-x-1/2 translate-y-1/2 items-center gap-1.5 rounded-full border-2 border-[#d4b06a] bg-[#2f5d50] px-3 py-1.5 text-center text-[11px] font-semibold leading-snug text-white shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-base"
+                className="absolute bottom-0 left-1/2 z-20 inline-flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#d4b06a] bg-[#2f5d50] px-3 py-1.5 text-[11px] font-semibold leading-none text-white shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-base"
                 style={{ animationDelay: "140ms" }}
               >
-                <Check className="h-4 w-4 shrink-0 text-[#b8f0d0]" strokeWidth={3} aria-hidden />
-                {allNice}
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#b8f0d0] sm:h-4 sm:w-4" strokeWidth={3} aria-hidden />
+                <span>{allNice}</span>
               </p>
             </div>
           </div>

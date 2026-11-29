@@ -568,13 +568,13 @@ function WishlistPicker({ lists }) {
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "absolute bottom-0 left-1/2 z-20 inline-flex max-w-[min(100%,20rem)] -translate-x-1/2 translate-y-1/2 items-center gap-1.5 rounded-full border-2 border-[#d4b06a] bg-[#2f5d50] px-3 py-1.5 text-center text-[11px] font-semibold leading-snug text-white shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-base",
+                                                className: "absolute bottom-0 left-1/2 z-20 inline-flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#d4b06a] bg-[#2f5d50] px-3 py-1.5 text-[11px] font-semibold leading-none text-white shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-base",
                                                 style: {
                                                     animationDelay: "140ms"
                                                 },
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
-                                                        className: "h-4 w-4 shrink-0 text-[#b8f0d0]",
+                                                        className: "h-3.5 w-3.5 shrink-0 text-[#b8f0d0] sm:h-4 sm:w-4",
                                                         strokeWidth: 3,
                                                         "aria-hidden": true
                                                     }, void 0, false, {
@@ -582,7 +582,13 @@ function WishlistPicker({ lists }) {
                                                         lineNumber: 169,
                                                         columnNumber: 17
                                                     }, this),
-                                                    allNice
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        children: allNice
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/public/WishlistPicker.tsx",
+                                                        lineNumber: 170,
+                                                        columnNumber: 17
+                                                    }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/public/WishlistPicker.tsx",
