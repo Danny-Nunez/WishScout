@@ -33,11 +33,11 @@ function progressFor(list) {
 }
 function HollyAccent(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(8);
-    if ($[0] !== "ed5e723be58e1d5b427c44617c2cb91d955cd090403b8657177c8ac628437bd7") {
+    if ($[0] !== "babc8ac16e1bc093eb60f089c9533f1837136ebaf77027eb269c7d33708a1fc1") {
         for(let $i = 0; $i < 8; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "ed5e723be58e1d5b427c44617c2cb91d955cd090403b8657177c8ac628437bd7";
+        $[0] = "babc8ac16e1bc093eb60f089c9533f1837136ebaf77027eb269c7d33708a1fc1";
     }
     const { side } = t0;
     const flip = side === "right" ? "scale-x-[-1]" : "";
@@ -134,12 +134,12 @@ function HollyAccent(t0) {
 }
 _c = HollyAccent;
 function NiceListPortrait(t0) {
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(62);
-    if ($[0] !== "ed5e723be58e1d5b427c44617c2cb91d955cd090403b8657177c8ac628437bd7") {
-        for(let $i = 0; $i < 62; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(56);
+    if ($[0] !== "babc8ac16e1bc093eb60f089c9533f1837136ebaf77027eb269c7d33708a1fc1") {
+        for(let $i = 0; $i < 56; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "ed5e723be58e1d5b427c44617c2cb91d955cd090403b8657177c8ac628437bd7";
+        $[0] = "babc8ac16e1bc093eb60f089c9533f1837136ebaf77027eb269c7d33708a1fc1";
     }
     const { list, index, busy, active, onOpen } = t0;
     let t1;
@@ -152,30 +152,30 @@ function NiceListPortrait(t0) {
     }
     const { giftCount, reservedCount, pct } = t1;
     const progressLabel = giftCount === 0 ? "No gifts yet" : reservedCount === giftCount ? "All gifts reserved" : `${reservedCount} of ${giftCount} reserved`;
-    const t2 = `${index * 0.35}s`;
-    let t3;
-    if ($[3] !== t2) {
-        t3 = {
-            animationDelay: t2
-        };
-        $[3] = t2;
-        $[4] = t3;
-    } else {
-        t3 = $[4];
-    }
-    let t4;
-    if ($[5] !== list.name || $[6] !== list.slug || $[7] !== onOpen) {
-        t4 = ({
+    let t2;
+    if ($[3] !== list.name || $[4] !== list.slug || $[5] !== onOpen) {
+        t2 = ({
             "NiceListPortrait[<button>.onClick]": ()=>onOpen(list.slug, list.name)
         })["NiceListPortrait[<button>.onClick]"];
-        $[5] = list.name;
-        $[6] = list.slug;
-        $[7] = onOpen;
-        $[8] = t4;
+        $[3] = list.name;
+        $[4] = list.slug;
+        $[5] = onOpen;
+        $[6] = t2;
     } else {
-        t4 = $[8];
+        t2 = $[6];
     }
-    const t5 = `Open ${list.name}'s wishlist`;
+    const t3 = `View ${list.name}'s list`;
+    const t4 = `${index * 0.35}s`;
+    let t5;
+    if ($[7] !== t4) {
+        t5 = {
+            animationDelay: t4
+        };
+        $[7] = t4;
+        $[8] = t5;
+    } else {
+        t5 = $[8];
+    }
     let t6;
     if ($[9] !== index || $[10] !== list.name || $[11] !== list.profileImageUrl) {
         t6 = list.profileImageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
@@ -301,268 +301,251 @@ function NiceListPortrait(t0) {
         t11 = $[21];
     }
     let t12;
-    if ($[22] !== busy || $[23] !== t11 || $[24] !== t4 || $[25] !== t5) {
-        t12 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-            type: "button",
-            onClick: t4,
-            disabled: busy,
-            className: "relative block w-full cursor-pointer outline-none disabled:cursor-wait",
-            "aria-label": t5,
-            children: t11
-        }, void 0, false, {
-            fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 169,
-            columnNumber: 11
-        }, this);
-        $[22] = busy;
-        $[23] = t11;
-        $[24] = t4;
-        $[25] = t5;
-        $[26] = t12;
-    } else {
-        t12 = $[26];
-    }
     let t13;
-    let t14;
-    if ($[27] === Symbol.for("react.memo_cache_sentinel")) {
-        t13 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HollyAccent, {
+    if ($[22] === Symbol.for("react.memo_cache_sentinel")) {
+        t12 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HollyAccent, {
             side: "left"
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 181,
+            lineNumber: 170,
             columnNumber: 11
         }, this);
-        t14 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HollyAccent, {
+        t13 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HollyAccent, {
             side: "right"
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 182,
+            lineNumber: 171,
             columnNumber: 11
         }, this);
-        $[27] = t13;
-        $[28] = t14;
+        $[22] = t12;
+        $[23] = t13;
     } else {
-        t13 = $[27];
-        t14 = $[28];
+        t12 = $[22];
+        t13 = $[23];
     }
-    let t15;
-    if ($[29] !== list.name) {
-        t15 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+    let t14;
+    if ($[24] !== list.name) {
+        t14 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
             className: "font-display text-lg leading-tight text-pine-deep sm:text-2xl",
             children: list.name
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 191,
+            lineNumber: 180,
             columnNumber: 11
         }, this);
-        $[29] = list.name;
-        $[30] = t15;
+        $[24] = list.name;
+        $[25] = t14;
     } else {
-        t15 = $[30];
+        t14 = $[25];
     }
-    let t16;
-    if ($[31] === Symbol.for("react.memo_cache_sentinel")) {
-        t16 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+    let t15;
+    if ($[26] === Symbol.for("react.memo_cache_sentinel")) {
+        t15 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
             className: "mt-0.5 text-[10px] font-semibold text-ink/75 sm:text-xs",
             children: "On the Nice List"
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 199,
+            lineNumber: 188,
             columnNumber: 11
         }, this);
-        $[31] = t16;
+        $[26] = t15;
     } else {
-        t16 = $[31];
+        t15 = $[26];
     }
-    const t17 = `${list.name}: ${progressLabel}`;
-    const t18 = `${pct}%`;
-    let t19;
-    if ($[32] !== t18) {
-        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    const t16 = `${list.name}: ${progressLabel}`;
+    const t17 = `${pct}%`;
+    let t18;
+    if ($[27] !== t17) {
+        t18 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "h-full rounded-full bg-gradient-to-r from-[#2f5d50] to-[#1f6f54] transition-[width] duration-500",
             style: {
-                width: t18
+                width: t17
             }
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 208,
+            lineNumber: 197,
             columnNumber: 11
         }, this);
-        $[32] = t18;
-        $[33] = t19;
+        $[27] = t17;
+        $[28] = t18;
     } else {
-        t19 = $[33];
+        t18 = $[28];
     }
-    let t20;
-    if ($[34] !== pct || $[35] !== t17 || $[36] !== t19) {
-        t20 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t19;
+    if ($[29] !== pct || $[30] !== t16 || $[31] !== t18) {
+        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "h-2 overflow-hidden rounded-full bg-[#d9c9a4] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] sm:h-2.5",
             role: "progressbar",
             "aria-valuenow": pct,
             "aria-valuemin": 0,
             "aria-valuemax": 100,
-            "aria-label": t17,
-            children: t19
+            "aria-label": t16,
+            children: t18
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 218,
+            lineNumber: 207,
             columnNumber: 11
         }, this);
-        $[34] = pct;
-        $[35] = t17;
-        $[36] = t19;
-        $[37] = t20;
+        $[29] = pct;
+        $[30] = t16;
+        $[31] = t18;
+        $[32] = t19;
     } else {
-        t20 = $[37];
+        t19 = $[32];
     }
-    let t21;
-    if ($[38] !== progressLabel) {
-        t21 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+    let t20;
+    if ($[33] !== progressLabel) {
+        t20 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
             className: "mt-1 text-[10px] font-semibold leading-snug text-pine-deep/80 sm:mt-1.5 sm:text-xs",
             children: progressLabel
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 228,
+            lineNumber: 217,
             columnNumber: 11
         }, this);
-        $[38] = progressLabel;
-        $[39] = t21;
+        $[33] = progressLabel;
+        $[34] = t20;
     } else {
-        t21 = $[39];
+        t20 = $[34];
     }
-    let t22;
-    if ($[40] !== list.name || $[41] !== list.slug || $[42] !== onOpen) {
-        t22 = ({
-            "NiceListPortrait[<button>.onClick]": ()=>onOpen(list.slug, list.name)
-        })["NiceListPortrait[<button>.onClick]"];
-        $[40] = list.name;
-        $[41] = list.slug;
-        $[42] = onOpen;
-        $[43] = t22;
-    } else {
-        t22 = $[43];
-    }
-    let t23;
-    if ($[44] !== active) {
-        t23 = active ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+    let t21;
+    if ($[35] !== active) {
+        t21 = active ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
                     className: "h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4",
                     "aria-hidden": true
                 }, void 0, false, {
                     fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                    lineNumber: 248,
+                    lineNumber: 225,
                     columnNumber: 22
                 }, this),
                 "Opening…"
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 248,
+            lineNumber: 225,
             columnNumber: 20
         }, this) : "View list";
-        $[44] = active;
-        $[45] = t23;
+        $[35] = active;
+        $[36] = t21;
     } else {
-        t23 = $[45];
+        t21 = $[36];
     }
-    let t24;
-    if ($[46] !== active || $[47] !== busy || $[48] !== t22 || $[49] !== t23) {
-        t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-            type: "button",
-            onClick: t22,
-            disabled: busy,
-            "aria-busy": active,
-            className: "nice-list-cta mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-[11px] font-semibold tracking-wide text-white disabled:cursor-wait sm:mt-3 sm:px-3 sm:py-2 sm:text-sm",
-            children: t23
+    let t22;
+    if ($[37] !== t21) {
+        t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: "nice-list-cta mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-[11px] font-semibold tracking-wide text-white sm:mt-3 sm:px-3 sm:py-2 sm:text-sm",
+            children: t21
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 256,
+            lineNumber: 233,
             columnNumber: 11
         }, this);
-        $[46] = active;
-        $[47] = busy;
-        $[48] = t22;
-        $[49] = t23;
-        $[50] = t24;
+        $[37] = t21;
+        $[38] = t22;
     } else {
-        t24 = $[50];
+        t22 = $[38];
     }
-    let t25;
-    if ($[51] !== t20 || $[52] !== t21 || $[53] !== t24) {
-        t25 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t23;
+    if ($[39] !== t19 || $[40] !== t20 || $[41] !== t22) {
+        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mt-2 px-0.5 sm:mt-3",
             children: [
+                t19,
                 t20,
-                t21,
+                t22
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/public/NiceListPortraits.tsx",
+            lineNumber: 241,
+            columnNumber: 11
+        }, this);
+        $[39] = t19;
+        $[40] = t20;
+        $[41] = t22;
+        $[42] = t23;
+    } else {
+        t23 = $[42];
+    }
+    let t24;
+    if ($[43] !== t14 || $[44] !== t23) {
+        t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:w-[108%] sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5",
+            children: [
+                t12,
+                t13,
+                t14,
+                t15,
+                t23
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/public/NiceListPortraits.tsx",
+            lineNumber: 251,
+            columnNumber: 11
+        }, this);
+        $[43] = t14;
+        $[44] = t23;
+        $[45] = t24;
+    } else {
+        t24 = $[45];
+    }
+    let t25;
+    if ($[46] !== t11 || $[47] !== t24) {
+        t25 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "relative w-full",
+            children: [
+                t11,
                 t24
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 267,
+            lineNumber: 260,
             columnNumber: 11
         }, this);
-        $[51] = t20;
-        $[52] = t21;
-        $[53] = t24;
-        $[54] = t25;
+        $[46] = t11;
+        $[47] = t24;
+        $[48] = t25;
     } else {
-        t25 = $[54];
+        t25 = $[48];
     }
     let t26;
-    if ($[55] !== t15 || $[56] !== t25) {
-        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:w-[108%] sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5",
-            children: [
-                t13,
-                t14,
-                t15,
-                t16,
-                t25
-            ]
-        }, void 0, true, {
+    if ($[49] !== active || $[50] !== busy || $[51] !== t2 || $[52] !== t25 || $[53] !== t3 || $[54] !== t5) {
+        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+            type: "button",
+            onClick: t2,
+            disabled: busy,
+            "aria-busy": active,
+            "aria-label": t3,
+            className: "nice-list-float group relative mx-auto flex w-full max-w-[10rem] cursor-pointer flex-col items-center text-left outline-none transition enabled:active:scale-[0.98] disabled:cursor-wait sm:max-w-[13.75rem]",
+            style: t5,
+            children: t25
+        }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 277,
+            lineNumber: 269,
             columnNumber: 11
         }, this);
-        $[55] = t15;
-        $[56] = t25;
-        $[57] = t26;
+        $[49] = active;
+        $[50] = busy;
+        $[51] = t2;
+        $[52] = t25;
+        $[53] = t3;
+        $[54] = t5;
+        $[55] = t26;
     } else {
-        t26 = $[57];
+        t26 = $[55];
     }
-    let t27;
-    if ($[58] !== t12 || $[59] !== t26 || $[60] !== t3) {
-        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "nice-list-float group relative mx-auto flex w-full max-w-[10rem] flex-col items-center sm:max-w-[13.75rem]",
-            style: t3,
-            children: [
-                t12,
-                t26
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 286,
-            columnNumber: 11
-        }, this);
-        $[58] = t12;
-        $[59] = t26;
-        $[60] = t3;
-        $[61] = t27;
-    } else {
-        t27 = $[61];
-    }
-    return t27;
+    return t26;
 }
 _c1 = NiceListPortrait;
 function NiceListPortraits(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(25);
-    if ($[0] !== "ed5e723be58e1d5b427c44617c2cb91d955cd090403b8657177c8ac628437bd7") {
+    if ($[0] !== "babc8ac16e1bc093eb60f089c9533f1837136ebaf77027eb269c7d33708a1fc1") {
         for(let $i = 0; $i < 25; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "ed5e723be58e1d5b427c44617c2cb91d955cd090403b8657177c8ac628437bd7";
+        $[0] = "babc8ac16e1bc093eb60f089c9533f1837136ebaf77027eb269c7d33708a1fc1";
     }
     const { lists } = t0;
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
@@ -643,12 +626,12 @@ function NiceListPortraits(t0) {
                             onOpen: openList
                         }, void 0, false, {
                             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                            lineNumber: 373,
+                            lineNumber: 359,
                             columnNumber: 124
                         }, this)
                     }, list.slug, false, {
                         fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                        lineNumber: 373,
+                        lineNumber: 359,
                         columnNumber: 60
                     }, this)
             })["NiceListPortraits[lists.map()]"];
@@ -677,7 +660,7 @@ function NiceListPortraits(t0) {
             children: t5
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 393,
+            lineNumber: 379,
             columnNumber: 10
         }, this);
         $[18] = t5;
@@ -700,7 +683,7 @@ function NiceListPortraits(t0) {
                         "aria-hidden": true
                     }, void 0, false, {
                         fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                        lineNumber: 401,
+                        lineNumber: 387,
                         columnNumber: 356
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -712,7 +695,7 @@ function NiceListPortraits(t0) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                        lineNumber: 401,
+                        lineNumber: 387,
                         columnNumber: 434
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -720,18 +703,18 @@ function NiceListPortraits(t0) {
                         children: "Hang tight — loading gifts and prices."
                     }, void 0, false, {
                         fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                        lineNumber: 401,
+                        lineNumber: 387,
                         columnNumber: 515
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-                lineNumber: 401,
+                lineNumber: 387,
                 columnNumber: 182
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 401,
+            lineNumber: 387,
             columnNumber: 20
         }, this) : null;
         $[20] = opening;
@@ -748,7 +731,7 @@ function NiceListPortraits(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/public/NiceListPortraits.tsx",
-            lineNumber: 409,
+            lineNumber: 395,
             columnNumber: 10
         }, this);
         $[22] = t6;

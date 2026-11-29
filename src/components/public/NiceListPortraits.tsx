@@ -55,17 +55,16 @@ function NiceListPortrait({
         : `${reservedCount} of ${giftCount} reserved`;
 
   return (
-    <div
-      className="nice-list-float group relative mx-auto flex w-full max-w-[10rem] flex-col items-center sm:max-w-[13.75rem]"
+    <button
+      type="button"
+      onClick={() => onOpen(list.slug, list.name)}
+      disabled={busy}
+      aria-busy={active}
+      aria-label={`View ${list.name}'s list`}
+      className="nice-list-float group relative mx-auto flex w-full max-w-[10rem] cursor-pointer flex-col items-center text-left outline-none transition enabled:active:scale-[0.98] disabled:cursor-wait sm:max-w-[13.75rem]"
       style={{ animationDelay: `${index * 0.35}s` }}
     >
-      <button
-        type="button"
-        onClick={() => onOpen(list.slug, list.name)}
-        disabled={busy}
-        className="relative block w-full cursor-pointer outline-none disabled:cursor-wait"
-        aria-label={`Open ${list.name}'s wishlist`}
-      >
+      <div className="relative w-full">
         <div className="nice-list-frame relative aspect-[4/5] w-full rounded-[999px_999px_42%_42%] p-[4px] sm:p-[6px]">
           <div className="relative h-full w-full overflow-hidden rounded-[999px_999px_40%_40%] bg-[#1a1420]">
             {list.profileImageUrl ? (
@@ -96,49 +95,43 @@ function NiceListPortrait({
             <Check className="h-3.5 w-3.5 text-white sm:h-5 sm:w-5" strokeWidth={3} aria-hidden />
           </span>
         </div>
-      </button>
 
-      <div className="nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:w-[108%] sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5">
-        <HollyAccent side="left" />
-        <HollyAccent side="right" />
-        <p className="font-display text-lg leading-tight text-pine-deep sm:text-2xl">{list.name}</p>
-        <p className="mt-0.5 text-[10px] font-semibold text-ink/75 sm:text-xs">On the Nice List</p>
-        <div className="mt-2 px-0.5 sm:mt-3">
-          <div
-            className="h-2 overflow-hidden rounded-full bg-[#d9c9a4] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] sm:h-2.5"
-            role="progressbar"
-            aria-valuenow={pct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${list.name}: ${progressLabel}`}
-          >
+        <div className="nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:w-[108%] sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5">
+          <HollyAccent side="left" />
+          <HollyAccent side="right" />
+          <p className="font-display text-lg leading-tight text-pine-deep sm:text-2xl">{list.name}</p>
+          <p className="mt-0.5 text-[10px] font-semibold text-ink/75 sm:text-xs">On the Nice List</p>
+          <div className="mt-2 px-0.5 sm:mt-3">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#2f5d50] to-[#1f6f54] transition-[width] duration-500"
-              style={{ width: `${pct}%` }}
-            />
+              className="h-2 overflow-hidden rounded-full bg-[#d9c9a4] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] sm:h-2.5"
+              role="progressbar"
+              aria-valuenow={pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${list.name}: ${progressLabel}`}
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#2f5d50] to-[#1f6f54] transition-[width] duration-500"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            <p className="mt-1 text-[10px] font-semibold leading-snug text-pine-deep/80 sm:mt-1.5 sm:text-xs">
+              {progressLabel}
+            </p>
+            <span className="nice-list-cta mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-[11px] font-semibold tracking-wide text-white sm:mt-3 sm:px-3 sm:py-2 sm:text-sm">
+              {active ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" aria-hidden />
+                  Opening…
+                </>
+              ) : (
+                "View list"
+              )}
+            </span>
           </div>
-          <p className="mt-1 text-[10px] font-semibold leading-snug text-pine-deep/80 sm:mt-1.5 sm:text-xs">
-            {progressLabel}
-          </p>
-          <button
-            type="button"
-            onClick={() => onOpen(list.slug, list.name)}
-            disabled={busy}
-            aria-busy={active}
-            className="nice-list-cta mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-[11px] font-semibold tracking-wide text-white disabled:cursor-wait sm:mt-3 sm:px-3 sm:py-2 sm:text-sm"
-          >
-            {active ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" aria-hidden />
-                Opening…
-              </>
-            ) : (
-              "View list"
-            )}
-          </button>
         </div>
       </div>
-    </div>
+    </button>
   );
 }
 

@@ -2999,6 +2999,10 @@
     }
   }
 
+  .enabled\:active\:scale-\[0\.98\]:enabled:active {
+    scale: .98;
+  }
+
   .disabled\:cursor-wait:disabled {
     cursor: wait;
   }
