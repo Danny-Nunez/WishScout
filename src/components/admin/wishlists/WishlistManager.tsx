@@ -68,6 +68,8 @@ export function WishlistManager({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [releasingId, setReleasingId] = useState<string | null>(null);
+  const [movingId, setMovingId] = useState<string | null>(null);
+  const [movingDir, setMovingDir] = useState<-1 | 1 | null>(null);
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "danger" } | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -127,9 +129,16 @@ export function WishlistManager({
 
   async function move(index: number, dir: -1 | 1) {
     const target = index + dir;
-    if (target < 0 || target >= items.length) return;
+    if (target < 0 || target >= items.length || movingId) return;
+    const itemId = items[index]?.item.id;
+    if (!itemId) return;
+    const previous = items;
     const ordered = [...items];
     [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
+    setItems(ordered);
+    setMovingId(itemId);
+    setMovingDir(dir);
+    setNotice(null);
     try {
       await api({
         action: "reorder",
@@ -137,7 +146,11 @@ export function WishlistManager({
       });
       setNotice("Order saved and published");
     } catch (err) {
+      setItems(previous);
       setError(err instanceof Error ? err.message : "Reorder failed");
+    } finally {
+      setMovingId(null);
+      setMovingDir(null);
     }
   }
 
@@ -361,17 +374,31 @@ export function WishlistManager({
                 </button>
                 <button
                   type="button"
-                  className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold"
+                  disabled={movingId !== null || index === 0}
+                  aria-busy={movingId === view.item.id && movingDir === -1}
+                  aria-label="Move up"
+                  className="inline-flex items-center justify-center rounded-full border border-border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
                   onClick={() => void move(index, -1)}
                 >
-                  <ArrowUp className="h-3.5 w-3.5" />
+                  {movingId === view.item.id && movingDir === -1 ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                  ) : (
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  )}
                 </button>
                 <button
                   type="button"
-                  className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold"
+                  disabled={movingId !== null || index === items.length - 1}
+                  aria-busy={movingId === view.item.id && movingDir === 1}
+                  aria-label="Move down"
+                  className="inline-flex items-center justify-center rounded-full border border-border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
                   onClick={() => void move(index, 1)}
                 >
-                  <ArrowDown className="h-3.5 w-3.5" />
+                  {movingId === view.item.id && movingDir === 1 ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                  ) : (
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  )}
                 </button>
                 <button
                   type="button"
