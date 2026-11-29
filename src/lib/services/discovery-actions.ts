@@ -100,10 +100,11 @@ export async function addRecommendationToWishlist(params: {
   }
 
   const sizeHint =
-    item.category === "Clothing"
-      ? run.query.clothingSize
-      : /shoe|sneaker|boot|sandal|clog/i.test(`${item.name} ${item.category ?? ""}`)
-        ? run.query.shoeSize
+    item.category === "Shoes" ||
+    /shoe|sneaker|boot|sandal|clog|ugg|footwear/i.test(`${item.name} ${item.category ?? ""}`)
+      ? run.query.shoeSize
+      : item.category === "Clothing"
+        ? run.query.clothingSize
         : run.query.clothingSize || run.query.shoeSize;
 
   const view = await addProductToWishlist({

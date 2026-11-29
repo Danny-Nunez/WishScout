@@ -82,6 +82,28 @@ describe("metadata extraction", () => {
     expect(meta.price).toBe(12.5);
   });
 
+  it("reads PacSun ProductGroup variants and salesPrice", () => {
+    const html = `
+      <html><head>
+        <script type="application/ld+json">
+          {"@type":"ProductGroup","name":"PacSun Jacket","hasVariant":[
+            {"@type":"Product","name":"PacSun Jacket","image":"https://cdn.example.com/j.jpg",
+             "offers":{"@type":"Offer","price":"89.95","priceCurrency":"USD"}}
+          ]}
+        </script>
+      </head><body>
+        <script>{"price":89.95,"globalPrice":"$89.95","usPrice":65.95,"priceBook":"salePrice","salesPrice":65.95,"salesPriceFormatted":"$65.95"}</script>
+      </body></html>
+    `;
+    const meta = extractProductMetadata(
+      html,
+      "https://www.pacsun.com/pacsun/jacket-123.html",
+    );
+    expect(meta.name).toBe("PacSun Jacket");
+    expect(meta.price).toBe(65.95);
+    expect(meta.listPrice).toBe(89.95);
+  });
+
   it("reads Target current_retail / reg_retail from embedded JSON", () => {
     const html = `<html><body>
       <script>window.__PRELOADED={"current_retail":74.99,"reg_retail":79.99,"formatted_current_price":"$74.99"}</script>

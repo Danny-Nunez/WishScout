@@ -12,6 +12,7 @@ export const CategorySchema = z.enum([
   "Arts & Crafts",
   "Electronics",
   "Clothing",
+  "Shoes",
   "Sports & Outdoors",
   "Music",
   "Experiences",

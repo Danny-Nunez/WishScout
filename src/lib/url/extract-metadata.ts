@@ -80,19 +80,23 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 
 function findProductNodes(data: unknown): Record<string, unknown>[] {
   const results: Record<string, unknown>[] = [];
+  const seen = new Set<Record<string, unknown>>();
   const visit = (node: unknown) => {
     if (Array.isArray(node)) {
       node.forEach(visit);
       return;
     }
     const obj = asRecord(node);
-    if (!obj) return;
+    if (!obj || seen.has(obj)) return;
+    seen.add(obj);
     const type = obj["@type"];
     const types = Array.isArray(type) ? type : type ? [type] : [];
-    if (types.some((t) => String(t).toLowerCase() === "product")) {
+    const normalized = types.map((t) => String(t).toLowerCase());
+    // PacSun and other SFCC sites use ProductGroup with nested Product variants.
+    if (normalized.some((t) => t === "product" || t === "productgroup")) {
       results.push(obj);
     }
-    if (obj["@graph"]) visit(obj["@graph"]);
+    for (const value of Object.values(obj)) visit(value);
   };
   visit(data);
   return results;
@@ -133,6 +137,65 @@ function pricesFromOffer(offer: Record<string, unknown>): {
   return { price, listPrice, currency, availability };
 }
 
+function productMetaFromNode(
+  product: Record<string, unknown>,
+  pageUrl: string,
+): ExtractedProductMeta {
+  const offers = product.offers;
+  let price: number | null = null;
+  let listPrice: number | null = null;
+  let currency: string | null = null;
+  let availability: string | null = null;
+  const offerList = Array.isArray(offers) ? offers : offers ? [offers] : [];
+  for (const offer of offerList) {
+    const o = asRecord(offer);
+    if (!o) continue;
+    const parsed = pricesFromOffer(o);
+    price = parsed.price ?? price;
+    listPrice = parsed.listPrice ?? listPrice;
+    currency = parsed.currency ?? currency;
+    availability = parsed.availability ?? availability;
+  }
+  const brandObj = asRecord(product.brand);
+  const imageUrls = collectImageUrls(product.image);
+  const color =
+    colorFromProductNode(product) ||
+    guessPreferredColor(`${product.name ?? ""} ${product.description ?? ""}`, pageUrl);
+  const size = guessPreferredSize(
+    `${product.name ?? ""} ${product.description ?? ""} ${pageUrl}`,
+  );
+
+  return {
+    name: typeof product.name === "string" ? product.name : null,
+    description: typeof product.description === "string" ? product.description : null,
+    imageUrl: imageUrls[0] ?? null,
+    imageUrls,
+    price,
+    listPrice,
+    currency,
+    brand:
+      typeof product.brand === "string"
+        ? product.brand
+        : typeof brandObj?.name === "string"
+          ? brandObj.name
+          : null,
+    sku: typeof product.sku === "string" ? product.sku : null,
+    gtin:
+      typeof product.gtin === "string"
+        ? product.gtin
+        : typeof product.gtin13 === "string"
+          ? product.gtin13
+          : typeof product.upc === "string"
+            ? product.upc
+            : null,
+    availability,
+    retailer: new URL(pageUrl).hostname.replace(/^www\./, ""),
+    color,
+    size,
+    source: "json-ld",
+  };
+}
+
 function fromJsonLd(html: string, pageUrl: string): ExtractedProductMeta | null {
   const $ = cheerio.load(html);
   const scripts = $('script[type="application/ld+json"]');
@@ -142,64 +205,20 @@ function fromJsonLd(html: string, pageUrl: string): ExtractedProductMeta | null 
     try {
       const data: unknown = JSON.parse(raw);
       const products = findProductNodes(data);
+      let best: ExtractedProductMeta | null = null;
       for (const product of products) {
-        const offers = product.offers;
-        let price: number | null = null;
-        let listPrice: number | null = null;
-        let currency: string | null = null;
-        let availability: string | null = null;
-        const offerList = Array.isArray(offers) ? offers : offers ? [offers] : [];
-        for (const offer of offerList) {
-          const o = asRecord(offer);
-          if (!o) continue;
-          const parsed = pricesFromOffer(o);
-          price = parsed.price ?? price;
-          listPrice = parsed.listPrice ?? listPrice;
-          currency = parsed.currency ?? currency;
-          availability = parsed.availability ?? availability;
+        const meta = productMetaFromNode(product, pageUrl);
+        if (!meta.name && !meta.imageUrl && meta.price == null) continue;
+        // Prefer a variant/product that actually has an offer price over bare ProductGroup.
+        if (!best) {
+          best = meta;
+          continue;
         }
-        const brandObj = asRecord(product.brand);
-        const imageUrls = collectImageUrls(product.image);
-        const color =
-          colorFromProductNode(product) ||
-          guessPreferredColor(
-            `${product.name ?? ""} ${product.description ?? ""}`,
-            pageUrl,
-          );
-        const size = guessPreferredSize(
-          `${product.name ?? ""} ${product.description ?? ""} ${pageUrl}`,
-        );
-
-        return {
-          name: typeof product.name === "string" ? product.name : null,
-          description: typeof product.description === "string" ? product.description : null,
-          imageUrl: imageUrls[0] ?? null,
-          imageUrls,
-          price,
-          listPrice,
-          currency,
-          brand:
-            typeof product.brand === "string"
-              ? product.brand
-              : typeof brandObj?.name === "string"
-                ? brandObj.name
-                : null,
-          sku: typeof product.sku === "string" ? product.sku : null,
-          gtin:
-            typeof product.gtin === "string"
-              ? product.gtin
-              : typeof product.gtin13 === "string"
-                ? product.gtin13
-                : typeof product.upc === "string"
-                  ? product.upc
-                  : null,
-          availability,
-          retailer: new URL(pageUrl).hostname.replace(/^www\./, ""),
-          color,
-          size,
-          source: "json-ld",
-        };
+        const bestScore = (best.price != null ? 2 : 0) + (best.imageUrl ? 1 : 0);
+        const nextScore = (meta.price != null ? 2 : 0) + (meta.imageUrl ? 1 : 0);
+        if (nextScore > bestScore) best = meta;
       }
+      if (best) return best;
     } catch {
       // untrusted page JSON — ignore parse errors
     }
@@ -218,23 +237,43 @@ function metaContent($: cheerio.CheerioAPI, ...keys: string[]): string | null {
 }
 
 function fromEmbeddedJsonPrices(html: string): { price: number | null; listPrice: number | null } {
-  // Walmart / Target / similar SPA pages embed prices in JSON blobs.
+  // Walmart / Target / PacSun (SFCC) / similar SPA pages embed prices in JSON blobs.
   const current =
     html.match(/"currentPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
     html.match(/"priceDisplay"\s*:\s*"\$([\d.]+)"/i) ||
     html.match(/"current_retail"\s*:\s*([\d.]+)/i) ||
-    html.match(/"formatted_current_price"\s*:\s*"\$([\d.]+)"/i);
+    html.match(/"formatted_current_price"\s*:\s*"\$([\d.]+)"/i) ||
+    // PacSun / Salesforce Commerce Cloud sale fields
+    html.match(/"salesPrice"\s*:\s*([\d.]+)/i) ||
+    html.match(/"salesPriceFormatted"\s*:\s*"\$([\d.]+)"/i) ||
+    html.match(/"sales"\s*:\s*\{\s*"value"\s*:\s*([\d.]+)/i) ||
+    html.match(/"priceBook"\s*:\s*"salePrice"[^}]{0,120}"usPrice"\s*:\s*([\d.]+)/i) ||
+    html.match(/"usPrice"\s*:\s*([\d.]+)[^}]{0,80}"priceBook"\s*:\s*"salePrice"/i);
   const was =
     html.match(/"wasPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
     html.match(/"comparisonPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
     html.match(/"listPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
     html.match(/"reg_retail"\s*:\s*([\d.]+)/i) ||
     html.match(/"formatted_comparison_price"\s*:\s*"\$([\d.]+)"/i) ||
-    html.match(/"regular_retail"\s*:\s*([\d.]+)/i);
-  return {
-    price: parsePrice(current?.[1] ?? null),
-    listPrice: parsePrice(was?.[1] ?? null),
-  };
+    html.match(/"regular_retail"\s*:\s*([\d.]+)/i) ||
+    html.match(/"list"\s*:\s*\{\s*"value"\s*:\s*([\d.]+)/i) ||
+    // PacSun JSON-LD / globalPrice is often the pre-discount amount next to salesPrice
+    html.match(/"globalPrice"\s*:\s*"\$([\d.]+)"[^}]{0,160}"salesPrice"\s*:\s*[\d.]+/i) ||
+    html.match(/"price"\s*:\s*([\d.]+)[^}]{0,120}"priceBook"\s*:\s*"salePrice"/i);
+  let price = parsePrice(current?.[1] ?? null);
+  let listPrice = parsePrice(was?.[1] ?? null);
+  // If we only found a sale field and a higher sibling "price", treat that as list.
+  if (price != null && listPrice == null) {
+    const siblingList = html.match(
+      new RegExp(
+        `"price"\\s*:\\s*([\\d.]+)[^}]{0,160}"salesPrice"\\s*:\\s*${String(price).replace(".", "\\.")}`,
+        "i",
+      ),
+    );
+    listPrice = parsePrice(siblingList?.[1] ?? null);
+  }
+  if (listPrice != null && price != null && listPrice <= price) listPrice = null;
+  return { price, listPrice };
 }
 
 function fromDomHints(html: string): { price: number | null; listPrice: number | null } {
@@ -246,6 +285,11 @@ function fromDomHints(html: string): { price: number | null; listPrice: number |
     ".sale-price",
     ".price--sale",
     ".product__price--sale",
+    // PacSun / SFCC
+    ".price .sales .value",
+    ".product-price .sales .value",
+    ".bfx-price-container .sales .value",
+    "[itemprop='price']",
   ];
   const listSelectors = [
     "[data-compare-at-price]",
@@ -257,6 +301,9 @@ function fromDomHints(html: string): { price: number | null; listPrice: number |
     ".product__price--compare",
     "s.price",
     "del.price",
+    ".price .list .value",
+    ".product-price .list .value",
+    ".bfx-price-container .list .value",
   ];
 
   let price: number | null = null;
@@ -367,8 +414,17 @@ export function extractProductMetadata(html: string, pageUrl: string): Extracted
   const dom = fromDomHints(html);
 
   if (jsonLd?.name && (jsonLd.price != null || jsonLd.imageUrl)) {
-    const price = jsonLd.price ?? og.price ?? dom.price;
+    // Prefer live sale fields from page JSON (PacSun salesPrice) over JSON-LD list.
+    let price = dom.price ?? og.price ?? jsonLd.price;
     let listPrice = jsonLd.listPrice ?? og.listPrice ?? dom.listPrice;
+    if (
+      jsonLd.price != null &&
+      price != null &&
+      jsonLd.price > price &&
+      (listPrice == null || listPrice < jsonLd.price)
+    ) {
+      listPrice = jsonLd.price;
+    }
     if (listPrice != null && price != null && listPrice <= price) listPrice = null;
     const imageUrls = [
       ...new Set([...(jsonLd.imageUrls ?? []), ...(og.imageUrls ?? [])].filter(Boolean)),

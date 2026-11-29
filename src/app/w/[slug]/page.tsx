@@ -5,6 +5,7 @@ import {
   listPublishedWishlistSlugs,
   loadWishlistBySlug,
 } from "@/lib/public/load-wishlist";
+import { absoluteAssetUrl, getSiteOrigin } from "@/lib/public/site-url";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -23,12 +24,52 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const wishlist = await loadWishlistBySlug(slug);
+  const origin = getSiteOrigin();
+  const pageUrl = `${origin}/w/${slug}`;
+
   if (!wishlist) {
     return { title: "Wishlist | WishScouts" };
   }
+
+  const listName =
+    wishlist.config.shareTitle?.trim() ||
+    wishlist.config.title?.trim() ||
+    `${wishlist.profile.name}'s Wishlist`;
+  const title = listName.includes("WishScouts") ? listName : `${listName} | WishScouts`;
+  const description =
+    wishlist.profile.welcomeMessage?.trim() ||
+    `Browse ${wishlist.profile.name}'s wishlist and reserve a gift.`;
+  const imageUrl =
+    absoluteAssetUrl(wishlist.profile.profileImageUrl, origin) ||
+    absoluteAssetUrl("/images/decorations/profile-placeholder.svg", origin);
+
   return {
-    title: wishlist.config.shareTitle || `${wishlist.profile.name}'s Wishlist | WishScouts`,
-    description: wishlist.profile.welcomeMessage,
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "website",
+      url: pageUrl,
+      siteName: "WishScouts",
+      title: listName,
+      description,
+      images: imageUrl
+        ? [
+            {
+              url: imageUrl,
+              width: 600,
+              height: 600,
+              alt: `${wishlist.profile.name}'s profile photo`,
+            },
+          ]
+        : undefined,
+    },
+    twitter: {
+      card: "summary",
+      title: listName,
+      description,
+      images: imageUrl ? [imageUrl] : undefined,
+    },
   };
 }
 

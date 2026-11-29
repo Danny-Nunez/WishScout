@@ -3,8 +3,8 @@
     {
       "slug": "adrien",
       "name": "Adrien",
-      "title": "Adrien's Wishlist",
-      "profileImageUrl": null
+      "title": "Adrien's Christmas Wishlist",
+      "profileImageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/profiles/adrien-9db2de41.webp"
     },
     {
       "slug": "juliet-christmas",
@@ -13,5 +13,5 @@
       "profileImageUrl": "/avatar-juliet.webp"
     }
   ],
-  "updatedAt": "2026-11-29T16:06:07.712Z"
+  "updatedAt": "2026-11-29T19:28:13.987Z"
 }

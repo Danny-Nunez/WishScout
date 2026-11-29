@@ -303,7 +303,9 @@ export function WishlistManager({
                     ? ` · Reserved by ${view.item.reservedByName}`
                     : ""}
                 </p>
-                {(view.product.category === "Clothing" || view.item.preferredSize) && (
+                {(view.product.category === "Clothing" ||
+                  view.product.category === "Shoes" ||
+                  view.item.preferredSize) && (
                   <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-pine-deep">
                     Size
                     <input

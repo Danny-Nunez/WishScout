@@ -655,8 +655,8 @@ function ProductTile({
         ) : null}
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-3.5">
-        <h2 className="line-clamp-2 min-h-[3.25rem] font-display text-base leading-snug text-pine-deep sm:min-h-[3.6rem] sm:text-lg">
-          {displayName}
+        <h2 className="h-10 overflow-hidden font-display text-base leading-5 text-pine-deep sm:h-11 sm:text-lg sm:leading-[1.375rem]">
+          <span className="line-clamp-2 break-words">{displayName}</span>
         </h2>
         <div className="mt-auto flex flex-col gap-2">
           <p className="font-display text-lg text-pine-deep sm:text-xl">

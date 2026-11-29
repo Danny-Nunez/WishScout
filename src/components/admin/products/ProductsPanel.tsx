@@ -48,7 +48,7 @@ const emptyDraft = (): DraftForm => ({
 });
 
 function needsSize(category: Category) {
-  return category === "Clothing";
+  return category === "Clothing" || category === "Shoes";
 }
 
 function sortNewest(products: CatalogProduct[]) {
@@ -756,13 +756,22 @@ export function ProductsPanel({
             </label>
 
             <label className="text-sm font-semibold">
-              Size{needsSize(draft.category) ? " (clothing/shoes)" : ""}
+              Size
+              {draft.category === "Shoes"
+                ? " (shoes)"
+                : needsSize(draft.category)
+                  ? " (clothing)"
+                  : ""}
               <input
                 className="mt-1 w-full rounded-xl border border-border px-3 py-2 font-normal"
                 value={draft.preferredSize}
                 onChange={(e) => setDraft({ ...draft, preferredSize: e.target.value })}
                 placeholder={
-                  needsSize(draft.category) ? "e.g. 1K, 7/8, S" : "Optional — e.g. shoe 1K"
+                  draft.category === "Shoes"
+                    ? "e.g. 1K, 13C, 2Y"
+                    : needsSize(draft.category)
+                      ? "e.g. 7/8, S, M"
+                      : "Optional"
                 }
               />
             </label>

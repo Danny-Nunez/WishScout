@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
+import { getSiteOrigin } from "@/lib/public/site-url";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -15,6 +16,7 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteOrigin()),
   title: "WishScouts",
   description:
     "Private family Christmas wishlists powered by WishScouts. Prices are previously observed advertised prices.",

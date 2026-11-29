@@ -38,20 +38,6 @@
       "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
       "offers": [
         {
-          "id": "36959fe6-5c0f-46dd-bdcb-f356a2c2dd9f",
-          "retailer": "Abercrombie Kids",
-          "price": 35.97,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Black Friday sale",
-          "retrievedAt": "2026-11-29T13:00:34.272Z",
-          "isPreferred": true
-        },
-        {
           "id": "4352ba4f-13f0-49e9-bc6f-bea71f5a54c5",
           "retailer": "Abercrombie Kids",
           "price": 35.97,
@@ -64,14 +50,28 @@
           "notes": "Black Friday price, medium wash",
           "retrievedAt": "2026-11-29T13:00:34.272Z",
           "isPreferred": false
+        },
+        {
+          "id": "36959fe6-5c0f-46dd-bdcb-f356a2c2dd9f",
+          "retailer": "Abercrombie",
+          "price": 35.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=648409776&faceout=prod&gridProductPosition=52&pagefm=navigation-grid&prodvm=navigation-grid&seq=62&utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Black Friday sale",
+          "retrievedAt": "2026-11-29T19:22:12.452Z",
+          "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T13:00:34.272Z",
+      "lastCheckedAt": "2026-11-29T19:22:12.452Z",
       "isDemo": false,
-      "reservedByName": "daddy",
-      "reservedAt": "2026-11-29T14:24:21.311Z",
+      "reservedByName": null,
+      "reservedAt": null,
       "createdAt": "2026-11-29T00:46:41.856Z",
-      "updatedAt": "2026-11-29T13:00:34.272Z"
+      "updatedAt": "2026-11-29T19:22:12.452Z"
     },
     {
       "id": "a57745b9-5a39-4072-b5c9-987965c077f7",
@@ -101,17 +101,17 @@
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Verified 50% off at Macy's",
-          "retrievedAt": "2026-11-29T13:01:02.196Z",
+          "notes": "50% off at Macy's",
+          "retrievedAt": "2026-11-29T19:21:34.999Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T13:01:02.196Z",
+      "lastCheckedAt": "2026-11-29T19:21:34.999Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T01:00:07.816Z",
-      "updatedAt": "2026-11-29T13:01:02.196Z"
+      "updatedAt": "2026-11-29T19:21:34.999Z"
     },
     {
       "id": "c6857906-fe5a-4b06-917e-048942114df8",
@@ -132,80 +132,40 @@
       "sourceUrl": "https://www.amazon.com/dp/B0H7H6SPB8",
       "offers": [
         {
-          "id": "54d1ffa4-0270-4e42-ade6-9e3b9e1a7fcd",
-          "retailer": "Walmart",
-          "price": 11.59,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.walmart.com/ip/20961605641",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T13:00:44.778Z",
-          "isPreferred": false
-        },
-        {
-          "id": "aba12b70-077e-4530-bea6-862193d6f6c6",
+          "id": "95fc7f51-8f6b-45c5-8450-66f34c8dc976",
           "retailer": "Amazon",
-          "price": 8.99,
+          "price": 11.59,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.amazon.com/dp/B0H7H6SPB8",
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Price not accessible due to Amazon restrictions.",
-          "retrievedAt": "2026-11-29T13:00:44.778Z",
+          "notes": null,
+          "retrievedAt": "2026-11-29T19:21:41.440Z",
           "isPreferred": true
+        },
+        {
+          "id": "d59138f5-374d-41f2-8b33-05b9c91260a1",
+          "retailer": "TikTok Shop",
+          "price": 11.59,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://shop.tiktok.com/us/pdp/crunchy-peanut-squishy-for-adults-stress-relief-fidget-toy/1732721598780969643",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Realistic sensory toy",
+          "retrievedAt": "2026-11-29T19:21:41.440Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T13:00:44.778Z",
+      "lastCheckedAt": "2026-11-29T19:21:41.440Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-28T19:51:55.893Z",
-      "updatedAt": "2026-11-29T13:00:44.778Z"
-    },
-    {
-      "id": "25115fdc-ec23-43dd-9018-ba185bcf573c",
-      "name": "UGG Classic Tall II",
-      "description": "Sheepskin boot with 11.75\" shaft, durable sole, cushioning, traction",
-      "imageUrl": "/images/products/25115fdc-ec23-43dd-9018-ba185bcf573c-4d8b8a39.webp",
-      "category": "Clothing",
-      "priority": "medium",
-      "isTopWish": false,
-      "preferredColor": null,
-      "preferredSize": "1K",
-      "preferredVariation": null,
-      "brand": "UGG",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 150,
-      "displayOrder": 4,
-      "sourceUrl": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/1185920K.html",
-      "offers": [
-        {
-          "id": "bb44a4f8-cbc1-485e-98f9-748c09971072",
-          "retailer": "Ugg",
-          "price": 150,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/1185920K.html",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T16:05:53.634Z",
-          "isPreferred": true
-        }
-      ],
-      "lastCheckedAt": null,
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T16:05:53.634Z",
-      "updatedAt": "2026-11-29T16:05:53.987Z"
+      "updatedAt": "2026-11-29T19:21:41.440Z"
     },
     {
       "id": "59c76480-ee1b-4895-96ff-73ba07ba9cab",
@@ -227,7 +187,7 @@
       "offers": [
         {
           "id": "c41b708f-1cce-4ea5-a55f-123c8327d0bc",
-          "retailer": "Abercrombie Kids",
+          "retailer": "Abercrombie",
           "price": 29.97,
           "shipping": null,
           "currency": "USD",
@@ -235,18 +195,58 @@
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Black Friday sale price",
-          "retrievedAt": "2026-11-29T13:01:07.926Z",
+          "notes": "Black Friday 40% off",
+          "retrievedAt": "2026-11-29T19:22:02.753Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T13:01:07.926Z",
+      "lastCheckedAt": "2026-11-29T19:22:02.753Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T00:23:41.173Z",
-      "updatedAt": "2026-11-29T13:01:07.926Z"
+      "updatedAt": "2026-11-29T19:22:02.753Z"
+    },
+    {
+      "id": "25115fdc-ec23-43dd-9018-ba185bcf573c",
+      "name": "Kids' Ultra Mini Bailey Bow UGG",
+      "description": "Sheepskin boot with 11.75\" shaft, durable sole, cushioning, traction",
+      "imageUrl": "https://dms.deckers.com/ugg/image/upload/t_pdp-slider-large-wp/v1784743731/1185920K-CHE_1.png?_s=RAABAB0",
+      "category": "Shoes",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": "1K - Color: Chestnut",
+      "preferredVariation": null,
+      "brand": "UGG",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 150,
+      "displayOrder": 4,
+      "sourceUrl": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/199727082861.htm",
+      "offers": [
+        {
+          "id": "bb44a4f8-cbc1-485e-98f9-748c09971072",
+          "retailer": "UGG",
+          "price": 150,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/199727082861.htm",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Live price via AI web lookup",
+          "retrievedAt": "2026-11-29T19:22:07.942Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T19:22:07.942Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T16:05:53.634Z",
+      "updatedAt": "2026-11-29T19:28:11.197Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T16:06:07.309Z"
+  "lastUpdatedAt": "2026-11-29T19:28:12.365Z"
 }

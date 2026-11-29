@@ -31,7 +31,14 @@ function guessCategory(text: string): Category | null {
   if (/book|novel|reader/.test(hay)) return "Books";
   if (/craft|crayon|marker|paint|clay|art kit|bead/.test(hay)) return "Arts & Crafts";
   if (/tablet|headphones|speaker|electronic|camera/.test(hay)) return "Electronics";
-  if (/shirt|dress|legging|hoodie|jacket|clothing|apparel|clog|shoe|sneaker|boot|sandal|ugg/.test(hay)) {
+  if (
+    /\b(shoe|shoes|sneaker|sneakers|boot|boots|sandal|sandals|clog|clogs|slipper|slippers|loafer|loafers|ugg|footwear)\b/.test(
+      hay,
+    )
+  ) {
+    return "Shoes";
+  }
+  if (/shirt|dress|legging|hoodie|jacket|clothing|apparel|jean|sweatshirt|tee\b/.test(hay)) {
     return "Clothing";
   }
   if (/sport|outdoor|bike|scooter/.test(hay)) return "Sports & Outdoors";
@@ -218,9 +225,13 @@ export async function previewCatalogProductFromUrl(
     preferredSize = guessPreferredSize(`${name} ${description} ${sourceUrl}`);
   }
   const footwear =
+    category === "Shoes" ||
     /boot|shoe|sneaker|sandal|clog|slipper|ugg|footwear/i.test(
       `${name} ${description} ${sourceUrl}`,
     );
+  if (footwear && (!category || category === "Clothing" || category === "Other")) {
+    category = "Shoes";
+  }
   if (!preferredSize && sizeHint && footwear) {
     preferredSize = sizeHint;
     warnings.push(`Shoe size defaulted to ${sizeHint} from the shopper profile — change if needed.`);
@@ -233,11 +244,19 @@ export async function previewCatalogProductFromUrl(
   if (!name) warnings.push("Name was not detected — enter it manually.");
   if (!imageUrl) warnings.push("Image was not detected — paste an image URL or leave blank.");
   if (!category) warnings.push("Category was not detected — choose one before saving.");
-  if (category === "Clothing" && !preferredSize) {
-    warnings.push("Size was not detected — enter the clothing/shoe size before saving.");
+  if ((category === "Clothing" || category === "Shoes") && !preferredSize) {
+    warnings.push(
+      category === "Shoes"
+        ? "Shoe size was not detected — enter the size before saving."
+        : "Size was not detected — enter the clothing size before saving.",
+    );
   }
-  if (category === "Clothing" && !preferredColor) {
-    warnings.push("Color was not detected — enter the colorway (e.g. Chestnut) before saving.");
+  if ((category === "Clothing" || category === "Shoes") && !preferredColor) {
+    warnings.push(
+      category === "Shoes"
+        ? "Color was not detected — enter the colorway before saving shoes."
+        : "Color was not detected — enter the colorway (e.g. Chestnut) before saving.",
+    );
   }
 
   return {
