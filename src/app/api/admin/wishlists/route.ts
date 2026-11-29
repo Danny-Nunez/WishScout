@@ -132,7 +132,11 @@ export async function PATCH(request: Request) {
         })
         .parse(body.patch ?? {});
       const item = await updateWishlistItem(itemId, patch);
-      return NextResponse.json({ ok: true, item });
+      return NextResponse.json({
+        ok: true,
+        item,
+        items: await listWishlistViews(wishlist.id),
+      });
     }
 
     if (body.action === "remove") {

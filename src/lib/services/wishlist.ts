@@ -155,7 +155,11 @@ export async function listWishlistViews(wishlistId: string): Promise<WishlistIte
   const repos = getRepositories();
   const items = (await repos.wishlistItems.list())
     .filter((i) => i.wishlistId === wishlistId)
-    .sort((a, b) => a.displayOrder - b.displayOrder);
+    .sort((a, b) => {
+      const topDiff = Number(b.isTopWish) - Number(a.isTopWish);
+      if (topDiff !== 0) return topDiff;
+      return a.displayOrder - b.displayOrder;
+    });
   const products = await repos.products.list();
   const offers = await repos.productOffers.list();
   const productMap = new Map(products.map((p) => [p.id, p]));

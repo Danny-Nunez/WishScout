@@ -96,7 +96,7 @@ function NiceListPortrait({
           </span>
         </div>
 
-        <div className="nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:w-[108%] sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5">
+        <div className="nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5">
           <HollyAccent side="left" />
           <HollyAccent side="right" />
           <p className="font-display text-lg leading-tight text-pine-deep sm:text-2xl">{list.name}</p>

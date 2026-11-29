@@ -1934,6 +1934,10 @@
     }
   }
 
+  .border-cranberry {
+    border-color: var(--cranberry);
+  }
+
   .border-danger {
     border-color: var(--danger);
   }

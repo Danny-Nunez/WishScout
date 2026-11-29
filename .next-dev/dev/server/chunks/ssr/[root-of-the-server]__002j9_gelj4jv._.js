@@ -2484,7 +2484,11 @@ async function createPersonWishlist(params) {
 }
 async function listWishlistViews(wishlistId) {
     const repos = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$repositories$2f$index$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["getRepositories"])();
-    const items = (await repos.wishlistItems.list()).filter((i)=>i.wishlistId === wishlistId).sort((a, b)=>a.displayOrder - b.displayOrder);
+    const items = (await repos.wishlistItems.list()).filter((i)=>i.wishlistId === wishlistId).sort((a, b)=>{
+        const topDiff = Number(b.isTopWish) - Number(a.isTopWish);
+        if (topDiff !== 0) return topDiff;
+        return a.displayOrder - b.displayOrder;
+    });
     const products = await repos.products.list();
     const offers = await repos.productOffers.list();
     const productMap = new Map(products.map((p)=>[

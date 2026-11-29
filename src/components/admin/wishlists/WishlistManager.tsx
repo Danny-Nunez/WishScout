@@ -78,6 +78,7 @@ export function WishlistManager({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [releasingId, setReleasingId] = useState<string | null>(null);
+  const [toppingId, setToppingId] = useState<string | null>(null);
   const [movingId, setMovingId] = useState<string | null>(null);
   const [movingDir, setMovingDir] = useState<-1 | 1 | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -138,6 +139,69 @@ export function WishlistManager({
       setToast({ message, tone: "danger" });
     } finally {
       setReleasingId(null);
+    }
+  }
+
+  async function toggleTop(view: WishlistItemView) {
+    if (toppingId) return;
+    const nextTop = !view.item.isTopWish;
+    const previous = items;
+    setToppingId(view.item.id);
+    setNotice(null);
+
+    const patched = items.map((row) =>
+      row.item.id === view.item.id
+        ? {
+            ...row,
+            item: {
+              ...row.item,
+              isTopWish: nextTop,
+              priority: nextTop
+                ? ("top" as const)
+                : row.item.priority === "top"
+                  ? ("medium" as const)
+                  : row.item.priority,
+            },
+          }
+        : row,
+    );
+    // Keep top wishes grouped at the front so the mark is obvious in the list.
+    const nextItems = [
+      ...patched.filter((row) => row.item.isTopWish),
+      ...patched.filter((row) => !row.item.isTopWish),
+    ];
+    setItems(nextItems);
+
+    try {
+      await api({
+        action: "update",
+        itemId: view.item.id,
+        patch: {
+          isTopWish: nextTop,
+          priority: nextTop
+            ? "top"
+            : view.item.priority === "top"
+              ? "medium"
+              : view.item.priority,
+        },
+      });
+      const orderChanged =
+        nextItems.map((row) => row.item.id).join() !==
+        previous.map((row) => row.item.id).join();
+      if (orderChanged) {
+        await api({
+          action: "reorder",
+          orderedItemIds: nextItems.map((row) => row.item.id),
+        });
+      }
+      setNotice(nextTop ? "Marked as top wish" : "Removed top wish");
+    } catch (err) {
+      setItems(previous);
+      const message = err instanceof Error ? err.message : "Could not update top wish";
+      setError(message);
+      setToast({ message, tone: "danger" });
+    } finally {
+      setToppingId(null);
     }
   }
 
@@ -409,11 +473,18 @@ export function WishlistManager({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-lg text-pine-deep">{view.product.name}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-display text-lg text-pine-deep">{view.product.name}</p>
+                  {view.item.isTopWish ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-cranberry px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                      <Star className="h-3 w-3 fill-current" aria-hidden />
+                      Top
+                    </span>
+                  ) : null}
+                </div>
                 <p className="text-sm text-muted">
                   {view.product.category} · {formatUsd(computeLowestPrice(product))} ·{" "}
                   {view.item.priority}
-                  {view.item.isTopWish ? " · Top wish" : ""}
                   {view.item.preferredSize ? ` · Size ${view.item.preferredSize}` : ""}
                   {view.item.reservedByName
                     ? ` · Reserved by ${view.item.reservedByName}`
@@ -458,22 +529,25 @@ export function WishlistManager({
                 ) : null}
                 <button
                   type="button"
-                  className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold"
-                  onClick={() =>
-                    void api({
-                      action: "update",
-                      itemId: view.item.id,
-                      patch: { isTopWish: !view.item.isTopWish },
-                    }).then(async () => {
-                      const res = await fetch(`/api/admin/wishlists?wishlistId=${wishlistId}`);
-                      const json = (await res.json()) as { items: WishlistItemView[] };
-                      setItems(json.items);
-                      setNotice("Updated");
-                    })
-                  }
+                  disabled={toppingId !== null}
+                  aria-busy={toppingId === view.item.id}
+                  aria-pressed={view.item.isTopWish}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold disabled:opacity-60 ${
+                    view.item.isTopWish
+                      ? "border border-cranberry bg-cranberry text-white"
+                      : "border border-border text-pine-deep"
+                  }`}
+                  onClick={() => void toggleTop(view)}
                 >
-                  <Star className="mr-1 inline h-3.5 w-3.5" />
-                  Top
+                  {toppingId === view.item.id ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                  ) : (
+                    <Star
+                      className={`h-3.5 w-3.5 ${view.item.isTopWish ? "fill-current" : ""}`}
+                      aria-hidden
+                    />
+                  )}
+                  {view.item.isTopWish ? "Top wish" : "Mark top"}
                 </button>
                 <button
                   type="button"

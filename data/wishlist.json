@@ -20,133 +20,13 @@
   },
   "products": [
     {
-      "id": "a907393a-0159-4703-a35b-b694e34a5414",
-      "name": "low rise baggy jean",
-      "description": "Relaxed-fit denim jeans for girls with a low-rise waist and straight-leg silhouette, made of 100% cotton. Available in various washes and sizes from 5/6 to 17/18.",
-      "imageUrl": "/images/products/a907393a-0159-4703-a35b-b694e34a5414-c7380c72.jpg",
-      "category": "Clothing",
-      "priority": "medium",
-      "isTopWish": false,
-      "preferredColor": null,
-      "preferredSize": "7/8 Fit type Regular",
-      "preferredVariation": null,
-      "brand": "Abercrombie Kids",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 59.95,
-      "displayOrder": 0,
-      "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
-      "offers": [
-        {
-          "id": "4e98ee21-a4e5-4b9f-8073-ab83a156a6e0",
-          "retailer": "Abercrombie Kids",
-          "price": 35.97,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "40% off Black Friday sale",
-          "retrievedAt": "2026-11-29T21:01:47.694Z",
-          "isPreferred": true
-        }
-      ],
-      "lastCheckedAt": "2026-11-29T21:01:47.694Z",
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T00:46:41.856Z",
-      "updatedAt": "2026-11-29T21:01:47.694Z"
-    },
-    {
-      "id": "a57745b9-5a39-4072-b5c9-987965c077f7",
-      "name": "Cozy Bow Pointelle-Knit Long-Sleeve T-Shirt",
-      "description": "Add a touch of texture to your daily rotation with this abercrombie kids crewneck, featuring an airy pointelle-knit finish. These long sleeves are detailed with dainty bows, creating a thoughtful update to a traditional pullover style in a comfortable viscose-blend.",
-      "imageUrl": "/images/products/a57745b9-5a39-4072-b5c9-987965c077f7-30ce3192.webp",
-      "category": "Other",
-      "priority": "medium",
-      "isTopWish": true,
-      "preferredColor": null,
-      "preferredSize": "7-8",
-      "preferredVariation": null,
-      "brand": "abercrombie kids",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 36,
-      "displayOrder": 1,
-      "sourceUrl": "https://www.macys.com/shop/product/abercrombie-kids-girls-5-16-cozy-bow-pointelle-knit-long-sleeve-t-shirt?ID=27945502&swatchColor=Navy%20Blazer",
-      "offers": [
-        {
-          "id": "4e0f7204-2cdb-411e-b09c-c38e7b4b4286",
-          "retailer": "Macy's",
-          "price": 18,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.macys.com/shop/product/abercrombie-kids-girls-5-16-cozy-bow-pointelle-knit-long-sleeve-t-shirt?ID=27945502&swatchColor=Navy%20Blazer",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "50% off at Macy's",
-          "retrievedAt": "2026-11-29T21:00:57.887Z",
-          "isPreferred": true
-        }
-      ],
-      "lastCheckedAt": "2026-11-29T21:00:57.887Z",
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T01:00:07.816Z",
-      "updatedAt": "2026-11-29T21:00:57.887Z"
-    },
-    {
-      "id": "59c76480-ee1b-4895-96ff-73ba07ba9cab",
-      "name": "new york crew sweatshirt",
-      "description": "Size 7/8 - Comfy sweatshirt in our soft cotton-blend fabric. Features a drop-shoulder fit, New York-inspired graphic logo, faux pearl detail and thumbholes at the cuffs. Imported.",
-      "imageUrl": "/images/products/59c76480-ee1b-4895-96ff-73ba07ba9cab-0937a2e0.jpg",
-      "category": "Clothing",
-      "priority": "medium",
-      "isTopWish": false,
-      "preferredColor": null,
-      "preferredSize": "7/8",
-      "preferredVariation": null,
-      "brand": "Abercrombie Kids",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 49.95,
-      "displayOrder": 2,
-      "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/new-york-crew-sweatshirt-63820923?categoryId=6728185&faceout=model&seq=02&gridProductPosition=63",
-      "offers": [
-        {
-          "id": "c10663d6-f27f-466c-8f5c-25cc46aa9c6b",
-          "retailer": "Abercrombie Kids",
-          "price": 29.97,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.abercrombie.com/shop/us/kids/p/new-york-crew-sweatshirt-63820923?categoryId=6728185&faceout=model&seq=02&gridProductPosition=63",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Black Friday 40% off",
-          "retrievedAt": "2026-11-29T21:01:20.073Z",
-          "isPreferred": true
-        }
-      ],
-      "lastCheckedAt": "2026-11-29T21:01:20.073Z",
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T00:23:41.173Z",
-      "updatedAt": "2026-11-29T21:01:20.073Z"
-    },
-    {
       "id": "25115fdc-ec23-43dd-9018-ba185bcf573c",
       "name": "Kids' Ultra Mini Bailey Bow UGG",
       "description": "Sheepskin boot with 11.75\" shaft, durable sole, cushioning, traction",
       "imageUrl": "https://dms.deckers.com/ugg/image/upload/t_pdp-slider-large-wp/v1784743731/1185920K-CHE_1.png?_s=RAABAB0",
       "category": "Shoes",
       "priority": "medium",
-      "isTopWish": false,
+      "isTopWish": true,
       "preferredColor": null,
       "preferredSize": "1K - Color: Chestnut",
       "preferredVariation": null,
@@ -154,7 +34,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 150,
-      "displayOrder": 3,
+      "displayOrder": 0,
       "sourceUrl": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/199727082861.htm",
       "offers": [
         {
@@ -200,7 +80,7 @@
       "imageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/products/e44ff674-25be-44f5-938a-40423b4d8d2c-6fb11ba5.webp",
       "category": "Shoes",
       "priority": "medium",
-      "isTopWish": false,
+      "isTopWish": true,
       "preferredColor": "White/White/Silver",
       "preferredSize": "1.0",
       "preferredVariation": null,
@@ -208,7 +88,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 111.99,
-      "displayOrder": 4,
+      "displayOrder": 1,
       "sourceUrl": "https://www.dickssportinggoods.com/p/nike-kids-preschool-air-max-270-shoes-21nikyrmx270whtwhbys/21nikyrmx270whtwhbys",
       "offers": [
         {
@@ -234,13 +114,173 @@
       "updatedAt": "2026-11-29T21:08:41.897Z"
     },
     {
+      "id": "74b182f2-abc8-406f-ad5f-af68737259cb",
+      "name": "HYDROJUG 32 oz. Traveler Tumbler",
+      "description": "The 32 oz. Traveler Tumbler is completely leakproof, cupholder compatible, and has a hygienic circular flip straw for easy sipping. This size is the perfect in-between and a great addition to your hydration lineup.",
+      "imageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/products/74b182f2-abc8-406f-ad5f-af68737259cb-13bc4a9e.webp",
+      "category": "Other",
+      "priority": "medium",
+      "isTopWish": true,
+      "preferredColor": "Pixie",
+      "preferredSize": null,
+      "preferredVariation": null,
+      "brand": "Hydrojug",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 39.99,
+      "displayOrder": 2,
+      "sourceUrl": "https://www.dickssportinggoods.com/p/hydrojug-32-oztraveler-tumbler-24xpyuhydrjg32ztrhyd/24xpyuhydrjg32ztrhyd?recid=DS_PDP_pdplanding_0",
+      "offers": [
+        {
+          "id": "251934fb-45d9-4f7b-86c4-c75747003bda",
+          "retailer": "Dick's Sporting Goods",
+          "price": 39.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.dickssportinggoods.com/p/hydrojug-32-oztraveler-tumbler-24xpyuhydrjg32ztrhyd/24xpyuhydrjg32ztrhyd?recid=DS_PDP_pdplanding_0",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "unverified",
+          "notes": "Added from product catalog URL",
+          "retrievedAt": "2026-11-29T22:02:26.548Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": null,
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T22:02:26.548Z",
+      "updatedAt": "2026-11-29T22:02:27.259Z"
+    },
+    {
+      "id": "a907393a-0159-4703-a35b-b694e34a5414",
+      "name": "low rise baggy jean",
+      "description": "Relaxed-fit denim jeans for girls with a low-rise waist and straight-leg silhouette, made of 100% cotton. Available in various washes and sizes from 5/6 to 17/18.",
+      "imageUrl": "/images/products/a907393a-0159-4703-a35b-b694e34a5414-c7380c72.jpg",
+      "category": "Clothing",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": "7/8 Fit type Regular",
+      "preferredVariation": null,
+      "brand": "Abercrombie Kids",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 59.95,
+      "displayOrder": 3,
+      "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
+      "offers": [
+        {
+          "id": "4e98ee21-a4e5-4b9f-8073-ab83a156a6e0",
+          "retailer": "Abercrombie Kids",
+          "price": 35.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "40% off Black Friday sale",
+          "retrievedAt": "2026-11-29T21:01:47.694Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T21:01:47.694Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T00:46:41.856Z",
+      "updatedAt": "2026-11-29T21:01:47.694Z"
+    },
+    {
+      "id": "a57745b9-5a39-4072-b5c9-987965c077f7",
+      "name": "Cozy Bow Pointelle-Knit Long-Sleeve T-Shirt",
+      "description": "Add a touch of texture to your daily rotation with this abercrombie kids crewneck, featuring an airy pointelle-knit finish. These long sleeves are detailed with dainty bows, creating a thoughtful update to a traditional pullover style in a comfortable viscose-blend.",
+      "imageUrl": "/images/products/a57745b9-5a39-4072-b5c9-987965c077f7-30ce3192.webp",
+      "category": "Other",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": "7-8",
+      "preferredVariation": null,
+      "brand": "abercrombie kids",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 36,
+      "displayOrder": 4,
+      "sourceUrl": "https://www.macys.com/shop/product/abercrombie-kids-girls-5-16-cozy-bow-pointelle-knit-long-sleeve-t-shirt?ID=27945502&swatchColor=Navy%20Blazer",
+      "offers": [
+        {
+          "id": "4e0f7204-2cdb-411e-b09c-c38e7b4b4286",
+          "retailer": "Macy's",
+          "price": 18,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.macys.com/shop/product/abercrombie-kids-girls-5-16-cozy-bow-pointelle-knit-long-sleeve-t-shirt?ID=27945502&swatchColor=Navy%20Blazer",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "50% off at Macy's",
+          "retrievedAt": "2026-11-29T21:00:57.887Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T21:00:57.887Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T01:00:07.816Z",
+      "updatedAt": "2026-11-29T21:00:57.887Z"
+    },
+    {
+      "id": "59c76480-ee1b-4895-96ff-73ba07ba9cab",
+      "name": "new york crew sweatshirt",
+      "description": "Size 7/8 - Comfy sweatshirt in our soft cotton-blend fabric. Features a drop-shoulder fit, New York-inspired graphic logo, faux pearl detail and thumbholes at the cuffs. Imported.",
+      "imageUrl": "/images/products/59c76480-ee1b-4895-96ff-73ba07ba9cab-0937a2e0.jpg",
+      "category": "Clothing",
+      "priority": "medium",
+      "isTopWish": false,
+      "preferredColor": null,
+      "preferredSize": "7/8",
+      "preferredVariation": null,
+      "brand": "Abercrombie Kids",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 49.95,
+      "displayOrder": 5,
+      "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/new-york-crew-sweatshirt-63820923?categoryId=6728185&faceout=model&seq=02&gridProductPosition=63",
+      "offers": [
+        {
+          "id": "c10663d6-f27f-466c-8f5c-25cc46aa9c6b",
+          "retailer": "Abercrombie Kids",
+          "price": 29.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.abercrombie.com/shop/us/kids/p/new-york-crew-sweatshirt-63820923?categoryId=6728185&faceout=model&seq=02&gridProductPosition=63",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Black Friday 40% off",
+          "retrievedAt": "2026-11-29T21:01:20.073Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T21:01:20.073Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T00:23:41.173Z",
+      "updatedAt": "2026-11-29T21:01:20.073Z"
+    },
+    {
       "id": "67af9578-7a75-4eca-9f58-962c29ec405b",
       "name": "Girls' NYC Floral Crewneck Sweatshirt",
       "description": "https://slimages.macysassets.com/is/image/MCY/products/7/optimized/35542687_fpx.tif?op_sharpen=1&wid=1500&fit=fit%2C1&fmt=webp",
       "imageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/products/67af9578-7a75-4eca-9f58-962c29ec405b-ce0325cb.webp",
       "category": "Clothing",
       "priority": "medium",
-      "isTopWish": true,
+      "isTopWish": false,
       "preferredColor": "Off White",
       "preferredSize": "7/8",
       "preferredVariation": null,
@@ -248,7 +288,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 54,
-      "displayOrder": 5,
+      "displayOrder": 6,
       "sourceUrl": "https://www.macys.com/shop/product/abercrombie-kids-girls-nyc-floral-crewneck-sweatshirt?ID=25644853",
       "offers": [
         {
@@ -288,7 +328,7 @@
       "modelNumber": "B0H7H6SPB8",
       "upc": null,
       "originalPrice": 8.99,
-      "displayOrder": 6,
+      "displayOrder": 7,
       "sourceUrl": "https://www.amazon.com/dp/B0H7H6SPB8",
       "offers": [
         {
@@ -342,7 +382,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 4.99,
-      "displayOrder": 7,
+      "displayOrder": 8,
       "sourceUrl": "https://www.ulta.com/p/merry-berry-hand-cream-pimprod2061139?sku=2658844",
       "offers": [
         {
@@ -382,7 +422,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 4.99,
-      "displayOrder": 8,
+      "displayOrder": 9,
       "sourceUrl": "https://www.ulta.com/p/merry-berry-lip-hand-keychain-pimprod2061163?sku=2658868&cmpid=PS_Non!google!Product_Listing_Ads&cagpspn=pla&CATCI=&CAAGID=&CAWELAID=&gad_source=4&gad_campaignid=24544414002&gbraid=0AAAAAD9rLH5fj5GbaBSkZlQFMbUPJzkG5&gclid=CjwKCAiAt6_YBhA7EiwAeGntHHHZgEY0M31D5qF7hZNi-MEQ55p9oAlQdNpjcl7RV-PS16S94n_LexoC3mMQAvD_BwE",
       "offers": [
         {
@@ -422,7 +462,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 8.48,
-      "displayOrder": 9,
+      "displayOrder": 10,
       "sourceUrl": "https://www.walmart.com/ip/Claire-s-Tween-Girls-Blue-Cloud-Almond-Shaped-Press-on-Nails-24-Nails/19200601623?clickid=QtTTGBXcdxyZWb9VPdy6PWk7UkrRWDVdySm71o0&irgwc=1&afsrc=1&sourceid=imp_QtTTGBXcdxyZWb9VPdy6PWk7UkrRWDVdySm71o0&veh=aff&wmlspartner=imp_5215914&affiliates_ad_id=565706&campaign_id=9383&sharedid=",
       "offers": [
         {
@@ -462,7 +502,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 26,
-      "displayOrder": 10,
+      "displayOrder": 11,
       "sourceUrl": "https://www.ulta.com/p/cooling-water-jelly-tint-lip-cheek-blush-stain-pimprod2050543?sku=2634993",
       "offers": [
         {
@@ -530,7 +570,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 9.88,
-      "displayOrder": 11,
+      "displayOrder": 12,
       "sourceUrl": "https://amazon.com/dp/B0GWF5NJPV?lv=shuf&tag=gowish06-20&social_share=cm_sw_r_cso_cp_apin_dp_RCJ4G9B1626MW6D28HDC&creatorsDisableRedirect=false&channelId=1&plpRedirect=mhFallback",
       "offers": [
         {
@@ -570,7 +610,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 17.71,
-      "displayOrder": 12,
+      "displayOrder": 13,
       "sourceUrl": "https://www.amazon.com/dp/B015RPE1N4?lv=shuf&coliid=I2QN1VTUTREIXZ&tag=gowish06-20&colid=21QTL0FBMBNFE&creatorsDisableRedirect=false&channelId=1&plpRedirect=mhFallback&th=1",
       "offers": [
         {
@@ -610,7 +650,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 7.48,
-      "displayOrder": 13,
+      "displayOrder": 14,
       "sourceUrl": "https://www.walmart.com/ip/No-Boundaries-Women-s-4-Pack-Hair-Clip-One-size-Ivory-Blush/20035312783?clickid=QtTTGBXcdxyZWb9VPdy6PWk7UkrRWp2BySm71o0&irgwc=1&afsrc=1&sourceid=imp_QtTTGBXcdxyZWb9VPdy6PWk7UkrRWp2BySm71o0&veh=aff&wmlspartner=imp_5215914&affiliates_ad_id=565706&campaign_id=9383&sharedid=",
       "offers": [
         {
@@ -650,7 +690,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 4.99,
-      "displayOrder": 14,
+      "displayOrder": 15,
       "sourceUrl": "https://www.ulta.com/p/creaseless-hair-clips-pimprod2061183",
       "offers": [
         {
@@ -690,7 +730,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 4.99,
-      "displayOrder": 15,
+      "displayOrder": 16,
       "sourceUrl": "https://www.ulta.com/p/vanilla-fluff-lip-hand-keychain-pimprod2061162?sku=2658867&AID=164999&PID=5215914&CID=af_164999_5215914_&clickId=V%3Aw2u3Xc5xyZWb9VPdy6PWk7UkrRWry9ySm71o0&SubID=&utm_medium=affiliate&utm_source=5215914&utm_campaign=&utm_content=core&irgwc=1&afsrc=1",
       "offers": [
         {
@@ -730,7 +770,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 5.55,
-      "displayOrder": 16,
+      "displayOrder": 17,
       "sourceUrl": "https://www.walmart.com/ip/Squeeze-Crunchy-Soap-Squishy-Toys-Fun-Realistic-Stress-Ball-Fidget-Sensory-Gag-Gift-Party-Favours-Age3-White/20928602356?wmlspartner=wlpa&selectedSellerId=103143606&wmlspartner=wlpa&cn=FY25-ENTP-PMAX_cnv_dps_dsn_dis_ad_entp_e_n&gclsrc=aw.ds&adid=2222222229720928602356_103143606_6503998851_21407473164&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5804288147&wl11=online&wl12=20928602356_103143606&veh=sem&gad_source=4&gad_campaignid=21690411341&gbraid=0AAAAADmfBIqOSNwBXOdmGXuPsfA8LUDLf&gclid=CjwKCAiAt6_YBhA7EiwAeGntHJU62NcWOMSSF_99eYjjjuFovc8kA9oZ_u9198z2E4ulGiZxJcA6hBoCv6wQAvD_BwE",
       "offers": [
         {
@@ -770,7 +810,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 9.88,
-      "displayOrder": 17,
+      "displayOrder": 18,
       "sourceUrl": "https://www.walmart.com/ip/Crunchy-Mango-Squishy-Slow-Rising-Sensory-Fidget-for-Stress-Relief-Soft-Fruit-Squeeze-with-Satisfying-Texture-Desk-Calming-Aid/20676361707?wmlspartner=wlpa&selectedSellerId=103256182&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5856462873&wl11=online&wl12=20676361707_103256182&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHFStIN0Oui9AF3meMF-nGvm6VC8PoO3hn8qcQDIPJme6KXudiaGqtBoCo68QAvD_BwE",
       "offers": [
         {
@@ -810,7 +850,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 2.25,
-      "displayOrder": 18,
+      "displayOrder": 19,
       "sourceUrl": "https://www.ulta.com/p/hello-kitty-under-eye-patches-pimprod2050321",
       "offers": [
         {
@@ -850,7 +890,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 8.59,
-      "displayOrder": 19,
+      "displayOrder": 20,
       "sourceUrl": "https://www.walmart.com/ip/Adorable-Toothpaste-Shaped-Fun-Fidget-Toy-Soft-Squeeze-Novelty-for-Creative-Desktop-Decor-and-Fun-Gifting-Pink/20321355568?wmlspartner=wlpa&selectedSellerId=102816753&wmlspartner=wlpa&cn=FY25-ENTP-PMAX_cnv_dps_dsn_dis_ad_entp_e_n&gclsrc=aw.ds&adid=2222222229720321355568_102816753_6503998851_21407473164&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5588323777&wl11=online&wl12=20321355568_102816753&veh=sem&gad_source=4&gad_campaignid=21690411341&gbraid=0AAAAADmfBIqOSNwBXOdmGXuPsfA8LUDLf&gclid=CjwKCAiAt6_YBhA7EiwAeGntHDVGZ2nPiTTzlfWXrOmz6jUZ4jzN6uBowOtfB7QGFD01sA2sIxkPLxoCOU0QAvD_BwE",
       "offers": [
         {
@@ -876,5 +916,5 @@
       "updatedAt": "2026-11-29T21:36:08.717Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T21:51:16.274Z"
+  "lastUpdatedAt": "2026-11-29T22:10:18.900Z"
 }
