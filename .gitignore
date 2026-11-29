@@ -10,18 +10,26 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/blob-report
 
 # next.js
 /.next/
+/.next-static/
+/.next-root-owned-bak/
 /out/
 .dev-stash/
+.turbo/
 
 # production
 /build
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.log
 
 # debug
 npm-debug.log*
@@ -29,12 +37,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# env files (keep only the example template)
 .env
 .env.*
 !.env.example
 
-# vercel
+# vercel / hosting
 .vercel
 
 # typescript
@@ -48,7 +56,26 @@ next-env.d.ts
 !/data/backups/.gitkeep
 /data/tmp-test/
 
-# OS / editor
+# supabase local CLI leftovers
+/supabase/.temp/
+/supabase/.branches/
+
+# OS / editor / agent tooling
 .idea/
 .vscode/
+.cursor/
+.claude/
+.agent/
 *.swp
+*.swo
+*~
+
+# unused create-next-app starter assets (removed from tree; keep ignored if re-added)
+/public/next.svg
+/public/vercel.svg
+/public/file.svg
+/public/globe.svg
+/public/window.svg
+
+# unused large local reference art (not referenced by the app)
+public/Snowy*.png

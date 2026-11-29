@@ -225,7 +225,7 @@ export async function pingProductLivePrice(
         throw new Error("Live price found but no usable product URL");
       }
       const retailer =
-        sanitizeText(live.retailer, 80) ||
+        sanitizeText(live.retailer ?? "", 80) ||
         retailerFromUrl(offerUrl, product.brand || "Online retailer");
       return await persistLiveOffer({
         product,

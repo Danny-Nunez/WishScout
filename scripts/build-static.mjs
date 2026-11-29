@@ -69,10 +69,37 @@ async function ensurePublicWishlist() {
   await cp(source, dest);
 }
 
+/** Remove `.next`, or rename it aside if a prior `sudo next` left root-owned files. */
+async function clearNextCache() {
+  const nextDir = path.join(root, ".next");
+  const staticDir = path.join(root, ".next-static");
+  for (const dir of [nextDir, staticDir]) {
+    try {
+      await rm(dir, { recursive: true, force: true });
+    } catch (err) {
+      if (!err || err.code !== "EACCES") throw err;
+      const bak = `${dir}-root-owned-bak`;
+      await rm(bak, { recursive: true, force: true }).catch(() => {});
+      try {
+        await rename(dir, bak);
+        console.warn(
+          `Moved unwritable ${path.basename(dir)} → ${path.basename(bak)}. Run: sudo rm -rf ${path.basename(bak)}`,
+        );
+      } catch (renameErr) {
+        throw new Error(
+          `Cannot clear ${path.basename(dir)} (permission denied). Run: sudo rm -rf ${path.basename(dir)}`,
+          { cause: renameErr },
+        );
+      }
+    }
+  }
+}
+
 try {
   console.log("Preparing static export (excluding admin + API + middleware)…");
   await ensurePublicWishlist();
   await stashDevRoutes();
+  await clearNextCache();
   await runBuild();
   console.log("Static export complete → out/");
 } catch (error) {

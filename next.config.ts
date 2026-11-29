@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         output: "export" as const,
         images: { unoptimized: true },
         trailingSlash: true,
+        // Isolate from a possibly root-owned `.next` left by `sudo next dev`.
+        distDir: ".next-static",
+        // Skip stale `.next/dev` route validators left by `next dev` after
+        // admin/API routes are stashed for the static export.
+        typescript: { tsconfigPath: "tsconfig.static.json" },
       }
     : {
         images: { unoptimized: true },
