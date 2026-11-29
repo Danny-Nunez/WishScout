@@ -108,8 +108,8 @@
       ],
       "lastCheckedAt": "2026-11-29T21:08:41.897Z",
       "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
+      "reservedByName": "Franchesca",
+      "reservedAt": "2026-11-29T22:13:12.969Z",
       "createdAt": "2026-11-29T20:56:08.781Z",
       "updatedAt": "2026-11-29T21:08:41.897Z"
     },
@@ -506,20 +506,6 @@
       "sourceUrl": "https://www.ulta.com/p/cooling-water-jelly-tint-lip-cheek-blush-stain-pimprod2050543?sku=2634993",
       "offers": [
         {
-          "id": "d11f0e5b-6e1e-44e9-8cf7-48ec4d391454",
-          "retailer": "Sephora",
-          "price": 13,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.sephora.com/product/milk-makeup-cooling-water-jelly-tint-lip-cheek-blush-stain-P509414?country_switch=us&lang=en&skuId=2737013&om_mmc=ppc-GG_17791296877___2737013__9007912_c&country_switch=us&lang=en&gclsrc=aw.ds&gad_source=4&gad_campaignid=17798721731&gbraid=0AAAAADnIXb0HS4gFjiavaDiEUGo0AJ7uq&gclid=CjwKCAiAt6_YBhA7EiwAeGntHNDq3Bo05mwsD5WbOVhuU0-F-vDgHVNIqzrLODuNuIL4kTdoW97gVRoCEIYQAvD_BwE",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Sale price from Sephora",
-          "retrievedAt": "2026-11-29T21:00:30.709Z",
-          "isPreferred": true
-        },
-        {
           "id": "62164662-a4c4-46a7-920b-e8680a40963b",
           "retailer": "Ulta Beauty",
           "price": 26,
@@ -546,6 +532,20 @@
           "notes": "Reputable retailer",
           "retrievedAt": "2026-11-29T21:00:30.709Z",
           "isPreferred": false
+        },
+        {
+          "id": "d11f0e5b-6e1e-44e9-8cf7-48ec4d391454",
+          "retailer": "Ulta",
+          "price": 13,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.ulta.com/p/cooling-water-jelly-tint-lip-cheek-blush-stain-pimprod2050543?sku=2634993",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Sale price from Sephora",
+          "retrievedAt": "2026-11-29T21:00:30.709Z",
+          "isPreferred": true
         }
       ],
       "lastCheckedAt": null,
@@ -916,5 +916,5 @@
       "updatedAt": "2026-11-29T21:36:08.717Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T22:10:18.900Z"
+  "lastUpdatedAt": "2026-11-29T22:19:35.615Z"
 }

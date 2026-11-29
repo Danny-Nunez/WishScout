@@ -199,19 +199,79 @@ export async function PATCH(request: Request) {
         (await downloadProductImage(imageUrl, current.id)) ?? sanitizeUrl(imageUrl) ?? imageUrl;
     }
 
+    const nextSourceUrl =
+      body.patch.sourceUrl === undefined
+        ? current.sourceUrl
+        : sanitizeUrl(body.patch.sourceUrl) ?? body.patch.sourceUrl;
+    const sourceUrlChanged =
+      body.patch.sourceUrl !== undefined &&
+      (nextSourceUrl ?? null) !== (current.sourceUrl ?? null);
+
     const product = CatalogProductSchema.parse({
       ...current,
       ...body.patch,
       imageUrl,
-      sourceUrl:
-        body.patch.sourceUrl === undefined
-          ? current.sourceUrl
-          : sanitizeUrl(body.patch.sourceUrl) ?? body.patch.sourceUrl,
+      sourceUrl: nextSourceUrl,
       id: current.id,
       createdAt: current.createdAt,
       updatedAt: nowIso(),
     });
     await repos.products.upsert(product);
+
+    // Public buy links use the preferred offer URL, not products.source_url.
+    // Keep that offer in sync when the catalog product URL is edited.
+    if (sourceUrlChanged && nextSourceUrl) {
+      const stamp = nowIso();
+      const offers = (await repos.productOffers.list()).filter(
+        (offer) => offer.productId === product.id,
+      );
+      const preferred =
+        offers.find((offer) => offer.isPreferred) ??
+        offers.find((offer) => offer.condition === "new") ??
+        offers[0] ??
+        null;
+      const retailer = retailerFromUrl(
+        nextSourceUrl,
+        product.brand?.trim() || preferred?.retailer || "Online retailer",
+      );
+
+      if (preferred) {
+        await repos.productOffers.upsert({
+          ...preferred,
+          url: nextSourceUrl,
+          retailer,
+          isPreferred: true,
+          updatedAt: stamp,
+        });
+        for (const offer of offers) {
+          if (offer.id === preferred.id || !offer.isPreferred) continue;
+          await repos.productOffers.upsert({
+            ...offer,
+            isPreferred: false,
+            updatedAt: stamp,
+          });
+        }
+      } else {
+        await repos.productOffers.upsert({
+          id: newId(),
+          productId: product.id,
+          retailer,
+          price: product.originalPrice ?? null,
+          shipping: null,
+          currency: "USD",
+          url: nextSourceUrl,
+          inStock: null,
+          condition: "new",
+          matchConfidence: "unverified",
+          notes: "Updated from product catalog URL",
+          isPreferred: true,
+          approved: true,
+          retrievedAt: stamp,
+          createdAt: stamp,
+          updatedAt: stamp,
+        });
+      }
+    }
 
     if (body.preferredSize !== undefined || body.preferredColor !== undefined) {
       const items = await repos.wishlistItems.list();

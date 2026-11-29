@@ -26,14 +26,16 @@ export function computeLowestPrice(product: Product): number | null {
 
 /** Source/preferred retailer first, otherwise the cheapest new offer. */
 export function computeDisplayOffer(product: Product): RetailerOffer | null {
-  const preferred = product.offers.find(
-    (o) => o.isPreferred && o.condition === "new" && o.price != null,
-  );
+  const preferred =
+    product.offers.find((o) => o.isPreferred && o.condition === "new") ??
+    product.offers.find((o) => o.isPreferred);
   if (preferred) return preferred;
   return (
     sortOffersByPrice(product.offers).find(
       (o) => o.condition === "new" && o.price != null,
-    ) ?? null
+    ) ??
+    sortOffersByPrice(product.offers)[0] ??
+    null
   );
 }
 

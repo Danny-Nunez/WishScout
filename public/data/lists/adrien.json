@@ -21,12 +21,12 @@
   "products": [
     {
       "id": "fc899940-df3c-4cbd-99aa-b8c3fc9e72df",
-      "name": "UGG Tasman II - Men's | Foot Locker",
+      "name": "UGG Tasman II - Men's",
       "description": "Effortlessly stylish and endlessly wearable, the UGG Tasman II is built to move with you. Crafted with a premium suede upper, these clogs deliver the perfect blend of laid-back style and cozy comfort. The outsole is made from either sugarcane EVA—a more sustainable alternative that helps reduce reliance on petroleum—or Treadlite by UGG, known for its lightweight feel and long-lasting durability. The heat-embossed The UGG logo completes the look with its signature charm. From slow mornings to spontaneous errands, the UGG Tasman II is your go-to for comfort that never compromises on style.",
       "imageUrl": "https://assets.footlocker.com/is/image/FLDM/74671BLK_03?$tile500jpg$=true&fmt=png-alpha",
       "category": "Shoes",
-      "priority": "medium",
-      "isTopWish": false,
+      "priority": "top",
+      "isTopWish": true,
       "preferredColor": "Black",
       "preferredSize": "M 9.0",
       "preferredVariation": null,
@@ -35,57 +35,191 @@
       "upc": null,
       "originalPrice": 130,
       "displayOrder": 0,
-      "sourceUrl": "https://www.footlocker.com/product/~/74671BLK.html",
+      "sourceUrl": "https://www.footlocker.com/product/ugg-tasman-ii-mens/74671BLK.html",
       "offers": [
         {
-          "id": "92148237-2454-4f45-a719-476b5c3aa8ab",
-          "retailer": "Foot Locker",
-          "price": 69.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.footlocker.com/en/product/~/55375070.html",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Tasman II Nubuck, discounted",
-          "retrievedAt": "2026-11-29T20:58:23.060Z",
-          "isPreferred": true
-        },
-        {
           "id": "aed52f9c-b862-4f47-a05b-b4f93952c4ab",
-          "retailer": "Footlocker",
+          "retailer": "Foot Locker",
           "price": 130,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.footlocker.com/product/~/74671BLK.html",
+          "url": "https://www.footlocker.com/product/ugg-tasman-ii-mens/74671BLK.html",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T20:58:23.060Z",
-          "isPreferred": false
-        },
-        {
-          "id": "f88eb1b0-65a8-4e79-86ea-cfb5ddaa3038",
-          "retailer": "Foot Locker",
-          "price": 130,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.footlocker.com/product/~/4671BLRR.html",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Red/Black",
-          "retrievedAt": "2026-11-29T20:58:23.060Z",
-          "isPreferred": false
+          "notes": "Black — current Foot Locker list price",
+          "retrievedAt": "2026-11-29T22:19:33.712Z",
+          "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:58:23.060Z",
+      "lastCheckedAt": "2026-11-29T22:19:33.712Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T16:50:34.924Z",
-      "updatedAt": "2026-11-29T20:58:23.060Z"
+      "updatedAt": "2026-11-29T22:19:33.712Z"
+    },
+    {
+      "id": "327ce63b-d8a4-4b89-99c5-a6d733ba9381",
+      "name": "Pokemon TCG: 30th Celebration Elite Trainer Box",
+      "description": "Celebrating 30 Years of Pokémon! Commemorate 30 years of joy with fan-favorite Pokémon spanning three dazzling decades! Celebrate this magnificent milestone with the mighty presences of Mewtwo ex and Mew ex, followed by a wealth of allies like Umbreon ex, Salamence ex, and Greninja ex. Plus, there are 30 reasons to honor Pikachu, as each booster pack contains one—with 30 unique variations to collect as Pikachu rare cards! And, whether you’re looking forward to a glittering future or taking a nostalgic look at a storied past, there are a host of treasures to find and secrets to reveal in the Pokémon TCG: 30th Celebration!",
+      "imageUrl": "https://i5.walmartimages.com/seo/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box_116d57ed-c918-44ba-86c2-c816d3ba1995.9221e464c3d285577bf214b48bab4b7f.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF",
+      "category": "Toys",
+      "priority": "top",
+      "isTopWish": true,
+      "preferredColor": null,
+      "preferredSize": null,
+      "preferredVariation": null,
+      "brand": "Pokemon",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 237.98,
+      "displayOrder": 1,
+      "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221?wmlspartner=wlpa&selectedSellerId=101535360&adid=2222222229220640569221_10001554709_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20640569221_10001554709&wl14=Pok%C3%A9mon%2030th%20Celebration%20Elite%20Trainer%20Box&veh=sem&gclid=e131d3daadc615e96678b8d6d234fa3e&gclsrc=3p.ds&msclkid=e131d3daadc615e96678b8d6d234fa3e",
+      "offers": [
+        {
+          "id": "38397cde-f109-4918-96cf-710e632f7cac",
+          "retailer": "Walmart",
+          "price": 69.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221?wmlspartner=wlpa&selectedSellerId=101535360&adid=2222222229220640569221_10001554709_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20640569221_10001554709&wl14=Pok%C3%A9mon%2030th%20Celebration%20Elite%20Trainer%20Box&veh=sem&gclid=e131d3daadc615e96678b8d6d234fa3e&gclsrc=3p.ds&msclkid=e131d3daadc615e96678b8d6d234fa3e",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": null,
+          "retrievedAt": "2026-11-29T20:58:37.304Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T20:58:37.304Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T19:43:15.035Z",
+      "updatedAt": "2026-11-29T20:58:37.304Z"
+    },
+    {
+      "id": "4c3fc745-b8b9-435d-979e-111933cd691f",
+      "name": "Fear of God Essentials Classic Full Zip Hoodie",
+      "description": "Relaxed fit, soft knit full-zip hoodie for casual wear.",
+      "imageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/products/4c3fc745-b8b9-435d-979e-111933cd691f-dd6443f3.webp",
+      "category": "Clothing",
+      "priority": "top",
+      "isTopWish": true,
+      "preferredColor": "44444h76g6",
+      "preferredSize": "M",
+      "preferredVariation": null,
+      "brand": "Fear of God Essentials",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 170,
+      "displayOrder": 2,
+      "sourceUrl": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
+      "offers": [
+        {
+          "id": "25ca5664-9fc4-41dc-ac3f-4e7be18a5446",
+          "retailer": "Nordstrom",
+          "price": 170,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-29T20:59:42.972Z",
+          "isPreferred": false
+        },
+        {
+          "id": "e7882db1-816c-4961-9dca-128fe6e4e302",
+          "retailer": "Walmart",
+          "price": 230,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/17844414260?utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "XL only, Desert Sand color",
+          "retrievedAt": "2026-11-29T20:59:42.972Z",
+          "isPreferred": false
+        },
+        {
+          "id": "2a484f63-02e1-4760-8974-1da510f959be",
+          "retailer": "Nordstrom",
+          "price": 160,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Limited sizes, Concrete Heather/Dark Concrete colors",
+          "retrievedAt": "2026-11-29T20:59:42.972Z",
+          "isPreferred": true
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T20:59:42.972Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T20:08:03.364Z",
+      "updatedAt": "2026-11-29T20:59:42.972Z"
+    },
+    {
+      "id": "0dd4ec62-910e-415e-9403-be3974161ac2",
+      "name": "DualSense Wireless Controller for PlayStation 5 - Gray Camo",
+      "description": "Read reviews and buy DualSense Wireless Controller for PlayStation 5 - Gray Camo at Target. Choose from contactless Same Day Delivery, Drive Up and more.",
+      "imageUrl": "https://target.scene7.com/is/image/Target/GUEST_390420dd-ec06-464e-874e-b5891a1fb2c5",
+      "category": "Electronics",
+      "priority": "top",
+      "isTopWish": true,
+      "preferredColor": "Gray",
+      "preferredSize": null,
+      "preferredVariation": null,
+      "brand": "Sony",
+      "modelNumber": null,
+      "upc": null,
+      "originalPrice": 74.99,
+      "displayOrder": 3,
+      "sourceUrl": "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-87650533",
+      "offers": [
+        {
+          "id": "0b902b98-3592-485b-8ab1-b6fb5abadfac",
+          "retailer": "Target",
+          "price": 54.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-87650533",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "On sale today — was 74.99",
+          "retrievedAt": "2026-11-29T21:02:05.233Z",
+          "isPreferred": true
+        },
+        {
+          "id": "661824dd-f4b3-4657-9ebc-5879a05a25bc",
+          "retailer": "Best Buy",
+          "price": 74.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/sony-playstation-5-dualsense-wireless-controller-gray-camouflage/6522931",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": null,
+          "retrievedAt": "2026-11-29T21:02:05.233Z",
+          "isPreferred": false
+        }
+      ],
+      "lastCheckedAt": "2026-11-29T21:02:05.233Z",
+      "isDemo": false,
+      "reservedByName": null,
+      "reservedAt": null,
+      "createdAt": "2026-11-29T17:01:02.449Z",
+      "updatedAt": "2026-11-29T21:02:05.233Z"
     },
     {
       "id": "e240b9a8-db00-4a24-ad08-467ee52445e7",
@@ -102,7 +236,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 25,
-      "displayOrder": 1,
+      "displayOrder": 4,
       "sourceUrl": "https://www.target.com/p/25-sony-playstation-gift-card-online/-/A-93522867",
       "offers": [
         {
@@ -184,60 +318,6 @@
       "updatedAt": "2026-11-29T21:01:54.102Z"
     },
     {
-      "id": "0dd4ec62-910e-415e-9403-be3974161ac2",
-      "name": "DualSense Wireless Controller for PlayStation 5 - Gray Camo",
-      "description": "Read reviews and buy DualSense Wireless Controller for PlayStation 5 - Gray Camo at Target. Choose from contactless Same Day Delivery, Drive Up and more.",
-      "imageUrl": "https://target.scene7.com/is/image/Target/GUEST_390420dd-ec06-464e-874e-b5891a1fb2c5",
-      "category": "Electronics",
-      "priority": "medium",
-      "isTopWish": false,
-      "preferredColor": "Gray",
-      "preferredSize": null,
-      "preferredVariation": null,
-      "brand": "Sony",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 74.99,
-      "displayOrder": 2,
-      "sourceUrl": "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-87650533",
-      "offers": [
-        {
-          "id": "0b902b98-3592-485b-8ab1-b6fb5abadfac",
-          "retailer": "Target",
-          "price": 54.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-87650533",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "On sale today — was 74.99",
-          "retrievedAt": "2026-11-29T21:02:05.233Z",
-          "isPreferred": true
-        },
-        {
-          "id": "661824dd-f4b3-4657-9ebc-5879a05a25bc",
-          "retailer": "Best Buy",
-          "price": 74.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.bestbuy.com/product/sony-playstation-5-dualsense-wireless-controller-gray-camouflage/6522931",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T21:02:05.233Z",
-          "isPreferred": false
-        }
-      ],
-      "lastCheckedAt": "2026-11-29T21:02:05.233Z",
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T17:01:02.449Z",
-      "updatedAt": "2026-11-29T21:02:05.233Z"
-    },
-    {
       "id": "6142cf7d-ae37-4353-b8c5-4c7049e41530",
       "name": "Studio by Supervsn Camo Full Zip Hoodie",
       "description": "The Camo Full Zip Hoodie from Studio by Supervsn makes for the perfect layering piece. It has a hooded neckline, long sleeves, side pockets, a cool camo print, and a full zip closure for the perfect amount of warmth.",
@@ -252,7 +332,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 99.44,
-      "displayOrder": 3,
+      "displayOrder": 5,
       "sourceUrl": "https://www.pacsun.com/studio-by-supervsn/camo-full-zip-hoodie-0192603070001.html",
       "offers": [
         {
@@ -292,7 +372,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 64.95,
-      "displayOrder": 4,
+      "displayOrder": 6,
       "sourceUrl": "https://www.pacsun.com/pacsun/washed-black%C2%A0full-zip-hoodie-0193522800034.html",
       "offers": [
         {
@@ -332,7 +412,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 139.99,
-      "displayOrder": 5,
+      "displayOrder": 7,
       "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-Mega-Evolution-Delta-Reign-Elite-Trainer-Box/20964873413?wmlspartner=wlpa&selectedSellerId=102720283&adid=2222222229220964873413_10002739702_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20964873413_10002739702&wl14=Brand%20Shop%20Directory%20Pokemon%20TCG%20Mega%20Evolution%20Delta%20Reign%20Elite%20Trainer%20Box&veh=sem&gclid=c3d19f4341e113294ec9f44f2ff0862d&gclsrc=3p.ds&msclkid=c3d19f4341e113294ec9f44f2ff0862d",
       "offers": [
         {
@@ -372,7 +452,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 75,
-      "displayOrder": 6,
+      "displayOrder": 8,
       "sourceUrl": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080&camp=CSE:DSG_2302793343339_pla_aud-1919512009086:pla-2302793343339_148857915304_18513984652&segment=&gclsrc=aw.ds&gad_source=4&gad_campaignid=18513984652&gbraid=0AAAAADv4bTY7DFuYPTzSVqEcn8tN67nhW&gclid=CjwKCAiAt6_YBhA7EiwAeGntHKtgYjUbISTsr9m3GpznTsE-Tu5IbHSiPPiR1vNSUSJp57iS-P3xdxoCR6cQAvD_BwE",
       "offers": [
         {
@@ -381,7 +461,7 @@
           "price": 49.98,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080",
+          "url": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080&camp=CSE:DSG_2302793343339_pla_aud-1919512009086:pla-2302793343339_148857915304_18513984652&segment=&gclsrc=aw.ds&gad_source=4&gad_campaignid=18513984652&gbraid=0AAAAADv4bTY7DFuYPTzSVqEcn8tN67nhW&gclid=CjwKCAiAt6_YBhA7EiwAeGntHKtgYjUbISTsr9m3GpznTsE-Tu5IbHSiPPiR1vNSUSJp57iS-P3xdxoCR6cQAvD_BwE",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
@@ -426,7 +506,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 109.99,
-      "displayOrder": 7,
+      "displayOrder": 9,
       "sourceUrl": "https://www.walmart.com/ip/UPGO-Adjustable-Dumbbell-Set-50lb-Free-Weight-Set-Connector-Bar-6-1-Workout-Gear-Dumbbell-Kettlebell-Barbell-Push-Handle-Home-Gym-Fitness-Exercise/5733399512",
       "offers": [
         {
@@ -466,7 +546,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 220,
-      "displayOrder": 8,
+      "displayOrder": 10,
       "sourceUrl": "https://stockx.com/air-jordan-4-retro-og-flight-club?size=9",
       "offers": [
         {
@@ -492,46 +572,6 @@
       "updatedAt": "2026-11-29T20:58:32.233Z"
     },
     {
-      "id": "327ce63b-d8a4-4b89-99c5-a6d733ba9381",
-      "name": "Pokemon TCG: 30th Celebration Elite Trainer Box",
-      "description": "Celebrating 30 Years of Pokémon! Commemorate 30 years of joy with fan-favorite Pokémon spanning three dazzling decades! Celebrate this magnificent milestone with the mighty presences of Mewtwo ex and Mew ex, followed by a wealth of allies like Umbreon ex, Salamence ex, and Greninja ex. Plus, there are 30 reasons to honor Pikachu, as each booster pack contains one—with 30 unique variations to collect as Pikachu rare cards! And, whether you’re looking forward to a glittering future or taking a nostalgic look at a storied past, there are a host of treasures to find and secrets to reveal in the Pokémon TCG: 30th Celebration!",
-      "imageUrl": "https://i5.walmartimages.com/seo/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box_116d57ed-c918-44ba-86c2-c816d3ba1995.9221e464c3d285577bf214b48bab4b7f.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF",
-      "category": "Toys",
-      "priority": "medium",
-      "isTopWish": false,
-      "preferredColor": null,
-      "preferredSize": null,
-      "preferredVariation": null,
-      "brand": "Pokemon",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 237.98,
-      "displayOrder": 9,
-      "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221?wmlspartner=wlpa&selectedSellerId=101535360&adid=2222222229220640569221_10001554709_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20640569221_10001554709&wl14=Pok%C3%A9mon%2030th%20Celebration%20Elite%20Trainer%20Box&veh=sem&gclid=e131d3daadc615e96678b8d6d234fa3e&gclsrc=3p.ds&msclkid=e131d3daadc615e96678b8d6d234fa3e",
-      "offers": [
-        {
-          "id": "38397cde-f109-4918-96cf-710e632f7cac",
-          "retailer": "Walmart",
-          "price": 69.97,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:58:37.304Z",
-          "isPreferred": true
-        }
-      ],
-      "lastCheckedAt": "2026-11-29T20:58:37.304Z",
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T19:43:15.035Z",
-      "updatedAt": "2026-11-29T20:58:37.304Z"
-    },
-    {
       "id": "b4e94ac1-cd5d-40b5-b0ad-12ba67895266",
       "name": "Pokemon TCG: Mega Evolution - Pitch Black Booster Display Box",
       "description": "Pokémon Mega Evolution - Pitch Black box in English from Pokémon, offered as 1 box. This listing identifies the Mega Evolution - Pitch Black set in a box configuration, with UPC 0196214157514 and MPN 196214157514. A clean fit for collectors looking for Pokémon Mega Evolution material in the Pitch Black release, with the product details kept clear for easy reference.",
@@ -546,7 +586,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 229.99,
-      "displayOrder": 10,
+      "displayOrder": 11,
       "sourceUrl": "https://www.walmart.com/ip/Pok-mon-TCG-Mega-Evolution-Pitch-Black-Booster-Box-ME05/20140716298?wmlspartner=wlpa&selectedSellerId=102720283&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5559389986&wl11=online&wl12=20140716298_102720283&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHCuOAYyp07XcJbsgPSiJ_VTaUs7XR1lnR7k4Z9h-6aUARbDyNTjJyRoCYl4QAvD_BwE",
       "offers": [
         {
@@ -600,7 +640,7 @@
       "modelNumber": null,
       "upc": null,
       "originalPrice": 63.99,
-      "displayOrder": 11,
+      "displayOrder": 12,
       "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Booster-Bundle/20638470762?wmlspartner=wlpa&selectedSellerId=101333822&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=736767788&wl11=online&wl12=20638470762_101333822&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHAvYVsAvuGNDyQVHNyWcoRlv7W08mCMaGFBz0533E0YuNsUH9IvE5RoCfNgQAvD_BwE",
       "offers": [
         {
@@ -620,78 +660,10 @@
       ],
       "lastCheckedAt": "2026-11-29T20:59:26.708Z",
       "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
+      "reservedByName": "Lisa",
+      "reservedAt": "2026-11-29T22:19:21.056Z",
       "createdAt": "2026-11-29T19:57:53.002Z",
       "updatedAt": "2026-11-29T20:59:26.708Z"
-    },
-    {
-      "id": "4c3fc745-b8b9-435d-979e-111933cd691f",
-      "name": "Fear of God Essentials Classic Full Zip Hoodie",
-      "description": "Relaxed fit, soft knit full-zip hoodie for casual wear.",
-      "imageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/products/4c3fc745-b8b9-435d-979e-111933cd691f-dd6443f3.webp",
-      "category": "Clothing",
-      "priority": "medium",
-      "isTopWish": false,
-      "preferredColor": "44444h76g6",
-      "preferredSize": "M",
-      "preferredVariation": null,
-      "brand": "Fear of God Essentials",
-      "modelNumber": null,
-      "upc": null,
-      "originalPrice": 170,
-      "displayOrder": 12,
-      "sourceUrl": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
-      "offers": [
-        {
-          "id": "2a484f63-02e1-4760-8974-1da510f959be",
-          "retailer": "Shopbop",
-          "price": 160,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.shopbop.cdn.amazon.com/signature-classic-full-zip-hoodie/vp/v%3D1/1546136445.htm?breadcrumb=Shop+Women%27s%3EBlack+Friday+Sale%3EMen%3EClothing&colorSin=2099636375&fm=browse-page-web&folderID=67960&os=false&utm_source=openai",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "medium",
-          "notes": "Limited sizes, Concrete Heather/Dark Concrete colors",
-          "retrievedAt": "2026-11-29T20:59:42.972Z",
-          "isPreferred": true
-        },
-        {
-          "id": "25ca5664-9fc4-41dc-ac3f-4e7be18a5446",
-          "retailer": "Nordstrom",
-          "price": 170,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T20:59:42.972Z",
-          "isPreferred": false
-        },
-        {
-          "id": "e7882db1-816c-4961-9dca-128fe6e4e302",
-          "retailer": "Walmart",
-          "price": 230,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.walmart.com/ip/17844414260?utm_source=openai",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "medium",
-          "notes": "XL only, Desert Sand color",
-          "retrievedAt": "2026-11-29T20:59:42.972Z",
-          "isPreferred": false
-        }
-      ],
-      "lastCheckedAt": "2026-11-29T20:59:42.972Z",
-      "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
-      "createdAt": "2026-11-29T20:08:03.364Z",
-      "updatedAt": "2026-11-29T20:59:42.972Z"
     },
     {
       "id": "99fa8643-9931-4d0c-bc99-08bb89a04b73",
@@ -798,11 +770,11 @@
       ],
       "lastCheckedAt": "2026-11-29T20:59:52.776Z",
       "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
+      "reservedByName": "Franchesca",
+      "reservedAt": "2026-11-29T22:11:39.747Z",
       "createdAt": "2026-11-29T20:12:38.142Z",
       "updatedAt": "2026-11-29T20:59:52.776Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T21:09:00.636Z"
+  "lastUpdatedAt": "2026-11-29T22:19:37.076Z"
 }
