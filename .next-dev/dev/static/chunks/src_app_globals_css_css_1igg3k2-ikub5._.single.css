@@ -1398,6 +1398,10 @@
     cursor: default;
   }
 
+  .cursor-grab {
+    cursor: grab;
+  }
+
   .cursor-pointer {
     cursor: pointer;
   }
@@ -1992,6 +1996,16 @@
 
   .bg-pine-soft {
     background-color: var(--pine-soft);
+  }
+
+  .bg-pine-soft\/40 {
+    background-color: var(--pine-soft);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-pine-soft\/40 {
+      background-color: color-mix(in oklab, var(--pine-soft) 40%, transparent);
+    }
   }
 
   .bg-pine\/10 {
@@ -2689,6 +2703,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .opacity-60 {
+    opacity: .6;
+  }
+
   .opacity-90 {
     opacity: .9;
   }
@@ -2762,6 +2780,11 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .ring-\[\#f3e7c0\]\/25 {
     --tw-ring-color: #f3e7c040;
   }
@@ -2769,6 +2792,20 @@
   @supports (color: lab(0% 0 0)) {
     .ring-\[\#f3e7c0\]\/25 {
       --tw-ring-color: lab(91.8745% -.29856 20.6162 / .25);
+    }
+  }
+
+  .ring-pine {
+    --tw-ring-color: var(--pine);
+  }
+
+  .ring-pine\/30 {
+    --tw-ring-color: var(--pine);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .ring-pine\/30 {
+      --tw-ring-color: color-mix(in oklab, var(--pine) 30%, transparent);
     }
   }
 
@@ -2997,6 +3034,10 @@
     .hover\:underline:hover {
       text-decoration-line: underline;
     }
+  }
+
+  .active\:cursor-grabbing:active {
+    cursor: grabbing;
   }
 
   .enabled\:active\:scale-\[0\.98\]:enabled:active {

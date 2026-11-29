@@ -1,9 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, Check, Loader2, Plus, Star, Trash2, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  GripVertical,
+  Loader2,
+  Plus,
+  Star,
+  Trash2,
+  X,
+} from "lucide-react";
 import type { WishlistItemView, WishlistWithProfile } from "@/lib/services/wishlist";
 import { formatUsd, computeLowestPrice } from "@/lib/pricing/calculate";
 import type { Product } from "@/lib/schemas/wishlist";
@@ -70,6 +80,10 @@ export function WishlistManager({
   const [releasingId, setReleasingId] = useState<string | null>(null);
   const [movingId, setMovingId] = useState<string | null>(null);
   const [movingDir, setMovingDir] = useState<-1 | 1 | null>(null);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [dragEnabled, setDragEnabled] = useState(false);
+  const dragIdRef = useRef<string | null>(null);
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "danger" } | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -127,14 +141,8 @@ export function WishlistManager({
     }
   }
 
-  async function move(index: number, dir: -1 | 1) {
-    const target = index + dir;
-    if (target < 0 || target >= items.length || movingId) return;
-    const itemId = items[index]?.item.id;
-    if (!itemId) return;
+  async function saveOrder(ordered: WishlistItemView[], itemId: string, dir: -1 | 1 | null = null) {
     const previous = items;
-    const ordered = [...items];
-    [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
     setItems(ordered);
     setMovingId(itemId);
     setMovingDir(dir);
@@ -152,6 +160,62 @@ export function WishlistManager({
       setMovingId(null);
       setMovingDir(null);
     }
+  }
+
+  async function move(index: number, dir: -1 | 1) {
+    const target = index + dir;
+    if (target < 0 || target >= items.length || movingId) return;
+    const itemId = items[index]?.item.id;
+    if (!itemId) return;
+    const ordered = [...items];
+    [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
+    await saveOrder(ordered, itemId, dir);
+  }
+
+  function onDragStart(event: DragEvent<HTMLLIElement>, itemId: string) {
+    if (movingId) {
+      event.preventDefault();
+      return;
+    }
+    dragIdRef.current = itemId;
+    setDraggingId(itemId);
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", itemId);
+  }
+
+  function onDragOver(event: DragEvent<HTMLLIElement>, itemId: string) {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    if (dragOverId !== itemId) setDragOverId(itemId);
+  }
+
+  function onDragLeave(itemId: string) {
+    if (dragOverId === itemId) setDragOverId(null);
+  }
+
+  async function onDrop(event: DragEvent<HTMLLIElement>, targetId: string) {
+    event.preventDefault();
+    const sourceId = dragIdRef.current || event.dataTransfer.getData("text/plain");
+    setDraggingId(null);
+    setDragOverId(null);
+    dragIdRef.current = null;
+    if (!sourceId || sourceId === targetId || movingId) return;
+
+    const from = items.findIndex((v) => v.item.id === sourceId);
+    const to = items.findIndex((v) => v.item.id === targetId);
+    if (from < 0 || to < 0 || from === to) return;
+
+    const ordered = [...items];
+    const [moved] = ordered.splice(from, 1);
+    ordered.splice(to, 0, moved);
+    await saveOrder(ordered, sourceId, null);
+  }
+
+  function onDragEnd() {
+    dragIdRef.current = null;
+    setDraggingId(null);
+    setDragOverId(null);
+    setDragEnabled(false);
   }
 
   async function createPerson(e: React.FormEvent) {
@@ -288,21 +352,60 @@ export function WishlistManager({
 
       {error ? <p className="text-sm text-danger">{error}</p> : null}
       {notice ? <p className="text-sm font-semibold text-ok">{notice}</p> : null}
+      <p className="text-xs text-muted">Drag the grip handle to reorder, or use the arrows.</p>
 
       <ul className="space-y-3">
         {items.map((view, index) => {
           const product = asPublicProduct(view);
+          const isDragging = draggingId === view.item.id;
+          const isDragOver = dragOverId === view.item.id && draggingId !== view.item.id;
           return (
             <li
               key={view.item.id}
-              className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-white p-4"
+              draggable={dragEnabled && !movingId}
+              onDragStart={(event) => onDragStart(event, view.item.id)}
+              onDragOver={(event) => onDragOver(event, view.item.id)}
+              onDragLeave={() => onDragLeave(view.item.id)}
+              onDrop={(event) => void onDrop(event, view.item.id)}
+              onDragEnd={onDragEnd}
+              className={`flex flex-wrap items-center gap-3 rounded-2xl border bg-white p-4 transition sm:gap-4 ${
+                isDragging
+                  ? "border-pine opacity-60 shadow-md"
+                  : isDragOver
+                    ? "border-pine border-dashed bg-pine-soft/40"
+                    : "border-border"
+              } ${movingId === view.item.id ? "ring-2 ring-pine/30" : ""}`}
             >
+              <button
+                type="button"
+                disabled={movingId !== null}
+                title="Drag to reorder"
+                aria-label={`Drag to reorder ${view.product.name}`}
+                className="inline-flex h-10 w-8 shrink-0 cursor-grab items-center justify-center rounded-lg text-muted hover:bg-ivory active:cursor-grabbing disabled:cursor-wait disabled:opacity-50"
+                onMouseDown={() => {
+                  if (!movingId) setDragEnabled(true);
+                }}
+                onTouchStart={() => {
+                  if (!movingId) setDragEnabled(true);
+                }}
+                onMouseUp={() => setDragEnabled(false)}
+                onMouseLeave={() => {
+                  if (!draggingId) setDragEnabled(false);
+                }}
+              >
+                {movingId === view.item.id && movingDir === null ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-pine" aria-hidden />
+                ) : (
+                  <GripVertical className="h-5 w-5" aria-hidden />
+                )}
+              </button>
               <div className="relative h-20 w-20 overflow-hidden rounded-xl bg-ivory">
                 <Image
                   src={view.product.imageUrl || "/images/decorations/profile-placeholder.svg"}
                   alt=""
                   fill
                   className="object-cover"
+                  draggable={false}
                 />
               </div>
               <div className="min-w-0 flex-1">
