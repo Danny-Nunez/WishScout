@@ -6,6 +6,7 @@ import { isSafeHttpUrl, sanitizeText, sanitizeUrl } from "@/lib/security/sanitiz
 import { isPrivateIp } from "@/lib/url/ssrf";
 import { estimateRequestCost, calculateActualCost } from "@/lib/ai/pricing";
 import { extractProductMetadata } from "@/lib/url/extract-metadata";
+import { pricesFromTargetHtml, targetTcinFromUrl } from "@/lib/url/target-price";
 
 describe("wishlist schema", () => {
   it("validates the sample wishlist JSON", () => {
@@ -79,5 +80,23 @@ describe("metadata extraction", () => {
     const meta = extractProductMetadata(html, "https://shop.example.com/og");
     expect(meta.name).toBe("OG Product");
     expect(meta.price).toBe(12.5);
+  });
+
+  it("reads Target current_retail / reg_retail from embedded JSON", () => {
+    const html = `<html><body>
+      <script>window.__PRELOADED={"current_retail":74.99,"reg_retail":79.99,"formatted_current_price":"$74.99"}</script>
+    </body></html>`;
+    const meta = extractProductMetadata(
+      html,
+      "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-94614674",
+    );
+    expect(meta.price).toBe(74.99);
+    expect(meta.listPrice).toBe(79.99);
+    expect(
+      targetTcinFromUrl(
+        "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-94614674",
+      ),
+    ).toBe("94614674");
+    expect(pricesFromTargetHtml(html)).toEqual({ salePrice: 74.99, listPrice: 79.99 });
   });
 });

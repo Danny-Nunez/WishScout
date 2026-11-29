@@ -218,14 +218,19 @@ function metaContent($: cheerio.CheerioAPI, ...keys: string[]): string | null {
 }
 
 function fromEmbeddedJsonPrices(html: string): { price: number | null; listPrice: number | null } {
-  // Walmart and similar SPA pages embed prices in JSON blobs.
+  // Walmart / Target / similar SPA pages embed prices in JSON blobs.
   const current =
     html.match(/"currentPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
-    html.match(/"priceDisplay"\s*:\s*"\$([\d.]+)"/i);
+    html.match(/"priceDisplay"\s*:\s*"\$([\d.]+)"/i) ||
+    html.match(/"current_retail"\s*:\s*([\d.]+)/i) ||
+    html.match(/"formatted_current_price"\s*:\s*"\$([\d.]+)"/i);
   const was =
     html.match(/"wasPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
     html.match(/"comparisonPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
-    html.match(/"listPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i);
+    html.match(/"listPrice"\s*:\s*\{\s*"price"\s*:\s*([\d.]+)/i) ||
+    html.match(/"reg_retail"\s*:\s*([\d.]+)/i) ||
+    html.match(/"formatted_comparison_price"\s*:\s*"\$([\d.]+)"/i) ||
+    html.match(/"regular_retail"\s*:\s*([\d.]+)/i);
   return {
     price: parsePrice(current?.[1] ?? null),
     listPrice: parsePrice(was?.[1] ?? null),

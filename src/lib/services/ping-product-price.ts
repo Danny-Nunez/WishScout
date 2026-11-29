@@ -3,6 +3,7 @@ import { newId, nowIso, type CatalogProduct } from "@/lib/schemas/collections";
 import { extractProductMetadata } from "@/lib/url/extract-metadata";
 import { safeFetchText } from "@/lib/url/fetch-safe";
 import { retailerFromUrl } from "@/lib/url/retailer-from-url";
+import { fetchTargetLivePrice, targetTcinFromUrl } from "@/lib/url/target-price";
 import { findOffersForProduct, lookupLivePriceForProduct } from "@/lib/ai/operations";
 import { sanitizeText, sanitizeUrl } from "@/lib/security/sanitize";
 
@@ -140,6 +141,33 @@ export async function pingProductLivePrice(
 
   if (sourceUrl) {
     try {
+      // Target PDPs are SPA shells — HTML has no price. Use RedSky for sale/list.
+      if (targetTcinFromUrl(sourceUrl)) {
+        try {
+          const target = await fetchTargetLivePrice(sourceUrl);
+          if (target && (target.salePrice != null || target.listPrice != null)) {
+            return await persistLiveOffer({
+              product,
+              salePrice: target.salePrice,
+              listPrice: target.listPrice,
+              retailer: "Target",
+              offerUrl: sourceUrl,
+              inStock: true,
+              notes:
+                target.listPrice != null &&
+                target.salePrice != null &&
+                target.listPrice > target.salePrice
+                  ? `Target sale — was ${target.listPrice.toFixed(2)}`
+                  : "Live Target price from RedSky",
+              source: "live-ping",
+              stamp,
+            });
+          }
+        } catch {
+          // Fall through to HTML / AI paths.
+        }
+      }
+
       const fetched = await safeFetchText(sourceUrl);
       const meta = extractProductMetadata(fetched.body, fetched.finalUrl);
       const salePrice = meta.price;

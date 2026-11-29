@@ -127,6 +127,18 @@ export async function previewCatalogProductFromUrl(
     description = meta.description?.trim() || "";
     brand = meta.brand;
     originalPrice = meta.price;
+    // Target HTML rarely includes price — enrich from RedSky when needed.
+    if (originalPrice == null && /target\.com/i.test(fetched.finalUrl)) {
+      try {
+        const { fetchTargetLivePrice } = await import("@/lib/url/target-price");
+        const target = await fetchTargetLivePrice(fetched.finalUrl);
+        if (target?.salePrice != null) originalPrice = target.salePrice;
+        else if (target?.listPrice != null) originalPrice = target.listPrice;
+        if (!name && target?.title) name = target.title;
+      } catch {
+        // keep HTML/AI fallbacks
+      }
+    }
     preferredColor =
       meta.color || guessPreferredColor(`${name} ${description}`, fetched.finalUrl);
     preferredSize =
