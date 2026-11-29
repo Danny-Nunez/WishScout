@@ -20,6 +20,13 @@ const KNOWN_RETAILERS: Array<{ match: RegExp; name: string; domain: string }> = 
   { match: /(?:^|\.)nordstrom\.com$/i, name: "Nordstrom", domain: "nordstrom.com" },
   { match: /(?:^|\.)costco\.com$/i, name: "Costco", domain: "costco.com" },
   { match: /(?:^|\.)samsclub\.com$/i, name: "Sam's Club", domain: "samsclub.com" },
+  {
+    match: /(?:^|\.)dickssportinggoods\.com$/i,
+    name: "Dick's Sporting Goods",
+    domain: "dickssportinggoods.com",
+  },
+  { match: /(?:^|\.)footlocker\.com$/i, name: "Foot Locker", domain: "footlocker.com" },
+  { match: /(?:^|\.)ugg\.com$/i, name: "UGG", domain: "ugg.com" },
 ];
 
 const NAME_TO_DOMAIN: Record<string, string> = Object.fromEntries(

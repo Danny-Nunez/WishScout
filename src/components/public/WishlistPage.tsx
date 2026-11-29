@@ -19,7 +19,13 @@ import {
   X,
 } from "lucide-react";
 import type { Product, WishlistDocument } from "@/lib/schemas/wishlist";
-import { computeLowestPrice, computeSavings, formatUsd, sortOffersByPrice } from "@/lib/pricing/calculate";
+import {
+  computeDisplayOffer,
+  computeDisplayPrice,
+  computeSavings,
+  formatUsd,
+  sortOffersByPrice,
+} from "@/lib/pricing/calculate";
 import { sortProducts } from "@/lib/pricing/sort";
 import { BRAND } from "@/lib/constants";
 import { retailerLogoUrl } from "@/lib/url/retailer-from-url";
@@ -30,9 +36,9 @@ import {
 import { CloudEdge } from "@/components/public/CloudEdge";
 import { burstConfetti } from "@/lib/ui/confetti";
 import {
-  ensureWishlistMusicPlaying,
   isWishlistMusicMuted,
   playWishlistMusic,
+  playWishlistMusicOnce,
   setWishlistMusicMuted,
   stopWishlistMusic,
   unlockWishlistMusic,
@@ -153,8 +159,8 @@ export function WishlistPage({ initialData, slug }: Props) {
       setSelectedProductId(null);
       window.scrollTo({ top: 0, behavior: "smooth" });
       burstConfetti();
-      // Scout delivers the wish (with reserver name), then Santa celebrates — with music.
-      void ensureWishlistMusicPlaying();
+      // Scout delivers the wish, then Santa celebrates — play the track once.
+      void playWishlistMusicOnce();
       villageRef.current?.addWish(firstName);
       villageRef.current?.celebrate();
     } catch (err) {
@@ -607,8 +613,8 @@ function ProductTile({
   onOpen: () => void;
   onImageError: () => void;
 }) {
-  const lowest = computeLowestPrice(product);
-  const preferred = sortOffersByPrice(product.offers)[0] ?? null;
+  const lowest = computeDisplayPrice(product);
+  const preferred = computeDisplayOffer(product);
   const logoUrl = preferred
     ? retailerLogoUrl({ url: preferred.url, retailer: preferred.retailer })
     : product.sourceUrl
@@ -720,9 +726,12 @@ function ProductDetailModal({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
-  const lowest = computeLowestPrice(product);
-  const savings = computeSavings(product);
-  const preferred = sortOffersByPrice(product.offers)[0] ?? null;
+  const lowest = computeDisplayPrice(product);
+  const preferred = computeDisplayOffer(product);
+  const savings =
+    product.originalPrice != null && lowest != null && product.originalPrice > lowest
+      ? Math.round((product.originalPrice - lowest) * 100) / 100
+      : computeSavings(product);
   const logoUrl = preferred
     ? retailerLogoUrl({ url: preferred.url, retailer: preferred.retailer })
     : null;

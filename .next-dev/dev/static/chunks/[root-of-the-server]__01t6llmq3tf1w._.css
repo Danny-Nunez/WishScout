@@ -1893,6 +1893,11 @@
     border-color: #d4b06a;
   }
 
+  .border-\[\#d4b06a\]\/50 {
+    border-color: #d4b06a80;
+    border-color: lab(73.9628% 7.08973 40.7528 / .5);
+  }
+
   .border-border {
     border-color: var(--border);
   }
@@ -2009,8 +2014,27 @@
     border-left-color: #234a40;
   }
 
+  .bg-\[\#0b1520\] {
+    background-color: #0b1520;
+  }
+
+  .bg-\[\#0b1520\]\/55 {
+    background-color: #0b15208c;
+    background-color: lab(6.31957% -1.34113 -9.06871 / .55);
+  }
+
   .bg-\[\#1a1420\] {
     background-color: #1a1420;
+  }
+
+  .bg-\[\#1a1420\]\/55 {
+    background-color: #1a14208c;
+    background-color: lab(7.39693% 5.44816 -7.28019 / .55);
+  }
+
+  .bg-\[\#1b3022\]\/95 {
+    background-color: #1b3022f2;
+    background-color: lab(17.7354% -11.6757 6.23283 / .95);
   }
 
   .bg-\[\#1d4657\] {
@@ -2462,6 +2486,10 @@
     padding-block: calc(var(--spacing) * 4);
   }
 
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
   }
@@ -2796,6 +2824,26 @@
     color: var(--color-white);
   }
 
+  .text-white\/70 {
+    color: #ffffffb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/70 {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+
+  .text-white\/75 {
+    color: #ffffffbf;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/75 {
+      color: color-mix(in oklab, var(--color-white) 75%, transparent);
+    }
+  }
+
   .text-white\/85 {
     color: #ffffffd9;
   }
@@ -2895,6 +2943,11 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[0_18px_40px_rgba\(0\,0\,0\,0\.45\)\] {
+    --tw-shadow: 0 18px 40px var(--tw-shadow-color, #00000073);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-\[inset_0_1px_2px_rgba\(0\,0\,0\,0\.18\)\] {
     --tw-shadow: inset 0 1px 2px var(--tw-shadow-color, #0000002e);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2980,6 +3033,12 @@
 
   .backdrop-blur {
     --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-blur-\[1px\] {
+    --tw-backdrop-blur: blur(1px);
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
@@ -3151,6 +3210,10 @@
     }
   }
 
+  .disabled\:cursor-wait:disabled {
+    cursor: wait;
+  }
+
   .disabled\:opacity-50:disabled {
     opacity: .5;
   }
@@ -3268,6 +3331,10 @@
       height: calc(var(--spacing) * 2.5);
     }
 
+    .sm\:h-4 {
+      height: calc(var(--spacing) * 4);
+    }
+
     .sm\:h-5 {
       height: calc(var(--spacing) * 5);
     }
@@ -3322,6 +3389,10 @@
 
     .sm\:h-\[calc\(100\%-6rem\)\] {
       height: calc(100% - 6rem);
+    }
+
+    .sm\:w-4 {
+      width: calc(var(--spacing) * 4);
     }
 
     .sm\:w-5 {

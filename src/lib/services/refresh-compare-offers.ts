@@ -27,6 +27,14 @@ function sameRetailerUrl(a: string, b: string): boolean {
   }
 }
 
+function retailerHost(rawUrl: string): string | null {
+  try {
+    return new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
 type DraftOffer = {
   retailer: string;
   price: number;
@@ -37,6 +45,24 @@ type DraftOffer = {
   matchConfidence: "high" | "medium" | "low" | "unverified";
   notes: string | null;
 };
+
+async function variantPrefsForProduct(productId: string): Promise<{
+  preferredColor: string | null;
+  preferredSize: string | null;
+  preferredVariation: string | null;
+}> {
+  const items = (await getRepositories().wishlistItems.list()).filter(
+    (item) => item.productId === productId,
+  );
+  const withColor = items.find((item) => item.preferredColor?.trim());
+  const withSize = items.find((item) => item.preferredSize?.trim());
+  const withVariation = items.find((item) => item.preferredVariation?.trim());
+  return {
+    preferredColor: withColor?.preferredColor?.trim() || null,
+    preferredSize: withSize?.preferredSize?.trim() || null,
+    preferredVariation: withVariation?.preferredVariation?.trim() || null,
+  };
+}
 
 /**
  * Refresh multi-retailer compare-price offers for a product.
@@ -49,12 +75,16 @@ export async function refreshCompareOffers(
   const repos = getRepositories();
   const stamp = nowIso();
   const sourceUrl = sanitizeUrl(product.sourceUrl);
+  const prefs = await variantPrefsForProduct(product.id);
 
   try {
     const [live, found] = await Promise.all([
       lookupLivePriceForProduct({
         name: product.name,
         brand: product.brand,
+        preferredColor: prefs.preferredColor,
+        preferredSize: prefs.preferredSize,
+        preferredVariation: prefs.preferredVariation,
         originalPrice: product.originalPrice,
         sourceUrl: product.sourceUrl,
       }),
@@ -63,6 +93,9 @@ export async function refreshCompareOffers(
         brand: product.brand,
         modelNumber: product.modelNumber,
         upc: product.upc,
+        preferredColor: prefs.preferredColor,
+        preferredSize: prefs.preferredSize,
+        preferredVariation: prefs.preferredVariation,
         sourceUrl: product.sourceUrl,
       }),
     ]);
@@ -97,6 +130,21 @@ export async function refreshCompareOffers(
       }
     }
 
+    const sourceHost = sourceUrl ? retailerHost(sourceUrl) : null;
+    if (sourceHost) {
+      // If offer search found a cheaper live sale on the same retailer host
+      // (common when AI live-ping returns the "was" price), prefer that sale.
+      const sameHostSales = drafts
+        .filter((d) => retailerHost(d.url) === sourceHost)
+        .map((d) => d.price);
+      if (sameHostSales.length > 0) {
+        const bestHostSale = Math.min(...sameHostSales);
+        if (sourceSale == null || bestHostSale < sourceSale) {
+          sourceSale = bestHostSale;
+        }
+      }
+    }
+
     if (sourceUrl) {
       const sourceRetailer = retailerFromUrl(sourceUrl, product.brand || "Online retailer");
       const sourcePrice =
@@ -104,7 +152,6 @@ export async function refreshCompareOffers(
         (product.originalPrice != null && product.originalPrice > 0
           ? product.originalPrice
           : null);
-      const existingIdx = drafts.findIndex((d) => sameRetailerUrl(d.url, sourceUrl));
       if (sourcePrice != null) {
         const sourceDraft: DraftOffer = {
           retailer: sourceRetailer,
@@ -120,10 +167,24 @@ export async function refreshCompareOffers(
               ? `On sale today — was ${listPrice.toFixed(2)}`
               : "Original source retailer"),
         };
+        const existingIdx = drafts.findIndex(
+          (d) =>
+            sameRetailerUrl(d.url, sourceUrl) ||
+            (sourceHost != null && retailerHost(d.url) === sourceHost),
+        );
         if (existingIdx >= 0) {
-          // Keep the lower verified price for the same source URL.
+          // Keep the lower verified price for the same source retailer.
           if (sourceDraft.price <= drafts[existingIdx].price) {
-            drafts[existingIdx] = sourceDraft;
+            drafts[existingIdx] = {
+              ...sourceDraft,
+              url: drafts[existingIdx].url || sourceDraft.url,
+            };
+          } else {
+            drafts[existingIdx] = {
+              ...drafts[existingIdx],
+              retailer: sourceRetailer,
+              notes: drafts[existingIdx].notes || sourceDraft.notes,
+            };
           }
         } else {
           drafts.unshift(sourceDraft);
@@ -138,7 +199,14 @@ export async function refreshCompareOffers(
       const prev = byUrl.get(key);
       if (!prev || draft.price < prev.price) byUrl.set(key, draft);
     }
-    const unique = [...byUrl.values()].filter((d) => d.price > 0);
+    // Also collapse same-host duplicates to the cheapest offer (Dick's path variants).
+    const byHost = new Map<string, DraftOffer>();
+    for (const draft of byUrl.values()) {
+      const host = retailerHost(draft.url) ?? draft.url;
+      const prev = byHost.get(host);
+      if (!prev || draft.price < prev.price) byHost.set(host, draft);
+    }
+    const unique = [...byHost.values()].filter((d) => d.price > 0);
     if (unique.length === 0) {
       return {
         productId: product.id,
@@ -172,7 +240,9 @@ export async function refreshCompareOffers(
       await repos.productOffers.delete(offer.id);
     }
 
-    for (const [index, offer] of unique.entries()) {
+    for (const offer of unique) {
+      const isSource =
+        sourceHost != null && retailerHost(offer.url) === sourceHost;
       const record = {
         id: newId(),
         productId: product.id,
@@ -185,7 +255,8 @@ export async function refreshCompareOffers(
         condition: offer.condition,
         matchConfidence: offer.matchConfidence,
         notes: offer.notes,
-        isPreferred: index === 0,
+        // Prefer the wishlist source retailer so Dick's/etc. sale stays primary.
+        isPreferred: isSource || (sourceHost == null && offer === unique[0]),
         approved: true,
         retrievedAt: stamp,
         createdAt: stamp,
@@ -206,6 +277,24 @@ export async function refreshCompareOffers(
       });
     }
 
+    // If multiple got isPreferred, keep only the source (or cheapest) flagged.
+    if (sourceHost) {
+      const saved = (await repos.productOffers.list()).filter(
+        (o) => o.productId === product.id,
+      );
+      const preferred = saved.find((o) => retailerHost(o.url) === sourceHost) ?? saved[0];
+      for (const offer of saved) {
+        const shouldPrefer = preferred != null && offer.id === preferred.id;
+        if (offer.isPreferred !== shouldPrefer) {
+          await repos.productOffers.upsert({
+            ...offer,
+            isPreferred: shouldPrefer,
+            updatedAt: stamp,
+          });
+        }
+      }
+    }
+
     await repos.products.upsert({
       ...product,
       originalPrice: nextOriginal ?? product.originalPrice,
@@ -213,12 +302,16 @@ export async function refreshCompareOffers(
       updatedAt: stamp,
     });
 
+    const sourceOffer = sourceHost
+      ? unique.find((o) => retailerHost(o.url) === sourceHost)
+      : null;
+
     return {
       productId: product.id,
       ok: true,
       offerCount: unique.length,
       retailers: unique.map((o) => o.retailer),
-      salePrice: bestSale,
+      salePrice: sourceOffer?.price ?? bestSale,
       listPrice: nextOriginal ?? null,
     };
   } catch (error) {

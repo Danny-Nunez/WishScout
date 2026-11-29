@@ -1,35 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Check } from "lucide-react";
 import type { WishlistIndexEntry } from "@/lib/services/publish";
 import { BRAND } from "@/lib/constants";
-
-function progressFor(list: WishlistIndexEntry) {
-  const giftCount = list.giftCount ?? 0;
-  const reservedCount = Math.min(list.reservedCount ?? 0, giftCount);
-  const pct = giftCount === 0 ? 0 : Math.round((reservedCount / giftCount) * 100);
-  return { giftCount, reservedCount, pct };
-}
-
-function HollyAccent({ side }: { side: "left" | "right" }) {
-  const flip = side === "right" ? "scale-x-[-1]" : "";
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 40 36"
-      className={`pointer-events-none absolute top-0.5 h-5 w-5 text-[#1f6f54] sm:top-1 sm:h-8 sm:w-8 ${
-        side === "left" ? "left-0 sm:-left-1.5" : "right-0 sm:-right-1.5"
-      } ${flip}`}
-      fill="currentColor"
-    >
-      <path d="M8 20c2-7 7-11 12-12-3 4-3 9-1 13-5 0-9 2-11 6 0-3 0-5 0-7z" opacity="0.9" />
-      <path d="M22 8c6 1 10 6 11 12-4-1-8 0-11 3 1-5 1-10 0-15z" opacity="0.85" />
-      <circle cx="18" cy="22" r="2.4" fill="#c62828" />
-      <circle cx="23" cy="20" r="2.1" fill="#d32f2f" />
-      <circle cx="20" cy="26" r="2" fill="#b71c1c" />
-    </svg>
-  );
-}
+import { NiceListPortraits } from "@/components/public/NiceListPortraits";
 
 function RibbonBow() {
   return (
@@ -85,83 +58,6 @@ function BottomDecor() {
             <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 bg-[#c9a227]/90" />
             <div className="absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 bg-[#c9a227]/90" />
           </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function NiceListPortrait({ list, index }: { list: WishlistIndexEntry; index: number }) {
-  const { giftCount, reservedCount, pct } = progressFor(list);
-  const progressLabel =
-    giftCount === 0
-      ? "No gifts yet"
-      : reservedCount === giftCount
-        ? "All gifts reserved"
-        : `${reservedCount} of ${giftCount} reserved`;
-  const href = `/w/${list.slug}`;
-
-  return (
-    <div
-      className="nice-list-float group relative mx-auto flex w-full max-w-[10rem] flex-col items-center sm:max-w-[13.75rem]"
-      style={{ animationDelay: `${index * 0.35}s` }}
-    >
-      <Link href={href} className="relative block w-full outline-none" aria-label={`${list.name}'s wishlist`}>
-        <div className="nice-list-frame relative aspect-[4/5] w-full rounded-[999px_999px_42%_42%] p-[4px] sm:p-[6px]">
-          <div className="relative h-full w-full overflow-hidden rounded-[999px_999px_40%_40%] bg-[#1a1420]">
-            {list.profileImageUrl ? (
-              <Image
-                src={list.profileImageUrl}
-                alt=""
-                fill
-                className="object-cover object-top transition duration-500 group-hover:scale-[1.04]"
-                sizes="(max-width: 640px) 42vw, 220px"
-                priority={index < 2}
-              />
-            ) : (
-              <span className="flex h-full w-full items-center justify-center font-display text-4xl text-gold-soft sm:text-5xl">
-                {list.name.slice(0, 1).toUpperCase()}
-              </span>
-            )}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(255,220,120,0.22),transparent_48%)]"
-            />
-          </div>
-          <span className="absolute bottom-2 left-1/2 z-10 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-ok shadow-md sm:bottom-3 sm:h-9 sm:w-9">
-            <Check className="h-3.5 w-3.5 text-white sm:h-5 sm:w-5" strokeWidth={3} aria-hidden />
-          </span>
-        </div>
-      </Link>
-
-      <div className="nice-list-plaque relative z-10 -mt-2 w-full rounded-xl px-2 pb-3 pt-3.5 text-center sm:w-[108%] sm:rounded-2xl sm:px-4 sm:pb-4 sm:pt-5">
-        <HollyAccent side="left" />
-        <HollyAccent side="right" />
-        <p className="font-display text-lg leading-tight text-pine-deep sm:text-2xl">{list.name}</p>
-        <p className="mt-0.5 text-[10px] font-semibold text-ink/75 sm:text-xs">On the Nice List</p>
-        <div className="mt-2 px-0.5 sm:mt-3">
-          <div
-            className="h-2 overflow-hidden rounded-full bg-[#d9c9a4] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] sm:h-2.5"
-            role="progressbar"
-            aria-valuenow={pct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${list.name}: ${progressLabel}`}
-          >
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-[#2f5d50] to-[#1f6f54] transition-[width] duration-500"
-              style={{ width: `${pct}%` }}
-            />
-          </div>
-          <p className="mt-1 text-[10px] font-semibold leading-snug text-pine-deep/80 sm:mt-1.5 sm:text-xs">
-            {progressLabel}
-          </p>
-          <Link
-            href={href}
-            className="nice-list-cta mt-2 inline-flex w-full items-center justify-center rounded-full px-2 py-1.5 text-[11px] font-semibold tracking-wide text-white sm:mt-3 sm:px-3 sm:py-2 sm:text-sm"
-          >
-            View list
-          </Link>
         </div>
       </div>
     </div>
@@ -282,17 +178,7 @@ export function WishlistPicker({ lists }: { lists: WishlistIndexEntry[] }) {
             No public wishlists are ready yet. Check back soon.
           </p>
         ) : (
-          <ul
-            id="scouts"
-            className="animate-fade-up mt-12 grid w-full list-none grid-cols-2 justify-items-center gap-x-3 gap-y-6 px-1 sm:mt-14 sm:gap-x-12 sm:gap-y-10 sm:px-0"
-            style={{ animationDelay: "200ms" }}
-          >
-            {lists.map((list, index) => (
-              <li key={list.slug} className="w-full min-w-0 max-w-[13.75rem]">
-                <NiceListPortrait list={list} index={index} />
-              </li>
-            ))}
-          </ul>
+          <NiceListPortraits lists={lists} />
         )}
 
       </div>

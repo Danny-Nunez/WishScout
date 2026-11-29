@@ -24,6 +24,25 @@ export function computeLowestPrice(product: Product): number | null {
   return totals.length ? Math.min(...totals) : null;
 }
 
+/** Source/preferred retailer first, otherwise the cheapest new offer. */
+export function computeDisplayOffer(product: Product): RetailerOffer | null {
+  const preferred = product.offers.find(
+    (o) => o.isPreferred && o.condition === "new" && o.price != null,
+  );
+  if (preferred) return preferred;
+  return (
+    sortOffersByPrice(product.offers).find(
+      (o) => o.condition === "new" && o.price != null,
+    ) ?? null
+  );
+}
+
+export function computeDisplayPrice(product: Product): number | null {
+  const offer = computeDisplayOffer(product);
+  if (!offer) return computeLowestPrice(product);
+  return offerTotal(offer) ?? computeLowestPrice(product);
+}
+
 export function computeSavings(product: Product): number | null {
   const lowest = computeLowestPrice(product);
   if (product.originalPrice == null || lowest == null) return null;

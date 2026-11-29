@@ -269,7 +269,9 @@ export async function findOffersForProduct(product: {
     maxWebSearches: 4,
     maxOutputTokens: 1200,
     estimatedInputTokens: 1500,
-    instructions: MATCHING_RULES,
+    instructions: `${MATCHING_RULES}
+- When sourceUrl is set, the source retailer offer is required and must use the live sale/checkout price for preferredColor/preferredSize (not only the strikethrough/list/was price).
+- Dick's Sporting Goods and similar PDPs often show multiple colorways with different sale prices — match the requested color/size exactly.`,
     input: [
       {
         role: "user",
@@ -277,7 +279,8 @@ export async function findOffersForProduct(product: {
           {
             type: "input_text",
             text: `Find up to 5 matching new-condition US retailer offers for this product.
-Always include the official/source retailer from sourceUrl when it sells the item (e.g. Amazon if sourceUrl is Amazon).
+Always include the official/source retailer from sourceUrl when it sells the item (e.g. Dick's if sourceUrl is dickssportinggoods.com).
+For that source offer, use today's sale/checkout price for the preferredColor + preferredSize — never substitute the higher "was"/list price when a sale is shown.
 Also include other reputable US retailers with verified live prices when available.
 Never invent prices or URLs.
 
@@ -308,7 +311,9 @@ const LivePriceSchema = z.object({
 export async function lookupLivePriceForProduct(product: {
   name: string;
   brand?: string | null;
+  preferredColor?: string | null;
   preferredSize?: string | null;
+  preferredVariation?: string | null;
   originalPrice?: number | null;
   sourceUrl?: string | null;
 }) {
@@ -317,22 +322,24 @@ export async function lookupLivePriceForProduct(product: {
     schema: LivePriceSchema,
     schemaName: "live_price_ping",
     useWebSearch: true,
-    maxWebSearches: 3,
-    maxOutputTokens: 600,
-    estimatedInputTokens: 1200,
+    maxWebSearches: 4,
+    maxOutputTokens: 700,
+    estimatedInputTokens: 1400,
     instructions: `You verify live US retail prices for a wishlist item.
-- Prefer the official product page in sourceUrl when provided.
-- salePrice = current checkout / advertised price (Black Friday / promo price if active).
+- Prefer the official product page in sourceUrl when provided (Dick's Sporting Goods, Nike, Target, etc.).
+- salePrice = current checkout / advertised / promo / clearance price for the matching color + size.
 - listPrice = regular / "was" / strikethrough price before discount. Null if not on sale.
+- Multi-color PDPs (common on Dick's): do NOT return the parent range high/list price when a specific preferredColor/size is given. Pick the sale + was for that exact colorway (and size when listed).
+- If the page shows "$83.99 $111.99*" style pairs, salePrice is the lower current price and listPrice is the starred/was amount.
 - Never invent prices. Return null when unverified.
-- If only one price is listed and it matches a clear promo, set salePrice and put the known regular price in listPrice when confidently available from the same retailer page.`,
+- retailer must be the source page's store name when sourceUrl is used.`,
     input: [
       {
         role: "user",
         content: [
           {
             type: "input_text",
-            text: `Look up today's live sale price and list/was price for this product. Return only verified numbers.\n${JSON.stringify(product, null, 2)}`,
+            text: `Look up today's live sale price and list/was price for this exact variant on the source retailer. Return only verified numbers for preferredColor/preferredSize when provided.\n${JSON.stringify(product, null, 2)}`,
           },
         ],
       },

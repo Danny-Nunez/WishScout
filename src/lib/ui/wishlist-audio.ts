@@ -65,6 +65,25 @@ export async function playWishlistMusic(): Promise<void> {
   }
 }
 
+/**
+ * Play the Christmas track once from the start (e.g. after reserving a gift).
+ * Uses the reserve click as the unlock gesture. Does not loop.
+ * Still respects an explicit Mute toggle.
+ */
+export async function playWishlistMusicOnce(): Promise<void> {
+  const el = getAudio();
+  if (!el || muted) return;
+  unlocked = true;
+  finished = false;
+  try {
+    el.pause();
+    el.currentTime = 0;
+    await el.play();
+  } catch {
+    // Browser may still block outside a trusted gesture.
+  }
+}
+
 /** Keep music going for celebrate moments if it is already mid-play. Never restarts. */
 export async function ensureWishlistMusicPlaying(): Promise<void> {
   if (!unlocked || muted || finished) return;

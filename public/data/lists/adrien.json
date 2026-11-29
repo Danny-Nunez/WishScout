@@ -376,54 +376,40 @@
       "sourceUrl": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080&camp=CSE:DSG_2302793343339_pla_aud-1919512009086:pla-2302793343339_148857915304_18513984652&segment=&gclsrc=aw.ds&gad_source=4&gad_campaignid=18513984652&gbraid=0AAAAADv4bTY7DFuYPTzSVqEcn8tN67nhW&gclid=CjwKCAiAt6_YBhA7EiwAeGntHKtgYjUbISTsr9m3GpznTsE-Tu5IbHSiPPiR1vNSUSJp57iS-P3xdxoCR6cQAvD_BwE",
       "offers": [
         {
-          "id": "d5346090-8115-42a1-a3bf-8e80f9bc14f3",
-          "retailer": "Nike",
-          "price": 62.97,
+          "id": "27faebd5-b370-4af4-9a27-bbdff0eb8407",
+          "retailer": "Dick's Sporting Goods",
+          "price": 49.98,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.nike.com/t/solo-swoosh-mens-fleece-pullover-hoodie-Bb91pfzy",
-          "inStock": null,
+          "url": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080",
+          "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Nike official store, model IF1258-317",
-          "retrievedAt": "2026-11-29T20:58:02.915Z",
+          "notes": "Black M at DSG",
+          "retrievedAt": "2026-11-29T21:08:24.820Z",
           "isPreferred": true
         },
         {
-          "id": "23fa1411-f85c-40eb-9c3a-4ef018486d0f",
-          "retailer": "Walmart",
-          "price": 66.47,
+          "id": "93042580-2559-49b6-b0aa-5dcd03b45d09",
+          "retailer": "Nike",
+          "price": 90,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.walmart.com/ip/19573574723",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "medium",
-          "notes": "Different model HV1082-010, color Black/White",
-          "retrievedAt": "2026-11-29T20:58:02.915Z",
-          "isPreferred": false
-        },
-        {
-          "id": "5cbe035d-311b-4ca7-8cdb-d420b013702b",
-          "retailer": "Dickssportinggoods",
-          "price": 75,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080&camp=CSE:DSG_2302793343339_pla_aud-1919512009086:pla-2302793343339_148857915304_18513984652&segment=&gclsrc=aw.ds&gad_source=4&gad_campaignid=18513984652&gbraid=0AAAAADv4bTY7DFuYPTzSVqEcn8tN67nhW&gclid=CjwKCAiAt6_YBhA7EiwAeGntHKtgYjUbISTsr9m3GpznTsE-Tu5IbHSiPPiR1vNSUSJp57iS-P3xdxoCR6cQAvD_BwE",
-          "inStock": null,
+          "url": "https://www.nike.com/t/solo-swoosh-mens-pullover-hoodie-bDPPFV?utm_source=openai",
+          "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T20:58:02.915Z",
+          "notes": null,
+          "retrievedAt": "2026-11-29T21:08:24.820Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:58:02.915Z",
+      "lastCheckedAt": "2026-11-29T21:08:24.820Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T18:31:00.883Z",
-      "updatedAt": "2026-11-29T20:58:02.915Z"
+      "updatedAt": "2026-11-29T21:08:24.820Z"
     },
     {
       "id": "bd554bd3-0623-4970-ae7f-7de02702b322",
@@ -818,5 +804,5 @@
       "updatedAt": "2026-11-29T20:59:52.776Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T21:02:25.976Z"
+  "lastUpdatedAt": "2026-11-29T21:09:00.636Z"
 }
