@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** Apple touch icon — heart with spark on pine. */
+/** Apple touch icon — heart with spark centered on pine. */
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -34,11 +34,22 @@ export default function AppleIcon() {
         <div
           style={{
             position: "absolute",
-            top: 36,
-            right: 40,
+            top: 58,
+            left: 76,
             width: 28,
             height: 28,
             background: "#E5B744",
+            transform: "rotate(45deg)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 64,
+            left: 82,
+            width: 16,
+            height: 16,
+            background: "#FFF6D6",
             transform: "rotate(45deg)",
           }}
         />

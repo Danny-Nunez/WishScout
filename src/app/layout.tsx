@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Source_Sans_3 } from "next/font/google";
+import { Great_Vibes, Playfair_Display, Source_Sans_3 } from "next/font/google";
 import { getSiteOrigin } from "@/lib/public/site-url";
 import "./globals.css";
 
@@ -11,6 +11,13 @@ const playfair = Playfair_Display({
 
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -36,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${sourceSans.variable} h-full antialiased`}
+      className={`${playfair.variable} ${sourceSans.variable} ${greatVibes.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-snow text-ink">{children}</body>
     </html>

@@ -25,6 +25,8 @@ export type WishlistIndexEntry = {
   name: string;
   title: string;
   profileImageUrl: string | null;
+  giftCount?: number;
+  reservedCount?: number;
 };
 
 export type WishlistIndexDocument = {
@@ -149,6 +151,19 @@ async function writeWishlistIndex(): Promise<WishlistIndexDocument> {
   const profiles = await repos.profiles.list();
   const profileMap = new Map(profiles.map((p) => [p.id, p]));
 
+  const items = await repos.wishlistItems.list();
+  const countByWishlist = new Map<string, number>();
+  const reservedByWishlist = new Map<string, number>();
+  for (const item of items) {
+    countByWishlist.set(item.wishlistId, (countByWishlist.get(item.wishlistId) ?? 0) + 1);
+    if (item.reservedByName) {
+      reservedByWishlist.set(
+        item.wishlistId,
+        (reservedByWishlist.get(item.wishlistId) ?? 0) + 1,
+      );
+    }
+  }
+
   const lists: WishlistIndexEntry[] = wishlists
     .map((w) => {
       const profile = profileMap.get(w.profileId);
@@ -157,6 +172,8 @@ async function writeWishlistIndex(): Promise<WishlistIndexDocument> {
         name: profile?.displayName ?? w.title,
         title: w.title,
         profileImageUrl: profile?.profileImageUrl ?? null,
+        giftCount: countByWishlist.get(w.id) ?? 0,
+        reservedCount: reservedByWishlist.get(w.id) ?? 0,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Gift, Music2, ArrowRight, Sparkles } from "lucide-react";
+import { Gift, Music2, ArrowRight, Sparkles, Loader2 } from "lucide-react";
 import { stopWishlistMusic } from "@/lib/ui/wishlist-audio";
 import { VillageHeroBackground } from "@/components/public/village-hero/VillageHeroBackground";
 import "./WishlistWelcome.css";
@@ -25,6 +25,7 @@ export default function WishlistWelcome({
 }: WishlistWelcomeProps) {
   const [visible, setVisible] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [enterMode, setEnterMode] = useState<"sound" | "silent" | null>(null);
   const enterButtonRef = useRef<HTMLButtonElement>(null);
 
   const storageKey = wishlistWelcomeStorageKey(wishlistId);
@@ -35,20 +36,21 @@ export default function WishlistWelcome({
   }, [storageKey]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || leaving) return;
     stopWishlistMusic();
     enterButtonRef.current?.focus({ preventScroll: true });
-  }, [visible]);
+  }, [visible, leaving]);
 
   const enter = (soundEnabled: boolean) => {
     if (leaving) return;
+
+    setEnterMode(soundEnabled ? "sound" : "silent");
+    setLeaving(true);
 
     // Start audio directly from the user's interaction.
     onEnter(soundEnabled);
 
     sessionStorage.setItem(storageKey, soundEnabled ? "sound" : "muted");
-
-    setLeaving(true);
 
     window.setTimeout(() => {
       setVisible(false);
@@ -71,6 +73,7 @@ export default function WishlistWelcome({
         role="dialog"
         aria-modal="true"
         aria-labelledby="welcome-title"
+        aria-busy={leaving}
       >
         <div className="wsWelcomeGoldBorder" />
 
@@ -119,10 +122,20 @@ export default function WishlistWelcome({
           className="wsWelcomeEnterButton"
           onClick={() => enter(true)}
           disabled={leaving}
+          aria-busy={enterMode === "sound"}
         >
-          <Music2 size={19} />
-          <span>Enter with Christmas music</span>
-          <ArrowRight size={18} />
+          {enterMode === "sound" ? (
+            <>
+              <Loader2 size={19} className="wsWelcomeLoader" aria-hidden />
+              <span>Opening wishlist…</span>
+            </>
+          ) : (
+            <>
+              <Music2 size={19} />
+              <span>Enter with Christmas music</span>
+              <ArrowRight size={18} />
+            </>
+          )}
         </button>
 
         <button
@@ -130,8 +143,16 @@ export default function WishlistWelcome({
           className="wsWelcomeSilentButton"
           onClick={() => enter(false)}
           disabled={leaving}
+          aria-busy={enterMode === "silent"}
         >
-          Enter without music
+          {enterMode === "silent" ? (
+            <span className="wsWelcomeSilentLoading">
+              <Loader2 size={15} className="wsWelcomeLoader" aria-hidden />
+              Opening wishlist…
+            </span>
+          ) : (
+            "Enter without music"
+          )}
         </button>
 
         <div className="wsWelcomeBrand">

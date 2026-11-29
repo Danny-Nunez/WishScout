@@ -176,14 +176,19 @@
     box-shadow 200ms ease;
 }
 
-.wsWelcomeEnterButton:hover {
+.wsWelcomeEnterButton:hover:not(:disabled) {
   background: #bd1b20;
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(214, 36, 41, 0.28);
 }
 
-.wsWelcomeEnterButton:active {
+.wsWelcomeEnterButton:active:not(:disabled) {
   transform: translateY(0);
+}
+
+.wsWelcomeEnterButton:disabled {
+  cursor: wait;
+  opacity: 0.92;
 }
 
 .wsWelcomeSilentButton {
@@ -199,9 +204,31 @@
   cursor: pointer;
 }
 
-.wsWelcomeSilentButton:hover {
+.wsWelcomeSilentButton:hover:not(:disabled) {
   color: #193d2b;
   text-decoration: underline;
+}
+
+.wsWelcomeSilentButton:disabled {
+  cursor: wait;
+  text-decoration: none;
+}
+
+.wsWelcomeSilentLoading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wsWelcomeLoader {
+  animation: wsWelcomeSpin 0.8s linear infinite;
+}
+
+@keyframes wsWelcomeSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .wsWelcomeEnterButton:focus-visible,

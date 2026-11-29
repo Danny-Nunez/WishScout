@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
       }
     : {
         images: { unoptimized: true },
+        // Avoid root-owned `.next` lock from prior `sudo next dev`.
+        ...(process.env.NEXT_DEV_DIST_DIR
+          ? { distDir: process.env.NEXT_DEV_DIST_DIR }
+          : {}),
       }),
   // Phone/laptop on the same Wi-Fi loads dev assets from the LAN address.
   allowedDevOrigins: ["127.0.0.1", "192.168.*.*", "10.*.*.*"],

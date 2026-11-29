@@ -51,6 +51,25 @@ export async function loadWishlistBySlug(slug: string): Promise<WishlistDocument
   return loadWishlistBySlugFromFiles(slug);
 }
 
+function reservedFromProducts(
+  products: { reservedByName?: string | null }[] | undefined,
+): number {
+  if (!products?.length) return 0;
+  return products.filter((p) => Boolean(p.reservedByName)).length;
+}
+
+async function enrichIndexEntry(entry: WishlistIndexEntry): Promise<WishlistIndexEntry> {
+  if (typeof entry.giftCount === "number" && typeof entry.reservedCount === "number") {
+    return entry;
+  }
+  const full = await loadWishlistBySlugFromFiles(entry.slug);
+  return {
+    ...entry,
+    giftCount: entry.giftCount ?? full?.products?.length ?? 0,
+    reservedCount: entry.reservedCount ?? reservedFromProducts(full?.products),
+  };
+}
+
 async function loadWishlistIndexFromFiles(): Promise<WishlistIndexEntry[]> {
   const candidates = [
     path.join(DATA_DIR, "lists", "index.json"),
@@ -62,7 +81,8 @@ async function loadWishlistIndexFromFiles(): Promise<WishlistIndexEntry[]> {
     const raw = await readJsonIfExists(filePath);
     if (!raw || typeof raw !== "object") continue;
     const doc = raw as WishlistIndexDocument;
-    if (Array.isArray(doc.lists)) return doc.lists;
+    if (!Array.isArray(doc.lists)) continue;
+    return Promise.all(doc.lists.map(enrichIndexEntry));
   }
 
   for (const dir of [
@@ -84,6 +104,8 @@ async function loadWishlistIndexFromFiles(): Promise<WishlistIndexEntry[]> {
           name: doc.profile.name,
           title: doc.config.title,
           profileImageUrl: doc.profile.profileImageUrl,
+          giftCount: doc.products?.length ?? 0,
+          reservedCount: reservedFromProducts(doc.products),
         });
       }
       if (lists.length > 0) {
@@ -106,6 +128,8 @@ async function loadWishlistIndexFromFiles(): Promise<WishlistIndexEntry[]> {
           name: parsed.data.profile.name,
           title: parsed.data.config.title,
           profileImageUrl: parsed.data.profile.profileImageUrl,
+          giftCount: parsed.data.products?.length ?? 0,
+          reservedCount: reservedFromProducts(parsed.data.products),
         },
       ];
     }
@@ -117,6 +141,22 @@ async function loadWishlistIndexFromFiles(): Promise<WishlistIndexEntry[]> {
 export async function loadWishlistIndex(): Promise<WishlistIndexEntry[]> {
   try {
     const entries = await listWishlistsWithProfiles();
+    const { getRepositories } = await import("@/lib/repositories");
+    const items = await getRepositories().wishlistItems.list();
+    const countByWishlist = new Map<string, number>();
+    const reservedByWishlist = new Map<string, number>();
+    for (const item of items) {
+      countByWishlist.set(
+        item.wishlistId,
+        (countByWishlist.get(item.wishlistId) ?? 0) + 1,
+      );
+      if (item.reservedByName) {
+        reservedByWishlist.set(
+          item.wishlistId,
+          (reservedByWishlist.get(item.wishlistId) ?? 0) + 1,
+        );
+      }
+    }
     const lists = entries
       .filter((entry) => entry.wishlist.isPublic)
       .map((entry) => ({
@@ -124,6 +164,8 @@ export async function loadWishlistIndex(): Promise<WishlistIndexEntry[]> {
         name: entry.profile?.displayName ?? entry.wishlist.title,
         title: entry.wishlist.title,
         profileImageUrl: entry.profile?.profileImageUrl ?? null,
+        giftCount: countByWishlist.get(entry.wishlist.id) ?? 0,
+        reservedCount: reservedByWishlist.get(entry.wishlist.id) ?? 0,
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
     if (lists.length > 0) return lists;

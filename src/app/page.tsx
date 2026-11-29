@@ -6,8 +6,8 @@ import { loadWishlistIndex } from "@/lib/public/load-wishlist";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "WishScouts — Family wishlists",
-  description: "Choose a wishlist to browse gifts and reserve something special.",
+  title: "Santa’s Nice List | WishScouts",
+  description: "See who’s on Santa’s Nice List and open their Christmas wishlists.",
 };
 
 export default async function HomePage() {
