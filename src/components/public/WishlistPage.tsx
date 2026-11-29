@@ -608,6 +608,12 @@ function ProductTile({
   onImageError: () => void;
 }) {
   const lowest = computeLowestPrice(product);
+  const preferred = sortOffersByPrice(product.offers)[0] ?? null;
+  const logoUrl = preferred
+    ? retailerLogoUrl({ url: preferred.url, retailer: preferred.retailer })
+    : product.sourceUrl
+      ? retailerLogoUrl({ url: product.sourceUrl })
+      : null;
   const isReserved = Boolean(product.reservedByName);
   const displayName = formatProductTitle(product.name);
   const imageSrc =
@@ -659,8 +665,18 @@ function ProductTile({
           <span className="line-clamp-2 break-words">{displayName}</span>
         </h2>
         <div className="mt-auto flex flex-col gap-2">
-          <p className="font-display text-lg text-pine-deep sm:text-xl">
-            {formatUsd(lowest ?? product.originalPrice)}
+          <p className="flex items-center gap-2 font-display text-lg text-pine-deep sm:text-xl">
+            {logoUrl ? (
+              <Image
+                src={logoUrl}
+                alt={preferred?.retailer ? `${preferred.retailer} logo` : "Retailer"}
+                width={18}
+                height={18}
+                className="h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm bg-white object-contain sm:h-5 sm:w-5"
+                unoptimized
+              />
+            ) : null}
+            <span>{formatUsd(lowest ?? product.originalPrice)}</span>
           </p>
           {isReserved ? (
             <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-pine-soft px-3 py-2.5 text-xs font-semibold text-pine sm:text-sm">
@@ -807,7 +823,7 @@ function ProductDetailModal({
           <div className="flex flex-col gap-4 p-5 pt-0 sm:p-6 sm:pl-4 sm:pt-5">
             <div className="pr-8">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pine">
-                {product.category} · {product.priority} priority
+                {product.category}
               </p>
               <h2 className="mt-1 font-display text-2xl text-pine-deep sm:text-3xl">
                 {displayName}
