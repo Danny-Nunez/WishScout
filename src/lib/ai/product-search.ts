@@ -1,9 +1,18 @@
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { getSearchModel, runStructuredAi } from "@/lib/ai/client";
 import { CategorySchema } from "@/lib/schemas/wishlist";
 import { sanitizeText } from "@/lib/security/sanitize";
 import { enrichAndVerifySearchHits } from "@/lib/ai/enrich-search-hits";
 import { JULIET_SHOPPING_PROFILE } from "@/lib/shopping/juliet-profile";
+import {
+  comparePrices,
+  formatPriceRange,
+  hasSovrnApiKey,
+  hasSovrnSecretKey,
+  recommendProducts,
+  type SovrnProductHit,
+} from "@/lib/sovrn";
 import {
   isLikelyProductPageUrl,
   productUrlDedupeKey,
@@ -298,9 +307,96 @@ Only amazon.com/dp/... URLs.`,
   });
 }
 
+function sovrnHitToSearchHit(
+  hit: SovrnProductHit,
+  clothingQuery: boolean,
+  clothingSize: string | null,
+): ProductSearchHit | null {
+  const sourceUrl = hit.sourceUrl || hit.deepLink;
+  if (!sourceUrl || !isLikelyProductPageUrl(sourceUrl)) return null;
+  const price = hit.salePrice ?? hit.originalPrice;
+  return {
+    name: hit.name,
+    brand: hit.brand,
+    description: hit.description,
+    category: null,
+    originalPrice: price,
+    imageUrl: hit.imageUrl,
+    sourceUrl,
+    retailer: hit.retailer,
+    preferredSize: clothingQuery ? clothingSize : null,
+    whyMatch: "Sovrn Commerce match",
+  };
+}
+
+async function searchSovrnFirstPass(params: {
+  text: string;
+  ctx: ReturnType<typeof mergeContext>;
+  clothingQuery: boolean;
+  needCount: number;
+}): Promise<{ hits: ProductSearchHit[]; warnings: string[] }> {
+  const { text, ctx, clothingQuery, needCount } = params;
+  const warnings: string[] = [];
+  if (!hasSovrnApiKey()) return { hits: [], warnings };
+
+  const priceRange = formatPriceRange(ctx.minBudget, ctx.maxBudget);
+  let products: SovrnProductHit[] = [];
+
+  if (hasSovrnSecretKey()) {
+    const compared = await comparePrices({
+      searchKeywords: text,
+      priceRange,
+      limit: Math.min(16, Math.max(needCount, 8)),
+      market: "usd_en",
+    });
+    if (compared.error) {
+      warnings.push(`Sovrn compare skipped: ${compared.error}`);
+    }
+    products = compared.products;
+  }
+
+  if (products.length === 0) {
+    const pageUrl = `wishscout/search/${createHash("sha1")
+      .update(`${text}|${priceRange ?? ""}|${ctx.minResults}`)
+      .digest("hex")
+      .slice(0, 16)}`;
+    const recommended = await recommendProducts({
+      content: [
+        `Find shoppable products for: ${text}.`,
+        `Age ${ctx.ageMin}-${ctx.ageMax}, preference ${ctx.genderPreference}, occasion ${ctx.occasion}.`,
+        ctx.preferredRetailers.length
+          ? `Preferred retailers: ${ctx.preferredRetailers.join(", ")}.`
+          : "",
+        clothingQuery && ctx.clothingSize ? `Clothing size ${ctx.clothingSize}.` : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+      pageUrl,
+      title: text.slice(0, 80),
+      numProducts: Math.min(50, Math.max(needCount, 8)),
+      market: "usd_en",
+      priceRange,
+    });
+    if (recommended.error) {
+      warnings.push(`Sovrn recommend skipped: ${recommended.error}`);
+    }
+    products = recommended.products;
+  }
+
+  const hits = products
+    .map((hit) => sovrnHitToSearchHit(hit, clothingQuery, ctx.clothingSize ?? null))
+    .filter((hit): hit is ProductSearchHit => Boolean(hit));
+
+  if (hits.length > 0) {
+    warnings.push(`Sovrn returned ${hits.length} candidate product(s).`);
+  }
+  return { hits, warnings };
+}
+
 /**
  * Web-search for shoppable products using Juliet's discovery profile context.
  * Query-first (not clothing-forced). Verifies live URLs/images.
+ * Tries Sovrn Commerce first when configured, then OpenAI web search.
  */
 export async function searchProductsOnWeb(
   query: string,
@@ -378,9 +474,26 @@ export async function searchProductsOnWeb(
     }
   }
 
-  // Pass 1: main shopping search
+  // Pass 0: Sovrn Commerce (best-effort; OpenAI fills gaps)
   {
-    const needCount = Math.min(MAX_SEARCH_RESULTS, Math.max(minResults, 12));
+    const sovrn = await searchSovrnFirstPass({
+      text,
+      ctx,
+      clothingQuery,
+      needCount: Math.min(MAX_SEARCH_RESULTS, Math.max(minResults, 8)),
+    });
+    warnings.push(...sovrn.warnings);
+    if (sovrn.hits.length > 0) {
+      await ingestAiResults(sovrn.hits, []);
+    }
+  }
+
+  // Pass 1: main shopping search
+  if (verified.length < minResults) {
+    const needCount = Math.min(
+      MAX_SEARCH_RESULTS,
+      Math.max(minResults - verified.length, 8),
+    );
     const result = await runShoppingPass({
       text,
       ctx,

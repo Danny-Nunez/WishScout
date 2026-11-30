@@ -1,4 +1,5 @@
 import type { Product, RetailerOffer } from "@/lib/schemas/wishlist";
+import { isQualifyingNewOffer } from "@/lib/pricing/condition";
 
 export function offerTotal(offer: RetailerOffer): number | null {
   if (offer.price == null) return null;
@@ -16,27 +17,23 @@ export function sortOffersByPrice(offers: RetailerOffer[]): RetailerOffer[] {
   });
 }
 
+function qualifyingOffers(product: Product): RetailerOffer[] {
+  return product.offers.filter(isQualifyingNewOffer);
+}
+
 export function computeLowestPrice(product: Product): number | null {
-  const totals = sortOffersByPrice(product.offers)
-    .filter((o) => o.condition === "new")
+  const totals = sortOffersByPrice(qualifyingOffers(product))
     .map(offerTotal)
     .filter((n): n is number => n != null);
   return totals.length ? Math.min(...totals) : null;
 }
 
-/** Source/preferred retailer first, otherwise the cheapest new offer. */
+/** Source/preferred retailer first, otherwise the cheapest new offer. Never used/open-box. */
 export function computeDisplayOffer(product: Product): RetailerOffer | null {
-  const preferred =
-    product.offers.find((o) => o.isPreferred && o.condition === "new") ??
-    product.offers.find((o) => o.isPreferred);
+  const eligible = qualifyingOffers(product);
+  const preferred = eligible.find((o) => o.isPreferred);
   if (preferred) return preferred;
-  return (
-    sortOffersByPrice(product.offers).find(
-      (o) => o.condition === "new" && o.price != null,
-    ) ??
-    sortOffersByPrice(product.offers)[0] ??
-    null
-  );
+  return sortOffersByPrice(eligible).find((o) => o.price != null) ?? null;
 }
 
 export function computeDisplayPrice(product: Product): number | null {

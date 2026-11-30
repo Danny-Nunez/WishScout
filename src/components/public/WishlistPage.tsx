@@ -26,6 +26,7 @@ import {
   formatUsd,
   sortOffersByPrice,
 } from "@/lib/pricing/calculate";
+import { isQualifyingNewOffer } from "@/lib/pricing/condition";
 import { sortProducts } from "@/lib/pricing/sort";
 import { BRAND } from "@/lib/constants";
 import { retailerLogoUrl } from "@/lib/url/retailer-from-url";
@@ -728,6 +729,7 @@ function ProductDetailModal({
 
   const lowest = computeDisplayPrice(product);
   const preferred = computeDisplayOffer(product);
+  const newOffers = product.offers.filter(isQualifyingNewOffer);
   const savings =
     product.originalPrice != null && lowest != null && product.originalPrice > lowest
       ? Math.round((product.originalPrice - lowest) * 100) / 100
@@ -922,8 +924,8 @@ function ProductDetailModal({
                       Best observed at{" "}
                       <span className="font-semibold text-ink">{preferred.retailer}</span>
                       {" · "}
-                      {product.offers.length} retailer{" "}
-                      {product.offers.length === 1 ? "offer" : "offers"}
+                      {newOffers.length} retailer{" "}
+                      {newOffers.length === 1 ? "offer" : "offers"}
                     </>
                   ) : (
                     "No retailer offers saved yet"
@@ -955,7 +957,9 @@ function ProductDetailModal({
                       </tr>
                     </thead>
                     <tbody>
-                      {sortOffersByPrice(product.offers).map((offer) => {
+                      {sortOffersByPrice(
+                        product.offers.filter(isQualifyingNewOffer),
+                      ).map((offer) => {
                         const offerLogo = retailerLogoUrl({
                           url: offer.url,
                           retailer: offer.retailer,

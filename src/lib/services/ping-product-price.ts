@@ -1,11 +1,12 @@
+import { findOffersForProduct, lookupLivePriceForProduct } from "@/lib/ai/operations";
+import { inferOfferCondition, isQualifyingNewOffer } from "@/lib/pricing/condition";
 import { getRepositories } from "@/lib/repositories";
 import { newId, nowIso, type CatalogProduct } from "@/lib/schemas/collections";
+import { sanitizeText, sanitizeUrl } from "@/lib/security/sanitize";
 import { extractProductMetadata } from "@/lib/url/extract-metadata";
 import { safeFetchText } from "@/lib/url/fetch-safe";
 import { retailerFromUrl } from "@/lib/url/retailer-from-url";
 import { fetchTargetLivePrice, targetTcinFromUrl } from "@/lib/url/target-price";
-import { findOffersForProduct, lookupLivePriceForProduct } from "@/lib/ai/operations";
-import { sanitizeText, sanitizeUrl } from "@/lib/security/sanitize";
 
 export type LivePricePing = {
   productId: string;
@@ -280,7 +281,20 @@ export async function pingProductLivePrice(
       sourceUrl: product.sourceUrl,
     });
 
-    const usable = found.offers.filter((offer) => sanitizeUrl(offer.url) && offer.price != null);
+    const usable = found.offers
+      .map((offer) => {
+        const url = sanitizeUrl(offer.url);
+        if (!url || offer.price == null) return null;
+        const notes = offer.notes ? sanitizeText(offer.notes, 300) : null;
+        const condition = inferOfferCondition({
+          condition: offer.condition,
+          notes,
+          url,
+        });
+        if (!isQualifyingNewOffer({ condition, notes, url })) return null;
+        return { ...offer, url, notes, condition };
+      })
+      .filter((offer): offer is NonNullable<typeof offer> => Boolean(offer));
     if (usable.length === 0) {
       await repos.products.upsert({
         ...product,
@@ -307,7 +321,7 @@ export async function pingProductLivePrice(
 
     let bestSale: number | null = null;
     for (const [index, offer] of usable.entries()) {
-      const url = sanitizeUrl(offer.url)!;
+      const url = offer.url;
       const record = {
         id: newId(),
         productId: product.id,
@@ -319,7 +333,7 @@ export async function pingProductLivePrice(
         inStock: offer.inStock,
         condition: offer.condition,
         matchConfidence: offer.matchConfidence,
-        notes: offer.notes ? sanitizeText(offer.notes, 300) : null,
+        notes: offer.notes,
         isPreferred: index === 0,
         approved: true,
         retrievedAt: stamp,

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isQualifyingNewOffer } from "@/lib/pricing/condition";
 
 export const SCHEMA_VERSION = 1 as const;
 
@@ -154,7 +155,7 @@ export type ManualProductInput = z.infer<typeof ManualProductInputSchema>;
 
 export function lowestOfferPrice(product: Product): number | null {
   const prices = product.offers
-    .filter((o) => o.price != null && o.condition === "new")
+    .filter((o) => o.price != null && isQualifyingNewOffer(o))
     .map((o) => (o.price ?? 0) + (o.shipping ?? 0));
   if (prices.length === 0) return null;
   return Math.min(...prices);
@@ -168,10 +169,11 @@ export function potentialSavings(product: Product): number | null {
 }
 
 export function preferredOffer(product: Product): RetailerOffer | null {
-  const preferred = product.offers.find((o) => o.isPreferred);
+  const eligible = product.offers.filter(isQualifyingNewOffer);
+  const preferred = eligible.find((o) => o.isPreferred);
   if (preferred) return preferred;
-  const sorted = [...product.offers]
+  const sorted = [...eligible]
     .filter((o) => o.price != null)
     .sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
-  return sorted[0] ?? product.offers[0] ?? null;
+  return sorted[0] ?? null;
 }

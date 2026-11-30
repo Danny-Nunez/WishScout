@@ -42,10 +42,31 @@ function titleCaseHost(host: string): string {
     .join(" ");
 }
 
+function unwrapAffiliateDestination(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "sovrn.co" || host.endsWith(".sovrn.co") || host === "redirect.viglink.com") {
+      const dest =
+        parsed.searchParams.get("u") ||
+        parsed.searchParams.get("out") ||
+        parsed.searchParams.get("url");
+      if (dest) {
+        const decoded = decodeURIComponent(dest);
+        if (decoded.startsWith("http")) return decoded;
+      }
+    }
+  } catch {
+    /* keep raw */
+  }
+  return rawUrl;
+}
+
 function hostFromUrl(rawUrl: string | null | undefined): string | null {
   if (!rawUrl) return null;
   try {
-    return new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
+    const destination = unwrapAffiliateDestination(rawUrl);
+    return new URL(destination).hostname.toLowerCase().replace(/^www\./, "");
   } catch {
     return null;
   }

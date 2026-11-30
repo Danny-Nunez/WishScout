@@ -226,8 +226,9 @@ export async function PATCH(request: Request) {
         (offer) => offer.productId === product.id,
       );
       const preferred =
-        offers.find((offer) => offer.isPreferred) ??
+        offers.find((offer) => offer.isPreferred && offer.condition === "new") ??
         offers.find((offer) => offer.condition === "new") ??
+        offers.find((offer) => offer.isPreferred) ??
         offers[0] ??
         null;
       const retailer = retailerFromUrl(

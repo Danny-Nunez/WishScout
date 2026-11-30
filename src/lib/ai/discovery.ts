@@ -17,6 +17,11 @@ import {
   type RecommendationItem,
   type RecommendationRun,
 } from "@/lib/schemas/collections";
+import {
+  formatPriceRange,
+  hasSovrnApiKey,
+  recommendProducts,
+} from "@/lib/sovrn";
 
 const AiDiscoveryResponseSchema = z.object({
   items: z.array(
@@ -155,6 +160,83 @@ function toRecommendationItems(
   return items;
 }
 
+async function seedFromSovrn(params: {
+  query: DiscoveryQuery;
+  pageSize: number;
+  excludeNames: string[];
+}): Promise<RecommendationItem[]> {
+  if (!hasSovrnApiKey() || params.query.retailerCategoryUrl) return [];
+
+  const { query, pageSize, excludeNames } = params;
+  const exclude = new Set(excludeNames.map(normalizeName));
+  const priceRange = formatPriceRange(query.minBudget, query.maxBudget);
+  const pageUrl = `wishscout/discovery/${hashDiscoveryQuery(query).slice(0, 20)}`;
+  const content = [
+    `Gift ideas for ages ${query.ageMin}-${query.ageMax}, preference ${query.genderPreference}.`,
+    `Occasion: ${query.occasion}.`,
+    query.interests.length ? `Interests: ${query.interests.join(", ")}.` : "",
+    query.categories.length ? `Categories: ${query.categories.join(", ")}.` : "",
+    query.preferredRetailers.length
+      ? `Preferred retailers: ${query.preferredRetailers.join(", ")}.`
+      : "",
+    query.clothingSize ? `Clothing size: ${query.clothingSize}.` : "",
+    query.shoeSize ? `Shoe size: ${query.shoeSize}.` : "",
+    priceRange ? `Budget USD range: ${priceRange}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const { products, error } = await recommendProducts({
+    content,
+    pageUrl,
+    title: `Wishscout gifts ${query.ageMin}-${query.ageMax}`,
+    numProducts: Math.min(50, Math.max(pageSize, 8)),
+    market: "usd_en",
+    priceRange,
+  });
+  if (error) {
+    console.warn("[discovery.sovrn]", error);
+  }
+  if (products.length === 0) return [];
+
+  const stamp = nowIso();
+  const items: RecommendationItem[] = [];
+  for (const product of products) {
+    if (items.length >= pageSize) break;
+    const key = normalizeName(product.name);
+    if (!key || exclude.has(key)) continue;
+    const productUrl = product.sourceUrl || product.deepLink;
+    const urls = sanitizeUrlList([productUrl].filter(Boolean) as string[]);
+    const imageUrl = product.imageUrl ? sanitizeUrlList([product.imageUrl])[0] ?? null : null;
+    items.push(
+      RecommendationItemSchema.parse({
+        id: newId(),
+        name: product.name,
+        brand: product.brand,
+        model: null,
+        description: product.description,
+        imageUrl,
+        category: null,
+        recommendedAgeMin: query.ageMin,
+        recommendedAgeMax: query.ageMax,
+        interests: query.interests.slice(0, 8),
+        advertisedPrice: product.salePrice ?? product.originalPrice,
+        retailer: product.retailer,
+        productUrl: urls[0] ?? null,
+        sourceUrls: urls,
+        recommendationReason: "Suggested by Sovrn Commerce recommendations",
+        researchTimestamp: stamp,
+        popularityEvidence: null,
+        suggestionKind: "ai_suggestion",
+        status: "pending",
+        linkedProductId: null,
+      }),
+    );
+    exclude.add(key);
+  }
+  return resolveRecommendationImages(items);
+}
+
 async function researchPage(params: {
   query: DiscoveryQuery;
   pageSize: number;
@@ -168,15 +250,30 @@ async function researchPage(params: {
       excludeNames,
     });
   }
+
+  // Prefer Sovrn seed on the first page only (same pageUrl is cached by Sovrn).
+  const seeded =
+    excludeNames.length === 0
+      ? await seedFromSovrn({ query, pageSize, excludeNames })
+      : [];
+  if (seeded.length >= pageSize) return seeded.slice(0, pageSize);
+
   const categoryHint =
     query.categories.length > 0
       ? query.categories.join(", ")
       : CategorySchema.options.join(", ");
 
   const excludeBlock =
-    excludeNames.length > 0
-      ? `\nDo NOT repeat any of these already shown gifts:\n- ${excludeNames.slice(0, 80).join("\n- ")}`
+    excludeNames.length > 0 || seeded.length > 0
+      ? `\nDo NOT repeat any of these already shown gifts:\n- ${[
+          ...excludeNames,
+          ...seeded.map((item) => item.name),
+        ]
+          .slice(0, 80)
+          .join("\n- ")}`
       : "";
+
+  const remaining = Math.max(1, pageSize - seeded.length);
 
   const result = await runStructuredAi({
     operation: "gift-discovery",
@@ -185,9 +282,9 @@ async function researchPage(params: {
     useWebSearch: true,
     maxWebSearches: 4,
     maxOutputTokens: 8000,
-    estimatedInputTokens: 1800 + Math.min(excludeNames.length, 40) * 8,
+    estimatedInputTokens: 1800 + Math.min(excludeNames.length + seeded.length, 40) * 8,
     instructions: `You are a careful gift researcher for WishScouts.
-Find up to ${pageSize} NEW gift ideas for shopping in ${query.country} using web search.
+Find up to ${remaining} NEW gift ideas for shopping in ${query.country} using web search.
 Keep each description and recommendationReason under 120 characters.
 Keep popularityEvidence.summary under 100 characters.
 Never invent prices, popularity metrics, product URLs, or image URLs. Use null when unverified.
@@ -218,7 +315,7 @@ Shoe size (US kids): ${query.shoeSize || "not specified"}
 Clothing size: ${query.clothingSize || "not specified"}
 Preferred retailers: ${query.preferredRetailers.join(", ") || "Amazon, Target, Walmart, Best Buy, LEGO"}
 Categories focus: ${categoryHint}
-Count: ${pageSize}
+Count: ${remaining}
 ${excludeBlock}
 
 When interests or categories include shoes/clothing, prioritize hot/trending items that match the given sizes.
@@ -232,12 +329,13 @@ Skip aggregator/search pages.`,
     ],
   });
 
-  const items = toRecommendationItems(
-    result.data.items,
-    new Set(excludeNames.map(normalizeName)),
-    pageSize,
-  );
-  return resolveRecommendationImages(items);
+  const exclude = new Set([
+    ...excludeNames.map(normalizeName),
+    ...seeded.map((item) => normalizeName(item.name)),
+  ]);
+  const aiItems = toRecommendationItems(result.data.items, exclude, remaining);
+  const merged = [...seeded, ...(await resolveRecommendationImages(aiItems))];
+  return merged.slice(0, pageSize);
 }
 
 export async function findCachedDiscovery(

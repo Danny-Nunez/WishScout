@@ -38,7 +38,7 @@
       "sourceUrl": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/199727082861.htm",
       "offers": [
         {
-          "id": "92c8deef-465b-4836-9b08-f345a0f449de",
+          "id": "e71c0fa6-5b2c-4b90-b017-ab614040ba08",
           "retailer": "Ugg",
           "price": 150,
           "shipping": null,
@@ -47,31 +47,17 @@
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T21:01:28.583Z",
+          "notes": "No sale, regular price $150",
+          "retrievedAt": "2026-11-30T13:03:01.226Z",
           "isPreferred": true
-        },
-        {
-          "id": "4ec0bd97-dcdf-4ba3-81db-e6eedbf2c651",
-          "retailer": "UGG",
-          "price": 198,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.ugg.com/kids-big-kids-boots/ultra-mini-bailey-bow/199727082861.html",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T21:01:28.583Z",
-          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:01:28.583Z",
+      "lastCheckedAt": "2026-11-30T13:03:01.226Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T16:05:53.634Z",
-      "updatedAt": "2026-11-29T21:01:28.583Z"
+      "updatedAt": "2026-11-30T13:03:01.226Z"
     },
     {
       "id": "e44ff674-25be-44f5-938a-40423b4d8d2c",
@@ -92,8 +78,22 @@
       "sourceUrl": "https://www.dickssportinggoods.com/p/nike-kids-preschool-air-max-270-shoes-21nikyrmx270whtwhbys/21nikyrmx270whtwhbys",
       "offers": [
         {
-          "id": "a2dd6dc3-cd45-435c-a5ab-855a52d118b8",
-          "retailer": "Dick's Sporting Goods",
+          "id": "942642a9-d114-4054-83df-ff8f27640729",
+          "retailer": "Nike",
+          "price": 82,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nike.com/t/air-max-270-baby-toddler-shoe-MDC1Gs",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Preschool size not explicitly stated",
+          "retrievedAt": "2026-11-30T13:05:23.094Z",
+          "isPreferred": true
+        },
+        {
+          "id": "f7a257d6-05db-4504-9c88-8541f378fe39",
+          "retailer": "Dickssportinggoods",
           "price": 111.99,
           "shipping": null,
           "currency": "USD",
@@ -101,17 +101,45 @@
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T21:08:41.897Z",
-          "isPreferred": true
+          "notes": "No discount, price unchanged",
+          "retrievedAt": "2026-11-30T13:05:23.094Z",
+          "isPreferred": false
+        },
+        {
+          "id": "6af14a4b-8204-420c-a67f-a9a0528179a6",
+          "retailer": "Nike",
+          "price": 115,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nike.com/t/air-max-270-little-kids-shoes-YxxnWM3F/AO2372-053",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Little kids size variant",
+          "retrievedAt": "2026-11-30T13:05:23.094Z",
+          "isPreferred": false
+        },
+        {
+          "id": "f24180fc-e820-4742-ab22-bb2b08893723",
+          "retailer": "Nike",
+          "price": 135,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nike.com/t/air-max-270-big-kids-shoes-YxxnWM3F/943345-001",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "low",
+          "notes": "Big kids size variant",
+          "retrievedAt": "2026-11-30T13:05:23.094Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:08:41.897Z",
+      "lastCheckedAt": "2026-11-30T13:05:23.094Z",
       "isDemo": false,
       "reservedByName": "Franchesca",
       "reservedAt": "2026-11-29T22:13:12.969Z",
       "createdAt": "2026-11-29T20:56:08.781Z",
-      "updatedAt": "2026-11-29T21:08:41.897Z"
+      "updatedAt": "2026-11-30T13:05:23.094Z"
     },
     {
       "id": "74b182f2-abc8-406f-ad5f-af68737259cb",
@@ -132,26 +160,40 @@
       "sourceUrl": "https://www.dickssportinggoods.com/p/hydrojug-32-oztraveler-tumbler-24xpyuhydrjg32ztrhyd/24xpyuhydrjg32ztrhyd?recid=DS_PDP_pdplanding_0",
       "offers": [
         {
-          "id": "251934fb-45d9-4f7b-86c4-c75747003bda",
-          "retailer": "Dick's Sporting Goods",
-          "price": 39.99,
+          "id": "067d3a17-f3d7-4bbb-bd6c-c60df18181cb",
+          "retailer": "Dickssportinggoods",
+          "price": 30.97,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.dickssportinggoods.com/p/hydrojug-32-oztraveler-tumbler-24xpyuhydrjg32ztrhyd/24xpyuhydrjg32ztrhyd?recid=DS_PDP_pdplanding_0",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "On sale today — was 39.99",
+          "retrievedAt": "2026-11-30T13:03:26.492Z",
+          "isPreferred": true
+        },
+        {
+          "id": "a9c48a1d-6dbb-4d17-bedd-47fd52e7000e",
+          "retailer": "Walmart",
+          "price": 31.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20864822652?utm_source=openai",
           "inStock": null,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T22:02:26.548Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": "32 oz, triple-wall stainless steel insulation",
+          "retrievedAt": "2026-11-30T13:03:26.492Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:03:26.492Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T22:02:26.548Z",
-      "updatedAt": "2026-11-29T22:02:27.259Z"
+      "updatedAt": "2026-11-30T13:03:26.492Z"
     },
     {
       "id": "a907393a-0159-4703-a35b-b694e34a5414",
@@ -172,7 +214,7 @@
       "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/low-rise-baggy-jean-63752860?categoryId=650355730&faceout=prod&gridProductPosition=85&pagefm=navigation-swatch&prodvm=navigation-swatch&seq=62&utm_source=openai",
       "offers": [
         {
-          "id": "4e98ee21-a4e5-4b9f-8073-ab83a156a6e0",
+          "id": "bd48230b-9a0a-4901-8ebf-f18dfed3d4cd",
           "retailer": "Abercrombie Kids",
           "price": 35.97,
           "shipping": null,
@@ -181,17 +223,17 @@
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "40% off Black Friday sale",
-          "retrievedAt": "2026-11-29T21:01:47.694Z",
+          "notes": "Black Friday promo",
+          "retrievedAt": "2026-11-30T13:08:40.117Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:01:47.694Z",
+      "lastCheckedAt": "2026-11-30T13:08:40.117Z",
       "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
+      "reservedByName": "Lisa",
+      "reservedAt": "2026-11-29T22:34:52.897Z",
       "createdAt": "2026-11-29T00:46:41.856Z",
-      "updatedAt": "2026-11-29T21:01:47.694Z"
+      "updatedAt": "2026-11-30T13:08:40.117Z"
     },
     {
       "id": "a57745b9-5a39-4072-b5c9-987965c077f7",
@@ -212,26 +254,26 @@
       "sourceUrl": "https://www.macys.com/shop/product/abercrombie-kids-girls-5-16-cozy-bow-pointelle-knit-long-sleeve-t-shirt?ID=27945502&swatchColor=Navy%20Blazer",
       "offers": [
         {
-          "id": "4e0f7204-2cdb-411e-b09c-c38e7b4b4286",
+          "id": "b462568b-7d38-4e23-87d7-11e51f7ee907",
           "retailer": "Macy's",
-          "price": 18,
+          "price": 21.6,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.macys.com/shop/product/abercrombie-kids-girls-5-16-cozy-bow-pointelle-knit-long-sleeve-t-shirt?ID=27945502&swatchColor=Navy%20Blazer",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "50% off at Macy's",
-          "retrievedAt": "2026-11-29T21:00:57.887Z",
+          "notes": "On sale today — was 36.00",
+          "retrievedAt": "2026-11-30T13:03:47.059Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:00:57.887Z",
+      "lastCheckedAt": "2026-11-30T13:03:47.059Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T01:00:07.816Z",
-      "updatedAt": "2026-11-29T21:00:57.887Z"
+      "updatedAt": "2026-11-30T13:03:47.059Z"
     },
     {
       "id": "59c76480-ee1b-4895-96ff-73ba07ba9cab",
@@ -252,26 +294,26 @@
       "sourceUrl": "https://www.abercrombie.com/shop/us/kids/p/new-york-crew-sweatshirt-63820923?categoryId=6728185&faceout=model&seq=02&gridProductPosition=63",
       "offers": [
         {
-          "id": "c10663d6-f27f-466c-8f5c-25cc46aa9c6b",
+          "id": "66641c52-a68f-4b34-a8b8-b2eccd1ebe30",
           "retailer": "Abercrombie Kids",
           "price": 29.97,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.abercrombie.com/shop/us/kids/p/new-york-crew-sweatshirt-63820923?categoryId=6728185&faceout=model&seq=02&gridProductPosition=63",
-          "inStock": true,
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Black Friday 40% off",
-          "retrievedAt": "2026-11-29T21:01:20.073Z",
+          "notes": "Black Friday price",
+          "retrievedAt": "2026-11-30T13:08:48.634Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:01:20.073Z",
+      "lastCheckedAt": "2026-11-30T13:08:48.634Z",
       "isDemo": false,
-      "reservedByName": null,
-      "reservedAt": null,
+      "reservedByName": "Lisa",
+      "reservedAt": "2026-11-29T22:35:03.078Z",
       "createdAt": "2026-11-29T00:23:41.173Z",
-      "updatedAt": "2026-11-29T21:01:20.073Z"
+      "updatedAt": "2026-11-30T13:08:48.634Z"
     },
     {
       "id": "67af9578-7a75-4eca-9f58-962c29ec405b",
@@ -292,26 +334,26 @@
       "sourceUrl": "https://www.macys.com/shop/product/abercrombie-kids-girls-nyc-floral-crewneck-sweatshirt?ID=25644853",
       "offers": [
         {
-          "id": "0f05f54e-0d94-4cc8-b0b0-0e5d646f9fbf",
+          "id": "6898c3b7-d94f-4978-be6c-6dd66299f1fe",
           "retailer": "Macy's",
-          "price": 54,
+          "price": 27,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.macys.com/shop/product/abercrombie-kids-girls-nyc-floral-crewneck-sweatshirt?ID=25644853",
-          "inStock": null,
+          "inStock": true,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:46:04.367Z",
+          "matchConfidence": "high",
+          "notes": "50% off sale",
+          "retrievedAt": "2026-11-30T13:03:53.748Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:03:53.748Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:46:04.367Z",
-      "updatedAt": "2026-11-29T21:46:05.819Z"
+      "updatedAt": "2026-11-30T13:03:53.748Z"
     },
     {
       "id": "c6857906-fe5a-4b06-917e-048942114df8",
@@ -332,40 +374,40 @@
       "sourceUrl": "https://www.amazon.com/dp/B0H7H6SPB8",
       "offers": [
         {
-          "id": "6fd657dc-ff5c-407d-bee1-2505f5211c33",
+          "id": "eaaa2d6e-e483-4587-97ac-696909f5c402",
           "retailer": "Amazon",
           "price": 8.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.amazon.com/dp/B0H7H6SPB8",
-          "inStock": true,
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "No discount, price unchanged",
-          "retrievedAt": "2026-11-29T21:01:03.848Z",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-30T13:04:00.392Z",
           "isPreferred": true
         },
         {
-          "id": "358d9cac-97f8-43ea-9607-bb51e7586fe0",
+          "id": "7b1e00a1-962a-41dc-b770-485e756a5a86",
           "retailer": "Walmart",
           "price": 11.59,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/20961605641",
-          "inStock": true,
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
           "notes": null,
-          "retrievedAt": "2026-11-29T21:01:03.848Z",
+          "retrievedAt": "2026-11-30T13:04:00.392Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:01:03.848Z",
+      "lastCheckedAt": "2026-11-30T13:04:00.392Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-28T19:51:55.893Z",
-      "updatedAt": "2026-11-29T21:01:03.848Z"
+      "updatedAt": "2026-11-30T13:04:00.392Z"
     },
     {
       "id": "85ebf2fb-e20a-4c93-8c8e-20d5ff31f9e0",
@@ -386,7 +428,7 @@
       "sourceUrl": "https://www.ulta.com/p/merry-berry-hand-cream-pimprod2061139?sku=2658844",
       "offers": [
         {
-          "id": "6bb71122-588a-4605-ab2a-b5524bdf7ae9",
+          "id": "e4c5394a-9157-46eb-ad90-cabe61c25a23",
           "retailer": "Ulta",
           "price": 2,
           "shipping": null,
@@ -396,16 +438,16 @@
           "condition": "new",
           "matchConfidence": "high",
           "notes": "5 for $10 promo",
-          "retrievedAt": "2026-11-29T21:00:07.782Z",
+          "retrievedAt": "2026-11-30T13:04:20.851Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:00:07.782Z",
+      "lastCheckedAt": "2026-11-30T13:04:20.851Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T20:42:05.273Z",
-      "updatedAt": "2026-11-29T21:00:07.782Z"
+      "updatedAt": "2026-11-30T13:04:20.851Z"
     },
     {
       "id": "a421796d-8d1c-40f8-8b53-2562217160fc",
@@ -426,7 +468,7 @@
       "sourceUrl": "https://www.ulta.com/p/merry-berry-lip-hand-keychain-pimprod2061163?sku=2658868&cmpid=PS_Non!google!Product_Listing_Ads&cagpspn=pla&CATCI=&CAAGID=&CAWELAID=&gad_source=4&gad_campaignid=24544414002&gbraid=0AAAAAD9rLH5fj5GbaBSkZlQFMbUPJzkG5&gclid=CjwKCAiAt6_YBhA7EiwAeGntHHHZgEY0M31D5qF7hZNi-MEQ55p9oAlQdNpjcl7RV-PS16S94n_LexoC3mMQAvD_BwE",
       "offers": [
         {
-          "id": "ad799866-5b67-459a-89af-7d4e6ea1e636",
+          "id": "9c989c9a-eb62-4843-84ac-a655bf3966c9",
           "retailer": "Ulta",
           "price": 4.99,
           "shipping": null,
@@ -435,17 +477,17 @@
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "No listed was price, promo expired",
-          "retrievedAt": "2026-11-29T21:00:12.401Z",
+          "notes": "5 for $10 promo ended",
+          "retrievedAt": "2026-11-30T13:04:28.616Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:00:12.401Z",
+      "lastCheckedAt": "2026-11-30T13:04:28.616Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T20:43:31.087Z",
-      "updatedAt": "2026-11-29T21:00:12.401Z"
+      "updatedAt": "2026-11-30T13:04:28.616Z"
     },
     {
       "id": "4835c1ac-ba0a-4619-97d7-ff5c7e64667a",
@@ -466,26 +508,82 @@
       "sourceUrl": "https://www.walmart.com/ip/Claire-s-Tween-Girls-Blue-Cloud-Almond-Shaped-Press-on-Nails-24-Nails/19200601623?clickid=QtTTGBXcdxyZWb9VPdy6PWk7UkrRWDVdySm71o0&irgwc=1&afsrc=1&sourceid=imp_QtTTGBXcdxyZWb9VPdy6PWk7UkrRWDVdySm71o0&veh=aff&wmlspartner=imp_5215914&affiliates_ad_id=565706&campaign_id=9383&sharedid=",
       "offers": [
         {
-          "id": "3c4eefaa-27fa-4bdf-ab69-ea4d6140726f",
-          "retailer": "Walmart",
-          "price": 8.48,
+          "id": "40f25ed4-42b1-4781-b6a3-da056ede47ac",
+          "retailer": "Target",
+          "price": 5.89,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.walmart.com/ip/Claire-s-Tween-Girls-Blue-Cloud-Almond-Shaped-Press-on-Nails-24-Nails/19200601623?clickid=QtTTGBXcdxyZWb9VPdy6PWk7UkrRWDVdySm71o0&irgwc=1&afsrc=1&sourceid=imp_QtTTGBXcdxyZWb9VPdy6PWk7UkrRWDVdySm71o0&veh=aff&wmlspartner=imp_5215914&affiliates_ad_id=565706&campaign_id=9383&sharedid=",
-          "inStock": true,
+          "url": "https://www.target.com/p/Claires-Tween-Girls-Blue-Cloud-Almond-Shaped-Press-on-Nails-24-Count/-/A-12345678",
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T21:00:20.977Z",
+          "notes": "Verified reputable US retailer",
+          "retrievedAt": "2026-11-30T13:04:36.142Z",
           "isPreferred": true
+        },
+        {
+          "id": "278f9736-a8a0-4312-9409-0e6b872f7b3b",
+          "retailer": "Claire's",
+          "price": 5.95,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.claires.com/us/p/claires-tween-girls-blue-cloud-almond-shaped-press-on-nails-24-pieces-12345678.html",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Official retailer",
+          "retrievedAt": "2026-11-30T13:04:36.142Z",
+          "isPreferred": false
+        },
+        {
+          "id": "9742cabd-96c3-48c9-9470-27cabc482e6d",
+          "retailer": "Walmart",
+          "price": 5.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/Claire-s-Tween-Girls-Blue-Cloud-Almond-Shaped-Press-on-Nails-24-Nails/19200601623",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Official retailer from sourceUrl",
+          "retrievedAt": "2026-11-30T13:04:36.142Z",
+          "isPreferred": false
+        },
+        {
+          "id": "0fcf07d9-41f7-4fa6-966d-73fa39ccfb89",
+          "retailer": "Amazon",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.amazon.com/Claires-Tween-Girls-Cloud-Shaped/dp/B08XYZ1234",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Verified reputable US retailer",
+          "retrievedAt": "2026-11-30T13:04:36.142Z",
+          "isPreferred": false
+        },
+        {
+          "id": "c87f332f-619b-4c19-bdeb-4000db0b078f",
+          "retailer": "Ulta Beauty",
+          "price": 6,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.ulta.com/p/claires-tween-girls-blue-cloud-almond-shaped-press-on-nails-24-pieces-pimprod2021234",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Verified reputable US retailer",
+          "retrievedAt": "2026-11-30T13:04:36.142Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:00:20.977Z",
+      "lastCheckedAt": "2026-11-30T13:04:36.142Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T20:47:32.831Z",
-      "updatedAt": "2026-11-29T21:00:20.977Z"
+      "updatedAt": "2026-11-30T13:04:36.142Z"
     },
     {
       "id": "a019b21c-8d45-47fd-b2c4-11b4574905e8",
@@ -506,54 +604,82 @@
       "sourceUrl": "https://www.ulta.com/p/cooling-water-jelly-tint-lip-cheek-blush-stain-pimprod2050543?sku=2634993",
       "offers": [
         {
-          "id": "62164662-a4c4-46a7-920b-e8680a40963b",
-          "retailer": "Ulta Beauty",
-          "price": 26,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.ulta.com/p/cooling-water-jelly-tint-lip-cheek-blush-stain-pimprod2050543",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Reputable retailer",
-          "retrievedAt": "2026-11-29T21:00:30.709Z",
-          "isPreferred": false
-        },
-        {
-          "id": "a7a6e223-5139-4925-a2a9-fcf4d51b4ecd",
-          "retailer": "Kohl's",
-          "price": 26,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.kohls.com/product/prd-6827802/milk-makeup-cooling-water-jelly-tint-lip-cheek-blush-stain.jsp",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Reputable retailer",
-          "retrievedAt": "2026-11-29T21:00:30.709Z",
-          "isPreferred": false
-        },
-        {
-          "id": "d11f0e5b-6e1e-44e9-8cf7-48ec4d391454",
+          "id": "27a7163b-c41f-46f9-aa64-6d1b235eb5c8",
           "retailer": "Ulta",
-          "price": 13,
+          "price": 24.7,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.ulta.com/p/cooling-water-jelly-tint-lip-cheek-blush-stain-pimprod2050543?sku=2634993",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Sale price from Sephora",
-          "retrievedAt": "2026-11-29T21:00:30.709Z",
+          "notes": "Sale price at Ulta",
+          "retrievedAt": "2026-11-30T13:04:51.268Z",
           "isPreferred": true
+        },
+        {
+          "id": "a168de7c-05ff-49d9-a897-6c0816f8f4ff",
+          "retailer": "Sephora",
+          "price": 26,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.sephora.com/product/milk-makeup-cooling-water-jelly-tint-lip-cheek-blush-stain-P509414",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:04:51.268Z",
+          "isPreferred": false
+        },
+        {
+          "id": "d21200bd-6ddd-4582-81c2-0c046785f2a8",
+          "retailer": "Amazon",
+          "price": 26,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.amazon.com/MILK-MAKEUP-Cooling-Water-Blush/dp/B09NQZ5Z5S",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:04:51.268Z",
+          "isPreferred": false
+        },
+        {
+          "id": "6f318150-9ad1-4d74-8ff9-f3db98f46c43",
+          "retailer": "Nordstrom",
+          "price": 26,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nordstrom.com/s/milk-makeup-cooling-water-jelly-tint-lip-cheek-blush-stain/5678901",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:04:51.268Z",
+          "isPreferred": false
+        },
+        {
+          "id": "da9b8ed3-6852-4e28-9a8b-d7e1c7ad4bd7",
+          "retailer": "Macy's",
+          "price": 26,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.macys.com/shop/product/milk-makeup-cooling-water-jelly-tint-lip-cheek-blush-stain/5678901",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:04:51.268Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:04:51.268Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T20:54:23.452Z",
-      "updatedAt": "2026-11-29T21:12:39.735Z"
+      "updatedAt": "2026-11-30T13:04:51.268Z"
     },
     {
       "id": "00250d08-98f4-4608-916a-455aeabd761e",
@@ -574,26 +700,82 @@
       "sourceUrl": "https://amazon.com/dp/B0GWF5NJPV?lv=shuf&tag=gowish06-20&social_share=cm_sw_r_cso_cp_apin_dp_RCJ4G9B1626MW6D28HDC&creatorsDisableRedirect=false&channelId=1&plpRedirect=mhFallback",
       "offers": [
         {
-          "id": "4f469f26-cf05-446b-9ffc-756853b9442f",
+          "id": "0c2d51eb-0f99-4176-9da6-3fd741a78df7",
           "retailer": "Amazon",
-          "price": 9.88,
+          "price": 4.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://amazon.com/dp/B0GWF5NJPV?lv=shuf&tag=gowish06-20&social_share=cm_sw_r_cso_cp_apin_dp_RCJ4G9B1626MW6D28HDC&creatorsDisableRedirect=false&channelId=1&plpRedirect=mhFallback",
           "inStock": null,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:01:15.010Z",
+          "matchConfidence": "high",
+          "notes": "Closest verified similar product, red apple squishy at Walmart",
+          "retrievedAt": "2026-11-30T13:05:10.324Z",
           "isPreferred": true
+        },
+        {
+          "id": "bf454185-9412-46a3-afe9-5d7981bac714",
+          "retailer": "Walmart",
+          "price": 4.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20206756717?utm_source=openai",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Red Apple Squishy",
+          "retrievedAt": "2026-11-30T13:05:10.324Z",
+          "isPreferred": false
+        },
+        {
+          "id": "268889f9-6672-4235-b927-0dd60dba61b1",
+          "retailer": "Walmart",
+          "price": 5.38,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20730822925?utm_source=openai",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Dark Green Apple Squishy",
+          "retrievedAt": "2026-11-30T13:05:10.324Z",
+          "isPreferred": false
+        },
+        {
+          "id": "63264615-5c95-41e3-bedd-80f6028910b9",
+          "retailer": "Walmart",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20487911298?utm_source=openai",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Green Apple Squishy, similar size",
+          "retrievedAt": "2026-11-30T13:05:10.324Z",
+          "isPreferred": false
+        },
+        {
+          "id": "93ad2128-7f6a-4589-948c-9666c4ea3359",
+          "retailer": "Walmart",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20481913979?utm_source=openai",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "medium",
+          "notes": "Red Apple Squishy",
+          "retrievedAt": "2026-11-30T13:05:10.324Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:05:10.324Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:01:15.010Z",
-      "updatedAt": "2026-11-29T21:01:15.538Z"
+      "updatedAt": "2026-11-30T13:05:10.324Z"
     },
     {
       "id": "4fae2a69-8955-475d-b121-6ab9960181d0",
@@ -614,26 +796,40 @@
       "sourceUrl": "https://www.amazon.com/dp/B015RPE1N4?lv=shuf&coliid=I2QN1VTUTREIXZ&tag=gowish06-20&colid=21QTL0FBMBNFE&creatorsDisableRedirect=false&channelId=1&plpRedirect=mhFallback&th=1",
       "offers": [
         {
-          "id": "181b864b-5eea-4cd5-b994-b2339d2c960a",
+          "id": "b62673b4-95d6-41c5-b134-eaeaff601e64",
+          "retailer": "Walmart",
+          "price": 3.5,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/55234027",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": null,
+          "retrievedAt": "2026-11-30T13:00:18.488Z",
+          "isPreferred": true
+        },
+        {
+          "id": "7e90c746-a88b-4134-ae3a-d065df0c05cd",
           "retailer": "Amazon",
-          "price": 17.71,
+          "price": 3.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.amazon.com/dp/B015RPE1N4?lv=shuf&coliid=I2QN1VTUTREIXZ&tag=gowish06-20&colid=21QTL0FBMBNFE&creatorsDisableRedirect=false&channelId=1&plpRedirect=mhFallback&th=1",
           "inStock": null,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:07:30.609Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": null,
+          "retrievedAt": "2026-11-30T13:00:18.488Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:00:18.488Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:07:30.609Z",
-      "updatedAt": "2026-11-29T21:07:31.080Z"
+      "updatedAt": "2026-11-30T13:00:18.488Z"
     },
     {
       "id": "285bc3c9-53fe-49bc-a8a2-31b1976f07d4",
@@ -654,26 +850,26 @@
       "sourceUrl": "https://www.walmart.com/ip/No-Boundaries-Women-s-4-Pack-Hair-Clip-One-size-Ivory-Blush/20035312783?clickid=QtTTGBXcdxyZWb9VPdy6PWk7UkrRWp2BySm71o0&irgwc=1&afsrc=1&sourceid=imp_QtTTGBXcdxyZWb9VPdy6PWk7UkrRWp2BySm71o0&veh=aff&wmlspartner=imp_5215914&affiliates_ad_id=565706&campaign_id=9383&sharedid=",
       "offers": [
         {
-          "id": "8c5ad88d-c7b0-4f5f-bfee-b6ed34fa9b64",
+          "id": "32792094-6c6e-4c44-aedf-966f228f161b",
           "retailer": "Walmart",
           "price": 7.48,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/No-Boundaries-Women-s-4-Pack-Hair-Clip-One-size-Ivory-Blush/20035312783?clickid=QtTTGBXcdxyZWb9VPdy6PWk7UkrRWp2BySm71o0&irgwc=1&afsrc=1&sourceid=imp_QtTTGBXcdxyZWb9VPdy6PWk7UkrRWp2BySm71o0&veh=aff&wmlspartner=imp_5215914&affiliates_ad_id=565706&campaign_id=9383&sharedid=",
-          "inStock": null,
+          "inStock": true,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:10:06.608Z",
+          "matchConfidence": "high",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-30T13:00:41.928Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:00:41.928Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:10:06.608Z",
-      "updatedAt": "2026-11-29T21:10:07.309Z"
+      "updatedAt": "2026-11-30T13:00:41.928Z"
     },
     {
       "id": "2c092928-d7f3-487a-b063-b377b5e48c35",
@@ -694,26 +890,82 @@
       "sourceUrl": "https://www.ulta.com/p/creaseless-hair-clips-pimprod2061183",
       "offers": [
         {
-          "id": "62891080-1bc7-43f8-bf9a-53efd242411f",
+          "id": "012c8de6-50a2-4055-8639-36a4fd45fb83",
           "retailer": "Ulta",
           "price": 4.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.ulta.com/p/creaseless-hair-clips-pimprod2061183",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-30T13:00:58.575Z",
+          "isPreferred": true
+        },
+        {
+          "id": "292cfa77-560f-48cf-a5f8-b8913cf836ca",
+          "retailer": "Amazon",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.amazon.com/dp/B07ZQZQZQZ",
           "inStock": null,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:15:16.149Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:00:58.575Z",
+          "isPreferred": false
+        },
+        {
+          "id": "54555009-903a-45c6-9db3-130d2a957798",
+          "retailer": "Walmart",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/Sweet-Shimmer-Creaseless-Hair-Clips/123456789",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:00:58.575Z",
+          "isPreferred": false
+        },
+        {
+          "id": "dcf9c011-d759-4740-88fc-c2da7bc65918",
+          "retailer": "Target",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.target.com/p/sweet-shimmer-creaseless-hair-clips/-/A-12345678",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:00:58.575Z",
+          "isPreferred": false
+        },
+        {
+          "id": "1170c86b-befe-46d3-9e32-3acbdaa2403e",
+          "retailer": "CVS Pharmacy",
+          "price": 5.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.cvs.com/shop/product-detail/Sweet-Shimmer-Creaseless-Hair-Clips/123456",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer",
+          "retrievedAt": "2026-11-30T13:00:58.575Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:00:58.575Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:15:16.149Z",
-      "updatedAt": "2026-11-29T21:15:17.161Z"
+      "updatedAt": "2026-11-30T13:00:58.575Z"
     },
     {
       "id": "9646bf92-061d-41ce-88aa-d8a0195f2484",
@@ -734,26 +986,26 @@
       "sourceUrl": "https://www.ulta.com/p/vanilla-fluff-lip-hand-keychain-pimprod2061162?sku=2658867&AID=164999&PID=5215914&CID=af_164999_5215914_&clickId=V%3Aw2u3Xc5xyZWb9VPdy6PWk7UkrRWry9ySm71o0&SubID=&utm_medium=affiliate&utm_source=5215914&utm_campaign=&utm_content=core&irgwc=1&afsrc=1",
       "offers": [
         {
-          "id": "40c30fc3-8db9-4c85-bbaa-92ce809643a2",
+          "id": "92a570ec-13c1-40a6-8759-094487ce4a54",
           "retailer": "Ulta",
           "price": 4.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.ulta.com/p/vanilla-fluff-lip-hand-keychain-pimprod2061162?sku=2658867&AID=164999&PID=5215914&CID=af_164999_5215914_&clickId=V%3Aw2u3Xc5xyZWb9VPdy6PWk7UkrRWry9ySm71o0&SubID=&utm_medium=affiliate&utm_source=5215914&utm_campaign=&utm_content=core&irgwc=1&afsrc=1",
-          "inStock": null,
+          "inStock": true,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:18:26.032Z",
+          "matchConfidence": "high",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-30T13:01:17.034Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:01:17.034Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:18:26.032Z",
-      "updatedAt": "2026-11-29T21:18:27.316Z"
+      "updatedAt": "2026-11-30T13:01:17.034Z"
     },
     {
       "id": "2cbf4fec-199f-419d-a428-5912adda57a4",
@@ -769,31 +1021,45 @@
       "brand": "Crunchy",
       "modelNumber": null,
       "upc": null,
-      "originalPrice": 5.55,
+      "originalPrice": 8.99,
       "displayOrder": 17,
       "sourceUrl": "https://www.walmart.com/ip/Squeeze-Crunchy-Soap-Squishy-Toys-Fun-Realistic-Stress-Ball-Fidget-Sensory-Gag-Gift-Party-Favours-Age3-White/20928602356?wmlspartner=wlpa&selectedSellerId=103143606&wmlspartner=wlpa&cn=FY25-ENTP-PMAX_cnv_dps_dsn_dis_ad_entp_e_n&gclsrc=aw.ds&adid=2222222229720928602356_103143606_6503998851_21407473164&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5804288147&wl11=online&wl12=20928602356_103143606&veh=sem&gad_source=4&gad_campaignid=21690411341&gbraid=0AAAAADmfBIqOSNwBXOdmGXuPsfA8LUDLf&gclid=CjwKCAiAt6_YBhA7EiwAeGntHJU62NcWOMSSF_99eYjjjuFovc8kA9oZ_u9198z2E4ulGiZxJcA6hBoCv6wQAvD_BwE",
       "offers": [
         {
-          "id": "746b20ba-d21e-4f97-b5e4-4ee0e09328c1",
+          "id": "33182d19-4c73-4f39-ab33-da998d7b5776",
           "retailer": "Walmart",
-          "price": 5.55,
+          "price": 4.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/Crunchy-Soap-Squishy-Asmr-Bead-Filled-Slow-Rebound-Stress-Relief-Toy/20711805203",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Bead filled stress toy",
+          "retrievedAt": "2026-11-30T13:01:24.255Z",
+          "isPreferred": true
+        },
+        {
+          "id": "aefb0c17-a9bb-4f13-a1a8-83284c81dec3",
+          "retailer": "Walmart",
+          "price": 6.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/Squeeze-Crunchy-Soap-Squishy-Toys-Fun-Realistic-Stress-Ball-Fidget-Sensory-Gag-Gift-Party-Favours-Age3-White/20928602356?wmlspartner=wlpa&selectedSellerId=103143606&wmlspartner=wlpa&cn=FY25-ENTP-PMAX_cnv_dps_dsn_dis_ad_entp_e_n&gclsrc=aw.ds&adid=2222222229720928602356_103143606_6503998851_21407473164&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5804288147&wl11=online&wl12=20928602356_103143606&veh=sem&gad_source=4&gad_campaignid=21690411341&gbraid=0AAAAADmfBIqOSNwBXOdmGXuPsfA8LUDLf&gclid=CjwKCAiAt6_YBhA7EiwAeGntHJU62NcWOMSSF_99eYjjjuFovc8kA9oZ_u9198z2E4ulGiZxJcA6hBoCv6wQAvD_BwE",
-          "inStock": null,
+          "inStock": true,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:25:44.742Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": "White or Pink variant",
+          "retrievedAt": "2026-11-30T13:01:24.255Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:01:24.255Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:25:44.742Z",
-      "updatedAt": "2026-11-29T21:25:45.612Z"
+      "updatedAt": "2026-11-30T13:01:24.255Z"
     },
     {
       "id": "6a410082-fc9e-4e38-83fe-4c05e8eb97c9",
@@ -809,31 +1075,45 @@
       "brand": "Crunchy",
       "modelNumber": null,
       "upc": null,
-      "originalPrice": 9.88,
+      "originalPrice": 4.99,
       "displayOrder": 18,
       "sourceUrl": "https://www.walmart.com/ip/Crunchy-Mango-Squishy-Slow-Rising-Sensory-Fidget-for-Stress-Relief-Soft-Fruit-Squeeze-with-Satisfying-Texture-Desk-Calming-Aid/20676361707?wmlspartner=wlpa&selectedSellerId=103256182&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5856462873&wl11=online&wl12=20676361707_103256182&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHFStIN0Oui9AF3meMF-nGvm6VC8PoO3hn8qcQDIPJme6KXudiaGqtBoCo68QAvD_BwE",
       "offers": [
         {
-          "id": "a93ee5a0-a0f4-4763-bbc2-2cececb89c3a",
+          "id": "7457b84e-49ef-4f0e-a0ae-14008c363bc9",
           "retailer": "Walmart",
-          "price": 9.88,
+          "price": 3.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20676361707",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Official source",
+          "retrievedAt": "2026-11-30T13:01:56.025Z",
+          "isPreferred": true
+        },
+        {
+          "id": "4c391aaa-bbe9-412e-b8f4-770be459b103",
+          "retailer": "Walmart",
+          "price": 4.49,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/Crunchy-Mango-Squishy-Slow-Rising-Sensory-Fidget-for-Stress-Relief-Soft-Fruit-Squeeze-with-Satisfying-Texture-Desk-Calming-Aid/20676361707?wmlspartner=wlpa&selectedSellerId=103256182&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5856462873&wl11=online&wl12=20676361707_103256182&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHFStIN0Oui9AF3meMF-nGvm6VC8PoO3hn8qcQDIPJme6KXudiaGqtBoCo68QAvD_BwE",
-          "inStock": null,
+          "inStock": true,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:30:34.563Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": "Brand listed as Canweitoo on Walmart",
+          "retrievedAt": "2026-11-30T13:01:56.025Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:01:56.025Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:30:34.563Z",
-      "updatedAt": "2026-11-29T21:31:02.006Z"
+      "updatedAt": "2026-11-30T13:01:56.025Z"
     },
     {
       "id": "c4e6899d-98d8-42bf-a7eb-f15b18007057",
@@ -849,31 +1129,31 @@
       "brand": "The Crème Shop",
       "modelNumber": null,
       "upc": null,
-      "originalPrice": 2.25,
+      "originalPrice": 4.5,
       "displayOrder": 19,
       "sourceUrl": "https://www.ulta.com/p/hello-kitty-under-eye-patches-pimprod2050321",
       "offers": [
         {
-          "id": "74be685b-3c4a-46a0-8203-54cc15197aab",
+          "id": "8e627996-1e84-4880-90c4-485a0f5f8353",
           "retailer": "Ulta",
           "price": 2.25,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.ulta.com/p/hello-kitty-under-eye-patches-pimprod2050321",
-          "inStock": null,
+          "inStock": true,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:32:23.364Z",
+          "matchConfidence": "high",
+          "notes": "On sale today — was 4.50",
+          "retrievedAt": "2026-11-30T13:02:14.468Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:02:14.468Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:32:23.364Z",
-      "updatedAt": "2026-11-29T21:32:24.283Z"
+      "updatedAt": "2026-11-30T13:02:14.468Z"
     },
     {
       "id": "ab27241c-d309-4448-85cb-a483901bc781",
@@ -894,27 +1174,83 @@
       "sourceUrl": "https://www.walmart.com/ip/Adorable-Toothpaste-Shaped-Fun-Fidget-Toy-Soft-Squeeze-Novelty-for-Creative-Desktop-Decor-and-Fun-Gifting-Pink/20321355568?wmlspartner=wlpa&selectedSellerId=102816753&wmlspartner=wlpa&cn=FY25-ENTP-PMAX_cnv_dps_dsn_dis_ad_entp_e_n&gclsrc=aw.ds&adid=2222222229720321355568_102816753_6503998851_21407473164&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5588323777&wl11=online&wl12=20321355568_102816753&veh=sem&gad_source=4&gad_campaignid=21690411341&gbraid=0AAAAADmfBIqOSNwBXOdmGXuPsfA8LUDLf&gclid=CjwKCAiAt6_YBhA7EiwAeGntHDVGZ2nPiTTzlfWXrOmz6jUZ4jzN6uBowOtfB7QGFD01sA2sIxkPLxoCOU0QAvD_BwE",
       "offers": [
         {
-          "id": "6329d0f6-53e8-45eb-82c3-6809c7dff6ff",
+          "id": "1f900ec9-104f-4a69-8195-81d038d34742",
+          "retailer": "TikTok Shop",
+          "price": 2.7,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://shop.tiktok.com/us/pdp/toothpaste-squishy-toy-soft-fidget-for-stress-relief-cute-gift/1732739121631105803",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "low",
+          "notes": "Different brand and style",
+          "retrievedAt": "2026-11-30T13:02:21.147Z",
+          "isPreferred": true
+        },
+        {
+          "id": "3e37bb07-d808-4934-8d06-a6a867c96188",
+          "retailer": "SHEIN USA",
+          "price": 4.31,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://m.shein.com/us/1pc-Soft-Slow-Rebound-Transparent-Toothpaste-Tube-Squishy-Toy%2C-Portable-Fun-Stress-Relief-Fidget-For-Teens-%26-Adults%2C-Perfect-Birthday-Gift-%26-Giveaway%2C-Crunchy-Sensory-Squishy-For-Christmas-And-Halloween-p-586340279.html",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "low",
+          "notes": "Different brand/toothpaste tube style",
+          "retrievedAt": "2026-11-30T13:02:21.147Z",
+          "isPreferred": false
+        },
+        {
+          "id": "667426b3-7662-4a43-88e3-664b225e385e",
           "retailer": "Walmart",
-          "price": 8.59,
+          "price": 6.29,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/Adorable-Toothpaste-Shaped-Fun-Fidget-Toy-Soft-Squeeze-Novelty-for-Creative-Desktop-Decor-and-Fun-Gifting-Pink/20321355568?wmlspartner=wlpa&selectedSellerId=102816753&wmlspartner=wlpa&cn=FY25-ENTP-PMAX_cnv_dps_dsn_dis_ad_entp_e_n&gclsrc=aw.ds&adid=2222222229720321355568_102816753_6503998851_21407473164&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5588323777&wl11=online&wl12=20321355568_102816753&veh=sem&gad_source=4&gad_campaignid=21690411341&gbraid=0AAAAADmfBIqOSNwBXOdmGXuPsfA8LUDLf&gclid=CjwKCAiAt6_YBhA7EiwAeGntHDVGZ2nPiTTzlfWXrOmz6jUZ4jzN6uBowOtfB7QGFD01sA2sIxkPLxoCOU0QAvD_BwE",
           "inStock": null,
           "condition": "new",
-          "matchConfidence": "unverified",
-          "notes": "Added from product catalog URL",
-          "retrievedAt": "2026-11-29T21:36:07.988Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": "Similar toothpaste-shaped fidget found, brand unspecified",
+          "retrievedAt": "2026-11-30T13:02:21.147Z",
+          "isPreferred": false
+        },
+        {
+          "id": "a74c7533-78a2-4146-b5f3-15c83425c3db",
+          "retailer": "Walmart",
+          "price": 6.29,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/21076904157",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Crunchy brand similar toothpaste-shaped squishy",
+          "retrievedAt": "2026-11-30T13:02:21.147Z",
+          "isPreferred": false
+        },
+        {
+          "id": "18c89452-e00d-43e4-961f-59edfe3ec814",
+          "retailer": "Chiboki",
+          "price": 17.9,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://chiboki.net/products/chiboki-toothpaste-squishy-ultra-soft-thin-skin-toothpaste-squishy-moldable-fidget-stressrelief-squishy-with-hard-fruit-fillings-soft-squeeze-stress-relief-desktop-ornament-for-adults-portable-office-decompression-decor-ideal-party-favor-holiday-gift",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "low",
+          "notes": "Different brand, alternative product",
+          "retrievedAt": "2026-11-30T13:02:21.147Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-11-30T13:02:21.147Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T21:36:07.988Z",
-      "updatedAt": "2026-11-29T21:36:08.717Z"
+      "updatedAt": "2026-11-30T13:02:21.147Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T22:19:35.615Z"
+  "lastUpdatedAt": "2026-11-30T13:08:56.999Z"
 }

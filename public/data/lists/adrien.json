@@ -38,26 +38,68 @@
       "sourceUrl": "https://www.footlocker.com/product/ugg-tasman-ii-mens/74671BLK.html",
       "offers": [
         {
-          "id": "aed52f9c-b862-4f47-a05b-b4f93952c4ab",
-          "retailer": "Foot Locker",
+          "id": "be2e2fc0-6b54-449b-ae00-604ef5b3ba65",
+          "retailer": "Zappos",
+          "price": 129.95,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.zappos.com/p/mens-ugg-tasman-ii/product/10007038",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Reputable retailer with verified price",
+          "retrievedAt": "2026-11-30T13:08:03.045Z",
+          "isPreferred": true
+        },
+        {
+          "id": "2eaa25ea-1403-480c-b3f6-9331e6cbc637",
+          "retailer": "Footlocker",
           "price": 130,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.footlocker.com/product/ugg-tasman-ii-mens/74671BLK.html",
-          "inStock": true,
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Black — current Foot Locker list price",
-          "retrievedAt": "2026-11-29T22:19:33.712Z",
-          "isPreferred": true
+          "notes": "Regular price, no sale",
+          "retrievedAt": "2026-11-30T13:08:03.045Z",
+          "isPreferred": false
+        },
+        {
+          "id": "843e7001-c140-4a8b-b939-ae8352381d78",
+          "retailer": "Foot Locker",
+          "price": 130,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.footlocker.com/product/~/4671DDCC.html",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Verified price",
+          "retrievedAt": "2026-11-30T13:08:03.045Z",
+          "isPreferred": false
+        },
+        {
+          "id": "58506fb4-ecb0-4f70-b23f-92184bc0aa3a",
+          "retailer": "Foot Locker",
+          "price": 140,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.footlocker.com/product/~/55175070.html",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Verified price",
+          "retrievedAt": "2026-11-30T13:08:03.045Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T22:19:33.712Z",
+      "lastCheckedAt": "2026-11-30T13:08:03.045Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T16:50:34.924Z",
-      "updatedAt": "2026-11-29T22:19:33.712Z"
+      "updatedAt": "2026-11-30T13:08:03.045Z"
     },
     {
       "id": "327ce63b-d8a4-4b89-99c5-a6d733ba9381",
@@ -78,26 +120,40 @@
       "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221?wmlspartner=wlpa&selectedSellerId=101535360&adid=2222222229220640569221_10001554709_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20640569221_10001554709&wl14=Pok%C3%A9mon%2030th%20Celebration%20Elite%20Trainer%20Box&veh=sem&gclid=e131d3daadc615e96678b8d6d234fa3e&gclsrc=3p.ds&msclkid=e131d3daadc615e96678b8d6d234fa3e",
       "offers": [
         {
-          "id": "38397cde-f109-4918-96cf-710e632f7cac",
+          "id": "e756d886-8168-4019-91a0-2c524bc4353a",
           "retailer": "Walmart",
-          "price": 69.97,
+          "price": 115.96,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221?wmlspartner=wlpa&selectedSellerId=101535360&adid=2222222229220640569221_10001554709_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20640569221_10001554709&wl14=Pok%C3%A9mon%2030th%20Celebration%20Elite%20Trainer%20Box&veh=sem&gclid=e131d3daadc615e96678b8d6d234fa3e&gclsrc=3p.ds&msclkid=e131d3daadc615e96678b8d6d234fa3e",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:58:37.304Z",
+          "notes": "On sale today — was 237.98",
+          "retrievedAt": "2026-11-30T13:07:22.492Z",
           "isPreferred": true
+        },
+        {
+          "id": "eed30aa8-0fc7-47b7-b7da-e735969e8e03",
+          "retailer": "Walmart",
+          "price": 116.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/20640569221",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "From sourceUrl",
+          "retrievedAt": "2026-11-30T13:07:22.492Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:58:37.304Z",
+      "lastCheckedAt": "2026-11-30T13:07:22.492Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T19:43:15.035Z",
-      "updatedAt": "2026-11-29T20:58:37.304Z"
+      "updatedAt": "2026-11-30T13:07:22.492Z"
     },
     {
       "id": "4c3fc745-b8b9-435d-979e-111933cd691f",
@@ -118,7 +174,21 @@
       "sourceUrl": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
       "offers": [
         {
-          "id": "25ca5664-9fc4-41dc-ac3f-4e7be18a5446",
+          "id": "4a390241-a7e9-47e6-b4d2-72114173c9a6",
+          "retailer": "Nordstrom",
+          "price": 150,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-zip-hoodie/8564201?utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Vintage Black color",
+          "retrievedAt": "2026-11-30T13:07:39.289Z",
+          "isPreferred": true
+        },
+        {
+          "id": "0a15a65d-f8b3-43ee-b341-790f32eff5ad",
           "retailer": "Nordstrom",
           "price": 170,
           "shipping": null,
@@ -128,44 +198,30 @@
           "condition": "new",
           "matchConfidence": "high",
           "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T20:59:42.972Z",
+          "retrievedAt": "2026-11-30T13:07:39.289Z",
           "isPreferred": false
         },
         {
-          "id": "e7882db1-816c-4961-9dca-128fe6e4e302",
-          "retailer": "Walmart",
-          "price": 230,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.walmart.com/ip/17844414260?utm_source=openai",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "medium",
-          "notes": "XL only, Desert Sand color",
-          "retrievedAt": "2026-11-29T20:59:42.972Z",
-          "isPreferred": false
-        },
-        {
-          "id": "2a484f63-02e1-4760-8974-1da510f959be",
+          "id": "8e9f3968-a281-4d4b-b531-57c6e6103f41",
           "retailer": "Nordstrom",
-          "price": 160,
+          "price": 170,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720",
+          "url": "https://www.nordstrom.com/s/fear-of-god-essentials-classic-full-zip-hoodie/9312720?utm_source=openai",
           "inStock": true,
           "condition": "new",
-          "matchConfidence": "medium",
-          "notes": "Limited sizes, Concrete Heather/Dark Concrete colors",
-          "retrievedAt": "2026-11-29T20:59:42.972Z",
-          "isPreferred": true
+          "matchConfidence": "high",
+          "notes": "Black color",
+          "retrievedAt": "2026-11-30T13:07:39.289Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:59:42.972Z",
+      "lastCheckedAt": "2026-11-30T13:07:39.289Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T20:08:03.364Z",
-      "updatedAt": "2026-11-29T20:59:42.972Z"
+      "updatedAt": "2026-11-30T13:07:39.289Z"
     },
     {
       "id": "0dd4ec62-910e-415e-9403-be3974161ac2",
@@ -186,7 +242,21 @@
       "sourceUrl": "https://www.target.com/p/dualsense-wireless-controller-for-playstation-5-gray-camo/-/A-87650533",
       "offers": [
         {
-          "id": "0b902b98-3592-485b-8ab1-b6fb5abadfac",
+          "id": "3c2f4420-7086-4dfe-a2cc-f2c66fe38449",
+          "retailer": "Best Buy",
+          "price": 52.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/sony-playstation-5-dualsense-wireless-controller-gray-camouflage/6522931/openbox",
+          "inStock": true,
+          "condition": "used",
+          "matchConfidence": "high",
+          "notes": "Open box offer from Best Buy",
+          "retrievedAt": "2026-11-30T13:01:40.845Z",
+          "isPreferred": true
+        },
+        {
+          "id": "ed7fcd46-2c41-471b-b121-de40fb5e9996",
           "retailer": "Target",
           "price": 54.99,
           "shipping": null,
@@ -196,11 +266,25 @@
           "condition": "new",
           "matchConfidence": "high",
           "notes": "On sale today — was 74.99",
-          "retrievedAt": "2026-11-29T21:02:05.233Z",
-          "isPreferred": true
+          "retrievedAt": "2026-11-30T13:01:40.845Z",
+          "isPreferred": false
         },
         {
-          "id": "661824dd-f4b3-4657-9ebc-5879a05a25bc",
+          "id": "eb54192a-6c41-4877-acfc-c6ee7f43153c",
+          "retailer": "Best Buy",
+          "price": 72.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/sony-playstation-5-dualsense-wireless-controller-gray-camouflage/6522931/refurbished",
+          "inStock": true,
+          "condition": "refurbished",
+          "matchConfidence": "high",
+          "notes": "Refurbished offer from Best Buy",
+          "retrievedAt": "2026-11-30T13:01:40.845Z",
+          "isPreferred": false
+        },
+        {
+          "id": "c009af70-4158-4d4e-8874-f34d39104293",
           "retailer": "Best Buy",
           "price": 74.99,
           "shipping": null,
@@ -209,17 +293,17 @@
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T21:02:05.233Z",
+          "notes": "Reputable US retailer offer",
+          "retrievedAt": "2026-11-30T13:01:40.845Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:02:05.233Z",
+      "lastCheckedAt": "2026-11-30T13:01:40.845Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T17:01:02.449Z",
-      "updatedAt": "2026-11-29T21:02:05.233Z"
+      "updatedAt": "2026-11-30T13:01:40.845Z"
     },
     {
       "id": "e240b9a8-db00-4a24-ad08-467ee52445e7",
@@ -240,7 +324,7 @@
       "sourceUrl": "https://www.target.com/p/25-sony-playstation-gift-card-online/-/A-93522867",
       "offers": [
         {
-          "id": "d1fa249b-bb8f-42dd-8711-a6405e2f9a2f",
+          "id": "ddefedb3-24b9-4fc0-926c-d1c58476b24c",
           "retailer": "Target",
           "price": 25,
           "shipping": null,
@@ -250,39 +334,11 @@
           "condition": "new",
           "matchConfidence": "high",
           "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T21:01:54.102Z",
+          "retrievedAt": "2026-11-30T13:02:42.094Z",
           "isPreferred": true
         },
         {
-          "id": "75c8c1ac-74b1-49aa-95f8-e4d290a1c69b",
-          "retailer": "Target",
-          "price": 25,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.target.com/p/-/A-93168998",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Email delivery",
-          "retrievedAt": "2026-11-29T21:01:54.102Z",
-          "isPreferred": false
-        },
-        {
-          "id": "04e615ee-23fe-470a-9d5d-bdbd3cd16182",
-          "retailer": "Target",
-          "price": 25,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.target.com/p/-/A-93243883",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Birthday gift card, email delivery",
-          "retrievedAt": "2026-11-29T21:01:54.102Z",
-          "isPreferred": false
-        },
-        {
-          "id": "93ddf432-7d76-4fe6-ae20-769ea74c0cd9",
+          "id": "80ea8f81-55dd-4c80-aa07-162e348c1792",
           "retailer": "Best Buy",
           "price": 25,
           "shipping": null,
@@ -291,31 +347,59 @@
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Digital delivery",
-          "retrievedAt": "2026-11-29T21:01:54.102Z",
+          "notes": "digital",
+          "retrievedAt": "2026-11-30T13:02:42.094Z",
           "isPreferred": false
         },
         {
-          "id": "077b3c0c-3124-4c7e-86bb-d5bc24f1fb8a",
+          "id": "b3be84e8-ddfe-423a-942c-92c9ab5e86e8",
           "retailer": "Best Buy",
           "price": 25,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.bestbuy.com/product/sony-25-playstation-store-gift-card/JJG34YKRP5",
+          "url": "https://www.bestbuy.com/product/sony-25-playstation-store-gift-card/6617219",
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Physical card",
-          "retrievedAt": "2026-11-29T21:01:54.102Z",
+          "notes": "physical",
+          "retrievedAt": "2026-11-30T13:02:42.094Z",
+          "isPreferred": false
+        },
+        {
+          "id": "bfc1a004-767e-468d-8157-7529483c0a6c",
+          "retailer": "Best Buy",
+          "price": 25,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/sony-25-playstation-store-gift-card-bow-digital/JJG34YTY8Q",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "digital bow design",
+          "retrievedAt": "2026-11-30T13:02:42.094Z",
+          "isPreferred": false
+        },
+        {
+          "id": "16862bdd-c36d-4518-81a7-0e6569a84732",
+          "retailer": "Best Buy",
+          "price": 25,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/sony-25-playstation-store-gift-card-gift-digital/JJG34YTYLK",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "digital gift design",
+          "retrievedAt": "2026-11-30T13:02:42.094Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:01:54.102Z",
+      "lastCheckedAt": "2026-11-30T13:02:42.094Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T16:57:41.782Z",
-      "updatedAt": "2026-11-29T21:01:54.102Z"
+      "updatedAt": "2026-11-30T13:02:42.094Z"
     },
     {
       "id": "6142cf7d-ae37-4353-b8c5-4c7049e41530",
@@ -331,31 +415,31 @@
       "brand": "Pacsun",
       "modelNumber": null,
       "upc": null,
-      "originalPrice": 99.44,
+      "originalPrice": 116.99,
       "displayOrder": 5,
       "sourceUrl": "https://www.pacsun.com/studio-by-supervsn/camo-full-zip-hoodie-0192603070001.html",
       "offers": [
         {
-          "id": "a431d8b7-d583-48c1-8822-535d39b815ce",
+          "id": "5ba40b4c-592f-46a9-96ef-674e70bd765c",
           "retailer": "Pacsun",
-          "price": 49.72,
+          "price": 81.89,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.pacsun.com/studio-by-supervsn/camo-full-zip-hoodie-0192603070001.html",
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Final price after 50% cart discount",
-          "retrievedAt": "2026-11-29T21:02:18.273Z",
+          "notes": "On sale today — was 116.99",
+          "retrievedAt": "2026-11-30T13:03:07.197Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:02:18.273Z",
+      "lastCheckedAt": "2026-11-30T13:03:07.197Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T18:20:05.723Z",
-      "updatedAt": "2026-11-29T21:02:18.273Z"
+      "updatedAt": "2026-11-30T13:03:07.197Z"
     },
     {
       "id": "4ec3899e-7e57-4840-96c3-5b548648af4b",
@@ -376,26 +460,26 @@
       "sourceUrl": "https://www.pacsun.com/pacsun/washed-black%C2%A0full-zip-hoodie-0193522800034.html",
       "offers": [
         {
-          "id": "4aa90f7b-39e6-4f30-8adb-6445989148e2",
+          "id": "acb90943-9cf8-456b-9b2e-4ac612fe6504",
           "retailer": "Pacsun",
           "price": 35,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.pacsun.com/pacsun/washed-black%C2%A0full-zip-hoodie-0193522800034.html",
-          "inStock": true,
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Cyber Weekend sale ends Nov 29 8:59PM PT",
-          "retrievedAt": "2026-11-29T20:57:34.589Z",
+          "notes": "Price as of Nov 30, 2026; Cyber Weekend deal ended Nov 29",
+          "retrievedAt": "2026-11-30T13:03:18.832Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:57:34.589Z",
+      "lastCheckedAt": "2026-11-30T13:03:18.832Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T18:23:20.431Z",
-      "updatedAt": "2026-11-29T20:57:34.589Z"
+      "updatedAt": "2026-11-30T13:03:18.832Z"
     },
     {
       "id": "87c00c17-be02-4af8-a106-d0f57b6044af",
@@ -416,26 +500,40 @@
       "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-Mega-Evolution-Delta-Reign-Elite-Trainer-Box/20964873413?wmlspartner=wlpa&selectedSellerId=102720283&adid=2222222229220964873413_10002739702_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20964873413_10002739702&wl14=Brand%20Shop%20Directory%20Pokemon%20TCG%20Mega%20Evolution%20Delta%20Reign%20Elite%20Trainer%20Box&veh=sem&gclid=c3d19f4341e113294ec9f44f2ff0862d&gclsrc=3p.ds&msclkid=c3d19f4341e113294ec9f44f2ff0862d",
       "offers": [
         {
-          "id": "9fc84efd-c797-4622-bb47-86f32b13cd6a",
+          "id": "60f33553-4acf-4956-8b65-4c69ac6ce29d",
           "retailer": "Walmart",
-          "price": 49.99,
+          "price": 84.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/Pokemon-TCG-Mega-Evolution-Delta-Reign-Elite-Trainer-Box/20964873413?wmlspartner=wlpa&selectedSellerId=102720283&adid=2222222229220964873413_10002739702_0000000000_569516217&wmlspartner=wmtlabs&wl0=e&wl1=o&wl2=c&wl3=72843111714422&wl4=pla-2324642461006074&wl5=52044&wl6=&wl7=&wl10=Walmart&wl11=Online&wl12=20964873413_10002739702&wl14=Brand%20Shop%20Directory%20Pokemon%20TCG%20Mega%20Evolution%20Delta%20Reign%20Elite%20Trainer%20Box&veh=sem&gclid=c3d19f4341e113294ec9f44f2ff0862d&gclsrc=3p.ds&msclkid=c3d19f4341e113294ec9f44f2ff0862d",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:57:42.392Z",
+          "notes": "Elite Trainer Box at Walmart",
+          "retrievedAt": "2026-11-30T13:05:45.688Z",
           "isPreferred": true
+        },
+        {
+          "id": "26e5005c-9579-4a5a-b05d-3a794983e594",
+          "retailer": "Walmart",
+          "price": 84.99,
+          "shipping": 0,
+          "currency": "USD",
+          "url": "https://business.walmart.com/ip/Pokemon-TCG-Mega-Evolution-Delta-Reign-Elite-Trainer-Box/20964873413?classType=REGULAR&conditionGroupCode=4&utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": null,
+          "retrievedAt": "2026-11-30T13:05:45.688Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:57:42.392Z",
+      "lastCheckedAt": "2026-11-30T13:05:45.688Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T18:27:21.993Z",
-      "updatedAt": "2026-11-29T20:57:42.392Z"
+      "updatedAt": "2026-11-30T13:05:45.688Z"
     },
     {
       "id": "dc51d77e-6248-4943-9404-626517c1ee3a",
@@ -456,40 +554,68 @@
       "sourceUrl": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080&camp=CSE:DSG_2302793343339_pla_aud-1919512009086:pla-2302793343339_148857915304_18513984652&segment=&gclsrc=aw.ds&gad_source=4&gad_campaignid=18513984652&gbraid=0AAAAADv4bTY7DFuYPTzSVqEcn8tN67nhW&gclid=CjwKCAiAt6_YBhA7EiwAeGntHKtgYjUbISTsr9m3GpznTsE-Tu5IbHSiPPiR1vNSUSJp57iS-P3xdxoCR6cQAvD_BwE",
       "offers": [
         {
-          "id": "27faebd5-b370-4af4-9a27-bbdff0eb8407",
-          "retailer": "Dick's Sporting Goods",
-          "price": 49.98,
+          "id": "120d5fc3-5ea4-49d6-8f19-6d925e43ff5e",
+          "retailer": "Walmart",
+          "price": 66.47,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/19636707342",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Dark Grey Heather color",
+          "retrievedAt": "2026-11-30T13:06:08.177Z",
+          "isPreferred": false
+        },
+        {
+          "id": "fda86141-2221-4c3c-989d-d2881e3543d4",
+          "retailer": "Dickssportinggoods",
+          "price": 75,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.dickssportinggoods.com/p/nike-mens-solo-swoosh-fleece-pullover-hoodie-25nikmcasumnkslbbpwlw/25nikmcasumnkslbbpwlw?sku=28520080&camp=CSE:DSG_2302793343339_pla_aud-1919512009086:pla-2302793343339_148857915304_18513984652&segment=&gclsrc=aw.ds&gad_source=4&gad_campaignid=18513984652&gbraid=0AAAAADv4bTY7DFuYPTzSVqEcn8tN67nhW&gclid=CjwKCAiAt6_YBhA7EiwAeGntHKtgYjUbISTsr9m3GpznTsE-Tu5IbHSiPPiR1vNSUSJp57iS-P3xdxoCR6cQAvD_BwE",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Black M at DSG",
-          "retrievedAt": "2026-11-29T21:08:24.820Z",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-30T13:06:08.177Z",
+          "isPreferred": false
+        },
+        {
+          "id": "c6d50349-13b9-4784-9de2-6869671524d4",
+          "retailer": "Nike",
+          "price": 62.97,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nike.com/t/solo-swoosh-mens-fleece-pullover-hoodie-Bb91pfzy",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Official site offer",
+          "retrievedAt": "2026-11-30T13:06:08.177Z",
           "isPreferred": true
         },
         {
-          "id": "93042580-2559-49b6-b0aa-5dcd03b45d09",
-          "retailer": "Nike",
-          "price": 90,
+          "id": "a16ad2b4-b4fa-4948-8cae-9ec4cf5b0e0f",
+          "retailer": "Walmart",
+          "price": 66.47,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.nike.com/t/solo-swoosh-mens-pullover-hoodie-bDPPFV?utm_source=openai",
-          "inStock": true,
+          "url": "https://www.walmart.com/ip/19573574723",
+          "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T21:08:24.820Z",
+          "notes": "Black/White color",
+          "retrievedAt": "2026-11-30T13:06:08.177Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T21:08:24.820Z",
+      "lastCheckedAt": "2026-11-30T13:06:08.177Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T18:31:00.883Z",
-      "updatedAt": "2026-11-29T21:08:24.820Z"
+      "updatedAt": "2026-11-30T13:06:08.177Z"
     },
     {
       "id": "bd554bd3-0623-4970-ae7f-7de02702b322",
@@ -510,7 +636,7 @@
       "sourceUrl": "https://www.walmart.com/ip/UPGO-Adjustable-Dumbbell-Set-50lb-Free-Weight-Set-Connector-Bar-6-1-Workout-Gear-Dumbbell-Kettlebell-Barbell-Push-Handle-Home-Gym-Fitness-Exercise/5733399512",
       "offers": [
         {
-          "id": "85ba5be3-3c65-48a4-bca4-d3e235dab67d",
+          "id": "f6b7e08e-96f4-4ebd-80df-618f9e372042",
           "retailer": "Walmart",
           "price": 59.39,
           "shipping": null,
@@ -520,16 +646,16 @@
           "condition": "new",
           "matchConfidence": "high",
           "notes": "5-in-1 adjustable dumbbell set",
-          "retrievedAt": "2026-11-29T20:58:54.035Z",
+          "retrievedAt": "2026-11-30T13:06:29.767Z",
           "isPreferred": true
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:58:54.035Z",
+      "lastCheckedAt": "2026-11-30T13:06:29.767Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T19:21:00.583Z",
-      "updatedAt": "2026-11-29T20:58:54.035Z"
+      "updatedAt": "2026-11-30T13:06:29.767Z"
     },
     {
       "id": "cab6a3af-27e9-48e3-a5ac-dc57dcd45093",
@@ -550,7 +676,7 @@
       "sourceUrl": "https://stockx.com/air-jordan-4-retro-og-flight-club?size=9",
       "offers": [
         {
-          "id": "cb804bb8-1d31-4c3a-bb01-1b13774b0ff9",
+          "id": "0b974f97-2fe1-4d54-ad68-58fd7f2d5e7c",
           "retailer": "Stockx",
           "price": 175,
           "shipping": null,
@@ -559,17 +685,31 @@
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Size 9 price as of 11/29/26",
-          "retrievedAt": "2026-11-29T20:58:32.233Z",
+          "notes": "Size 9 sale price as of Nov 30, 2026",
+          "retrievedAt": "2026-11-30T13:06:49.247Z",
           "isPreferred": true
+        },
+        {
+          "id": "3d2ae16a-e634-4c8f-999f-654ccd614aef",
+          "retailer": "Nike",
+          "price": 290,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.nike.com/au/t/air-jordan-4-retro-flight-club-mens-shoes-7m3IgJnC?utm_source=openai",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Price as of Nov 30, 2026 (AU site)",
+          "retrievedAt": "2026-11-30T13:06:49.247Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:58:32.233Z",
+      "lastCheckedAt": "2026-11-30T13:06:49.247Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T19:33:21.236Z",
-      "updatedAt": "2026-11-29T20:58:32.233Z"
+      "updatedAt": "2026-11-30T13:06:49.247Z"
     },
     {
       "id": "b4e94ac1-cd5d-40b5-b0ad-12ba67895266",
@@ -590,40 +730,40 @@
       "sourceUrl": "https://www.walmart.com/ip/Pok-mon-TCG-Mega-Evolution-Pitch-Black-Booster-Box-ME05/20140716298?wmlspartner=wlpa&selectedSellerId=102720283&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5559389986&wl11=online&wl12=20140716298_102720283&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHCuOAYyp07XcJbsgPSiJ_VTaUs7XR1lnR7k4Z9h-6aUARbDyNTjJyRoCYl4QAvD_BwE",
       "offers": [
         {
-          "id": "38873b8d-e05b-4fc2-8bdc-558e87de8322",
-          "retailer": "Walmart",
+          "id": "60202208-1bb9-48f9-8f00-6fe8290afa6a",
+          "retailer": "Best Buy",
           "price": 160.99,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-booster-box-36-packs/JJG2TL8C7R",
+          "inStock": null,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "36 packs, 115+ cards",
+          "retrievedAt": "2026-11-30T13:07:01.871Z",
+          "isPreferred": true
+        },
+        {
+          "id": "479fe327-e433-4d9a-b00d-93cca8ebfae5",
+          "retailer": "Walmart",
+          "price": 179.95,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.walmart.com/ip/Pok-mon-TCG-Mega-Evolution-Pitch-Black-Booster-Box-ME05/20140716298?wmlspartner=wlpa&selectedSellerId=102720283&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=5559389986&wl11=online&wl12=20140716298_102720283&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHCuOAYyp07XcJbsgPSiJ_VTaUs7XR1lnR7k4Z9h-6aUARbDyNTjJyRoCYl4QAvD_BwE",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:07.306Z",
-          "isPreferred": true
-        },
-        {
-          "id": "8c964d14-e99c-4f04-8dbf-8a471759792d",
-          "retailer": "Best Buy",
-          "price": 160.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.bestbuy.com/product/item/6678362",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:07.306Z",
+          "notes": "Walmart price verified 11/30/26",
+          "retrievedAt": "2026-11-30T13:07:01.871Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:59:07.306Z",
+      "lastCheckedAt": "2026-11-30T13:07:01.871Z",
       "isDemo": false,
       "reservedByName": null,
       "reservedAt": null,
       "createdAt": "2026-11-29T19:53:07.792Z",
-      "updatedAt": "2026-11-29T20:59:07.306Z"
+      "updatedAt": "2026-11-30T13:07:01.871Z"
     },
     {
       "id": "80b12624-6c6b-4efb-9db7-33a5b0f4e05c",
@@ -644,7 +784,21 @@
       "sourceUrl": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Booster-Bundle/20638470762?wmlspartner=wlpa&selectedSellerId=101333822&sourceid=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&veh=dsn&wmlspartner=dsn_gpmax_6c385b71-740b-4db8-bcc3-18fd478e23bf&cn=00c3_fy27_mp_mp_lo_int_dis_pmax-main&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9007912&wl6=&wl7=&wl8=&wl9=pla&wl10=736767788&wl11=online&wl12=20638470762_101333822&gclsrc=aw.ds&gad_source=4&gad_campaignid=23143211640&gbraid=0AAAAADmfBIpUIv4LQpwrH02W2_qtYYhuh&gclid=CjwKCAiAt6_YBhA7EiwAeGntHAvYVsAvuGNDyQVHNyWcoRlv7W08mCMaGFBz0533E0YuNsUH9IvE5RoCfNgQAvD_BwE",
       "offers": [
         {
-          "id": "a3aa1281-f7c1-442a-9718-27d44b045194",
+          "id": "13e0acbf-70dd-4feb-80a7-672b87040397",
+          "retailer": "Best Buy",
+          "price": 26.94,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-booster-bundle/6685573",
+          "inStock": false,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "In-store only",
+          "retrievedAt": "2026-11-30T13:08:18.545Z",
+          "isPreferred": true
+        },
+        {
+          "id": "aa816c9d-01a2-4925-a84f-3093929d581e",
           "retailer": "Walmart",
           "price": 63.99,
           "shipping": null,
@@ -653,17 +807,17 @@
           "inStock": null,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": "Original source retailer",
-          "retrievedAt": "2026-11-29T20:59:26.708Z",
-          "isPreferred": true
+          "notes": "No discount; price is original",
+          "retrievedAt": "2026-11-30T13:08:18.545Z",
+          "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:59:26.708Z",
+      "lastCheckedAt": "2026-11-30T13:08:18.545Z",
       "isDemo": false,
       "reservedByName": "Lisa",
       "reservedAt": "2026-11-29T22:19:21.056Z",
       "createdAt": "2026-11-29T19:57:53.002Z",
-      "updatedAt": "2026-11-29T20:59:26.708Z"
+      "updatedAt": "2026-11-30T13:08:18.545Z"
     },
     {
       "id": "99fa8643-9931-4d0c-bc99-08bb89a04b73",
@@ -684,97 +838,69 @@
       "sourceUrl": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1201A906/001",
       "offers": [
         {
-          "id": "54ea5ff8-0172-4398-9443-e3b09f57eee6",
+          "id": "90e5e8a5-8d64-4c42-ac6b-aa2b787b1001",
+          "retailer": "JD Sports",
+          "price": 100,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1203B061/001?utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Multiple colors, price varies up to $115",
+          "retrievedAt": "2026-11-30T13:07:52.276Z",
+          "isPreferred": true
+        },
+        {
+          "id": "42700d89-90eb-4de3-8f4e-7c3744d3bd55",
+          "retailer": "Walmart",
+          "price": 105.83,
+          "shipping": null,
+          "currency": "USD",
+          "url": "https://www.walmart.com/ip/17911274117?utm_source=openai",
+          "inStock": true,
+          "condition": "new",
+          "matchConfidence": "high",
+          "notes": "Color White/Clay Canyon; sizes 4-14; price varies",
+          "retrievedAt": "2026-11-30T13:07:52.276Z",
+          "isPreferred": false
+        },
+        {
+          "id": "dce7f89c-12a0-468e-b716-73d3ed93add7",
           "retailer": "Jdsports",
           "price": 109.99,
           "shipping": null,
           "currency": "USD",
           "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1201A906/001",
-          "inStock": null,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": "Price matches regular, no sale",
-          "retrievedAt": "2026-11-29T20:59:52.776Z",
-          "isPreferred": true
-        },
-        {
-          "id": "f7c50485-314d-4498-83cd-1d513ecf3bec",
-          "retailer": "JD Sports",
-          "price": 109.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1201A256/026",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:52.776Z",
+          "notes": "Original source retailer",
+          "retrievedAt": "2026-11-30T13:07:52.276Z",
           "isPreferred": false
         },
         {
-          "id": "97785294-0754-4d33-9999-3e75117abbfe",
-          "retailer": "JD Sports",
-          "price": 109.99,
+          "id": "ed0ad768-65df-41b7-81f9-68ccf429ea72",
+          "retailer": "Walmart",
+          "price": 135.72,
           "shipping": null,
           "currency": "USD",
-          "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1203A609/001",
+          "url": "https://business.walmart.com/ip/ASICS-MENS-Gel-1130-Mid-Grey-Steel-Grey-1203A327-021-from-Stadium-Goods/17931158981?utm_source=openai",
           "inStock": true,
           "condition": "new",
           "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:52.776Z",
-          "isPreferred": false
-        },
-        {
-          "id": "62d4b636-c8df-4a88-a1fc-c0f867bd0a78",
-          "retailer": "JD Sports",
-          "price": 109.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1203A609/021",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:52.776Z",
-          "isPreferred": false
-        },
-        {
-          "id": "01750014-11bc-4e4f-a713-f0c9af73e858",
-          "retailer": "JD Sports",
-          "price": 109.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/1203A609/020",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:52.776Z",
-          "isPreferred": false
-        },
-        {
-          "id": "d2a9c355-0829-49c1-9536-138e6690c761",
-          "retailer": "JD Sports",
-          "price": 109.99,
-          "shipping": null,
-          "currency": "USD",
-          "url": "https://www.jdsports.com/pdp/mens-asics-gel-1130-casual-shoes/prod2857533/113",
-          "inStock": true,
-          "condition": "new",
-          "matchConfidence": "high",
-          "notes": null,
-          "retrievedAt": "2026-11-29T20:59:52.776Z",
+          "notes": "Color Mid Grey/Steel Grey; sizes 5.5-13; price varies",
+          "retrievedAt": "2026-11-30T13:07:52.276Z",
           "isPreferred": false
         }
       ],
-      "lastCheckedAt": "2026-11-29T20:59:52.776Z",
+      "lastCheckedAt": "2026-11-30T13:07:52.276Z",
       "isDemo": false,
       "reservedByName": "Franchesca",
       "reservedAt": "2026-11-29T22:11:39.747Z",
       "createdAt": "2026-11-29T20:12:38.142Z",
-      "updatedAt": "2026-11-29T20:59:52.776Z"
+      "updatedAt": "2026-11-30T13:07:52.276Z"
     }
   ],
-  "lastUpdatedAt": "2026-11-29T22:19:37.076Z"
+  "lastUpdatedAt": "2026-11-30T13:08:58.373Z"
 }

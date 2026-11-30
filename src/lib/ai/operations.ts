@@ -16,7 +16,9 @@ const CATEGORY_LIST = CategorySchema.options.join(", ");
 const MATCHING_RULES = `
 Matching rules:
 - Compare only matching products (brand, model, UPC/GTIN, size, color, quantity, condition, generation, variation).
-- Exclude accessories, unrelated products, used, and refurbished unless explicitly requested.
+- NEW CONDITION ONLY: never return used, open-box, refurbished, renewed, or pre-owned offers. Wishlist gifts must be brand-new retail.
+- If a retailer only has used/open-box for this SKU, omit that retailer entirely.
+- Exclude accessories and unrelated products.
 - Prefer reputable US retailers: Amazon, Walmart, Target, Best Buy, Costco, LEGO, official manufacturer sites.
 - Never fabricate prices, retailer names, availability, or URLs. Use null when unverified.
 - Return at most 5 retailer offers.
@@ -278,11 +280,12 @@ export async function findOffersForProduct(product: {
         content: [
           {
             type: "input_text",
-            text: `Find up to 5 matching new-condition US retailer offers for this product.
-Always include the official/source retailer from sourceUrl when it sells the item (e.g. Dick's if sourceUrl is dickssportinggoods.com).
+            text: `Find up to 5 matching brand-new US retailer offers for this product.
+Do NOT include used, open-box, refurbished, renewed, or marketplace-used listings — even if cheaper.
+Always include the official/source retailer from sourceUrl when it sells the item new (e.g. Dick's if sourceUrl is dickssportinggoods.com).
 For that source offer, use today's sale/checkout price for the preferredColor + preferredSize — never substitute the higher "was"/list price when a sale is shown.
-Also include other reputable US retailers with verified live prices when available.
-Never invent prices or URLs.
+Also include other reputable US retailers with verified live NEW prices when available.
+Set condition to "new" only. Never invent prices or URLs.
 
 Product:
 ${JSON.stringify(product, null, 2)}`,

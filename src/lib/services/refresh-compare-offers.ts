@@ -1,7 +1,9 @@
 import { findOffersForProduct, lookupLivePriceForProduct } from "@/lib/ai/operations";
+import { inferOfferCondition, isQualifyingNewOffer } from "@/lib/pricing/condition";
 import { getRepositories } from "@/lib/repositories";
 import { newId, nowIso, type CatalogProduct } from "@/lib/schemas/collections";
 import { sanitizeText, sanitizeUrl } from "@/lib/security/sanitize";
+import { comparePrices, hasSovrnSecretKey } from "@/lib/sovrn";
 import { retailerFromUrl } from "@/lib/url/retailer-from-url";
 
 export type CompareOffersRefresh = {
@@ -29,7 +31,22 @@ function sameRetailerUrl(a: string, b: string): boolean {
 
 function retailerHost(rawUrl: string): string | null {
   try {
-    return new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
+    // Prefer merchant host even if an affiliate wrapper slipped in.
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "sovrn.co" || host.endsWith(".sovrn.co") || host === "redirect.viglink.com") {
+      const dest =
+        parsed.searchParams.get("u") ||
+        parsed.searchParams.get("out") ||
+        parsed.searchParams.get("url");
+      if (dest) {
+        const decoded = decodeURIComponent(dest);
+        if (decoded.startsWith("http")) {
+          return new URL(decoded).hostname.toLowerCase().replace(/^www\./, "");
+        }
+      }
+    }
+    return host;
   } catch {
     return null;
   }
@@ -78,6 +95,44 @@ export async function refreshCompareOffers(
   const prefs = await variantPrefsForProduct(product.id);
 
   try {
+    // Sovrn Price Comparisons first (plainlink preferred) when secret is configured.
+    const sovrnOffers: DraftOffer[] = [];
+    if (hasSovrnSecretKey()) {
+      const compared = await comparePrices({
+        plainlink: sourceUrl || undefined,
+        barcode: product.upc || undefined,
+        searchKeywords: sourceUrl
+          ? undefined
+          : [product.brand, product.name].filter(Boolean).join(" ") || undefined,
+        limit: 8,
+        market: "usd_en",
+      });
+      if (compared.error) {
+        console.warn("[refresh-compare-offers.sovrn]", compared.error);
+      }
+      for (const offer of compared.offers) {
+        const url = sanitizeUrl(offer.url);
+        if (!url || offer.price <= 0) continue;
+        const notes = "Sovrn price comparison";
+        const condition = inferOfferCondition({
+          condition: offer.condition ?? "new",
+          notes,
+          url,
+        });
+        if (!isQualifyingNewOffer({ condition, notes, url })) continue;
+        sovrnOffers.push({
+          retailer: sanitizeText(offer.retailer, 80) || retailerFromUrl(url),
+          price: offer.price,
+          shipping: offer.shipping,
+          url,
+          inStock: offer.inStock,
+          condition,
+          matchConfidence: "medium",
+          notes,
+        });
+      }
+    }
+
     const [live, found] = await Promise.all([
       lookupLivePriceForProduct({
         name: product.name,
@@ -100,20 +155,28 @@ export async function refreshCompareOffers(
       }),
     ]);
 
-    const drafts: DraftOffer[] = [];
+    const drafts: DraftOffer[] = [...sovrnOffers];
 
     for (const offer of found.offers) {
       const url = sanitizeUrl(offer.url);
       if (!url || offer.price == null || offer.price <= 0) continue;
+      const notes = offer.notes ? sanitizeText(offer.notes, 300) : null;
+      const condition = inferOfferCondition({
+        condition: offer.condition,
+        notes,
+        url,
+      });
+      // Used / open-box / refurbished never qualify for wishlist pricing.
+      if (!isQualifyingNewOffer({ condition, notes, url })) continue;
       drafts.push({
         retailer: sanitizeText(offer.retailer, 80) || retailerFromUrl(url),
         price: offer.price,
         shipping: offer.shipping,
         url,
         inStock: offer.inStock,
-        condition: offer.condition,
+        condition,
         matchConfidence: offer.matchConfidence,
-        notes: offer.notes ? sanitizeText(offer.notes, 300) : null,
+        notes,
       });
     }
 
@@ -206,7 +269,9 @@ export async function refreshCompareOffers(
       const prev = byHost.get(host);
       if (!prev || draft.price < prev.price) byHost.set(host, draft);
     }
-    const unique = [...byHost.values()].filter((d) => d.price > 0);
+    const unique = [...byHost.values()].filter(
+      (d) => d.price > 0 && isQualifyingNewOffer(d),
+    );
     if (unique.length === 0) {
       return {
         productId: product.id,

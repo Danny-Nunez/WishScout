@@ -7,8 +7,17 @@ import {
   type RetailerOffer,
   type WishlistDocument,
 } from "@/lib/schemas/wishlist";
+import { isQualifyingNewOffer } from "@/lib/pricing/condition";
+import { affiliateUrl } from "@/lib/sovrn";
 import { atomicWriteFile } from "@/lib/storage/atomic-write";
 import { nowIso } from "@/lib/schemas/collections";
+
+function publicOfferUrl(rawUrl: string, productId: string): string {
+  return (
+    affiliateUrl(rawUrl, { cuid: `ws_${productId.replace(/-/g, "").slice(0, 24)}` }) ??
+    rawUrl
+  );
+}
 
 const PUBLIC_DATA_DIR = path.join(process.cwd(), "public", "data");
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -77,14 +86,23 @@ export async function buildPublicWishlistDocument(
     if (!product || !product.approved) continue;
 
     const productOffers: RetailerOffer[] = offers
-      .filter((o) => o.productId === product.id && o.approved)
+      .filter(
+        (o) =>
+          o.productId === product.id &&
+          o.approved &&
+          isQualifyingNewOffer({
+            condition: o.condition,
+            notes: o.notes,
+            url: o.url,
+          }),
+      )
       .map((o) => ({
         id: o.id,
         retailer: o.retailer,
         price: o.price,
         shipping: o.shipping,
         currency: "USD" as const,
-        url: o.url,
+        url: publicOfferUrl(o.url, product.id),
         inStock: o.inStock,
         condition: o.condition,
         matchConfidence: o.matchConfidence,
@@ -92,6 +110,18 @@ export async function buildPublicWishlistDocument(
         retrievedAt: o.retrievedAt,
         isPreferred: o.isPreferred,
       }));
+
+    // If preferred was used/open-box and got filtered out, mark cheapest new as preferred.
+    if (productOffers.length > 0 && !productOffers.some((o) => o.isPreferred)) {
+      const cheapest = [...productOffers]
+        .filter((o) => o.price != null)
+        .sort(
+          (a, b) =>
+            (a.price ?? Infinity) + (a.shipping ?? 0) -
+            ((b.price ?? Infinity) + (b.shipping ?? 0)),
+        )[0];
+      if (cheapest) cheapest.isPreferred = true;
+    }
 
     publicProducts.push({
       id: product.id,
