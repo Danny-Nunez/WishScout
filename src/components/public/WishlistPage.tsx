@@ -44,7 +44,7 @@ import {
   stopWishlistMusic,
   unlockWishlistMusic,
 } from "@/lib/ui/wishlist-audio";
-import { toFirstName } from "@/lib/security/sanitize";
+import { sanitizeProductDescription, toFirstName } from "@/lib/security/sanitize";
 import WishlistWelcome from "@/components/public/WishlistWelcome";
 
 type Props = {
@@ -730,6 +730,7 @@ function ProductDetailModal({
   const lowest = computeDisplayPrice(product);
   const preferred = computeDisplayOffer(product);
   const newOffers = product.offers.filter(isQualifyingNewOffer);
+  const description = sanitizeProductDescription(product.description);
   const savings =
     product.originalPrice != null && lowest != null && product.originalPrice > lowest
       ? Math.round((product.originalPrice - lowest) * 100) / 100
@@ -839,7 +840,9 @@ function ProductDetailModal({
               <h2 className="mt-1 font-display text-2xl text-pine-deep sm:text-3xl">
                 {displayName}
               </h2>
-              <p className="mt-2 text-muted">{product.description}</p>
+              {description ? (
+                <p className="mt-2 text-muted">{description}</p>
+              ) : null}
               {variationBits.length ? (
                 <p className="mt-2 text-sm font-medium text-ink">{variationBits.join(" · ")}</p>
               ) : null}

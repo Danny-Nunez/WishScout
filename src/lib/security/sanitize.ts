@@ -8,6 +8,27 @@ export function sanitizeText(input: string, maxLength = 2000): string {
     .slice(0, maxLength);
 }
 
+/** True when a "description" is actually an image/page URL (bad ingest). */
+export function isUrlLikeText(value: string | null | undefined): boolean {
+  if (!value) return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (/^https?:\/\//i.test(trimmed)) return true;
+  if (/\.(webp|jpe?g|png|gif|tif|tiff|svg)(\?|$)/i.test(trimmed)) return true;
+  return false;
+}
+
+/** Keep product blurbs; drop accidental image/product URLs stored as description. */
+export function sanitizeProductDescription(
+  value: string | null | undefined,
+  maxLength = 1000,
+): string {
+  if (!value) return "";
+  const cleaned = sanitizeText(value, maxLength);
+  if (!cleaned || isUrlLikeText(cleaned)) return "";
+  return cleaned;
+}
+
 /** First name only — first token, letters / apostrophe / hyphen. */
 export function toFirstName(input: string, maxLength = 24): string {
   const first = sanitizeText(input, 80).split(/\s+/)[0] ?? "";

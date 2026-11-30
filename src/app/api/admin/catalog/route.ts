@@ -10,7 +10,7 @@ import {
 } from "@/lib/schemas/collections";
 import { CategorySchema } from "@/lib/schemas/wishlist";
 import { publishAllPublicWishlists } from "@/lib/services/publish";
-import { sanitizeUrl } from "@/lib/security/sanitize";
+import { sanitizeProductDescription, sanitizeUrl } from "@/lib/security/sanitize";
 import { retailerFromUrl } from "@/lib/url/retailer-from-url";
 import {
   addProductToWishlist,
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     const product = CatalogProductSchema.parse({
       id,
       name: body.name,
-      description: body.description,
+      description: sanitizeProductDescription(body.description),
       imageUrl,
       category: body.category,
       brand: body.brand ?? null,
@@ -210,6 +210,10 @@ export async function PATCH(request: Request) {
     const product = CatalogProductSchema.parse({
       ...current,
       ...body.patch,
+      description:
+        body.patch.description === undefined
+          ? current.description
+          : sanitizeProductDescription(body.patch.description),
       imageUrl,
       sourceUrl: nextSourceUrl,
       id: current.id,

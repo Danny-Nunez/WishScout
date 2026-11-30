@@ -5,15 +5,17 @@
       "name": "Adrien",
       "title": "Adrien's Christmas Wishlist",
       "profileImageUrl": "https://lrqrmhiuiivsiytfrcnt.supabase.co/storage/v1/object/public/wishscout-media/profiles/adrien-9db2de41.webp",
-      "giftCount": 14
+      "giftCount": 14,
+      "reservedCount": 3
     },
     {
       "slug": "juliet-christmas",
       "name": "Juliet",
       "title": "Juliet's Christmas Wishlist",
       "profileImageUrl": "/avatar-juliet.webp",
-      "giftCount": 21
+      "giftCount": 21,
+      "reservedCount": 4
     }
   ],
-  "updatedAt": "2026-11-30T13:08:58.921Z"
+  "updatedAt": "2026-11-30T22:49:51.270Z"
 }

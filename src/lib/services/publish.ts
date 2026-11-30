@@ -8,6 +8,7 @@ import {
   type WishlistDocument,
 } from "@/lib/schemas/wishlist";
 import { isQualifyingNewOffer } from "@/lib/pricing/condition";
+import { sanitizeProductDescription } from "@/lib/security/sanitize";
 import { affiliateUrl } from "@/lib/sovrn";
 import { atomicWriteFile } from "@/lib/storage/atomic-write";
 import { nowIso } from "@/lib/schemas/collections";
@@ -126,7 +127,7 @@ export async function buildPublicWishlistDocument(
     publicProducts.push({
       id: product.id,
       name: product.name,
-      description: product.description,
+      description: sanitizeProductDescription(product.description),
       imageUrl: product.imageUrl,
       category: product.category,
       priority: item.priority,
